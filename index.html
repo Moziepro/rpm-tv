@@ -5,8 +5,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080d19">
-<meta name="description" content="RPM TV - Live entertainment, music, news and television.">
-<title>RPM TV | Feel the Entertainment</title>
+<meta name="description" content="RPM TV Gospel Television - Broadcasting the Gospel of Jesus Christ through worship, preaching, prayer, Bible teaching and testimonies.">
+<title>RPM TV | Gospel Television</title>
 
 <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
 
@@ -14,24 +14,25 @@
 *{box-sizing:border-box;margin:0;padding:0}
 
 :root{
-  --bg:#080d19;
-  --panel:#101a2b;
-  --panel2:#142239;
-  --blue:#168cff;
-  --blue2:#0865d8;
-  --gold:#f5c451;
-  --text:#f4f7fc;
-  --muted:#94a4bd;
-  --border:rgba(255,255,255,.08);
+--bg:#080d19;
+--panel:#101a2b;
+--panel2:#142239;
+--blue:#168cff;
+--blue2:#0865d8;
+--gold:#f5c451;
+--text:#f4f7fc;
+--muted:#94a4bd;
+--border:rgba(255,255,255,.08);
+--green:#29d17e;
 }
 
 body{
-  background:
-    radial-gradient(circle at 10% 0%,rgba(22,140,255,.09),transparent 30%),
-    var(--bg);
-  color:var(--text);
-  font-family:Inter,Roboto,"Segoe UI",Arial,sans-serif;
-  min-height:100vh;
+background:
+radial-gradient(circle at 10% 0%,rgba(22,140,255,.09),transparent 30%),
+var(--bg);
+color:var(--text);
+font-family:Inter,Roboto,"Segoe UI",Arial,sans-serif;
+min-height:100vh;
 }
 
 a{text-decoration:none;color:inherit}
@@ -41,465 +42,517 @@ button{font-family:inherit;cursor:pointer}
 /* HEADER */
 
 .header{
-  position:sticky;
-  top:0;
-  z-index:100;
-  backdrop-filter:blur(18px);
-  background:rgba(8,13,25,.93);
-  border-bottom:1px solid var(--border);
+position:sticky;
+top:0;
+z-index:100;
+backdrop-filter:blur(18px);
+background:rgba(8,13,25,.94);
+border-bottom:1px solid var(--border);
 }
 
 .nav{
-  height:72px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:20px;
+height:72px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:20px;
 }
 
 .logo{
-  display:flex;
-  align-items:center;
-  gap:11px;
-  font-size:22px;
-  font-weight:900;
-  letter-spacing:-1px;
+display:flex;
+align-items:center;
+gap:11px;
+font-size:22px;
+font-weight:900;
+letter-spacing:-1px;
 }
 
 .logo-icon{
-  width:43px;
-  height:43px;
-  border-radius:13px;
-  background:linear-gradient(135deg,#168cff,#0754ba);
-  display:grid;
-  place-items:center;
-  box-shadow:0 0 24px rgba(22,140,255,.3);
-  font-size:19px;
+width:43px;
+height:43px;
+border-radius:13px;
+background:linear-gradient(135deg,#168cff,#0754ba);
+display:grid;
+place-items:center;
+box-shadow:0 0 24px rgba(22,140,255,.3);
+font-size:19px;
 }
 
 .logo span{color:var(--blue)}
 
 .navlinks{
-  display:flex;
-  align-items:center;
-  gap:26px;
-  color:var(--muted);
-  font-size:14px;
-  font-weight:600;
+display:flex;
+align-items:center;
+gap:25px;
+color:var(--muted);
+font-size:14px;
+font-weight:600;
 }
 
 .navlinks a:hover{color:white}
 
 .live-btn{
-  display:flex;
-  align-items:center;
-  gap:8px;
-  background:#142337;
-  border:1px solid rgba(255,255,255,.1);
-  padding:10px 16px;
-  border-radius:30px;
-  color:white;
-  font-size:13px;
-  font-weight:700;
+display:flex;
+align-items:center;
+gap:8px;
+background:#142337;
+border:1px solid rgba(255,255,255,.1);
+padding:10px 15px;
+border-radius:30px;
+color:white;
+font-size:12px;
+font-weight:800;
 }
 
 .dot{
-  width:8px;height:8px;
-  background:#ff4040;
-  border-radius:50%;
-  box-shadow:0 0 12px #ff4040;
-  animation:pulse 1.5s infinite;
+width:8px;height:8px;
+background:#ff4040;
+border-radius:50%;
+box-shadow:0 0 12px #ff4040;
+animation:pulse 1.5s infinite;
 }
 
 @keyframes pulse{
-  50%{opacity:.4}
+50%{opacity:.4}
 }
 
 /* HERO */
 
-.hero{
-  padding:55px 0 30px;
-}
+.hero{padding:55px 0 32px}
 
 .hero-content{
-  display:grid;
-  grid-template-columns:1.05fr .95fr;
-  gap:35px;
-  align-items:center;
+display:grid;
+grid-template-columns:1.05fr .95fr;
+gap:35px;
+align-items:center;
 }
 
 .eyebrow{
-  color:var(--blue);
-  text-transform:uppercase;
-  letter-spacing:3px;
-  font-size:12px;
-  font-weight:800;
-  margin-bottom:17px;
+color:var(--blue);
+text-transform:uppercase;
+letter-spacing:3px;
+font-size:12px;
+font-weight:800;
+margin-bottom:17px;
 }
 
 .hero h1{
-  font-size:clamp(35px,5vw,65px);
-  line-height:1.08;
-  letter-spacing:-2.5px;
-  font-weight:900;
-  margin-bottom:20px;
+font-size:clamp(36px,5vw,65px);
+line-height:1.08;
+letter-spacing:-2.5px;
+font-weight:900;
+margin-bottom:20px;
 }
 
-.hero h1 .highlight{
-  background:linear-gradient(90deg,#168cff,#63b6ff,#f5c451);
-  -webkit-background-clip:text;
-  background-clip:text;
-  color:transparent;
+.highlight{
+background:linear-gradient(90deg,#168cff,#63b6ff,#f5c451);
+-webkit-background-clip:text;
+background-clip:text;
+color:transparent;
 }
 
 .hero p{
-  color:var(--muted);
-  line-height:1.8;
-  max-width:500px;
-  font-size:15px;
+color:var(--muted);
+line-height:1.8;
+max-width:520px;
+font-size:15px;
 }
 
 .hero-actions{
-  display:flex;
-  gap:12px;
-  flex-wrap:wrap;
-  margin-top:27px;
+display:flex;
+gap:12px;
+flex-wrap:wrap;
+margin-top:27px;
 }
 
 .btn{
-  padding:14px 20px;
-  border-radius:12px;
-  font-size:14px;
-  font-weight:800;
-  border:none;
-  transition:.2s;
+padding:14px 20px;
+border-radius:12px;
+font-size:14px;
+font-weight:800;
+border:none;
+transition:.2s;
 }
 
 .btn:hover{transform:translateY(-2px)}
 
 .btn-primary{
-  background:linear-gradient(135deg,var(--blue),#075bc7);
-  color:white;
-  box-shadow:0 8px 28px rgba(22,140,255,.23);
+background:linear-gradient(135deg,var(--blue),#075bc7);
+color:white;
+box-shadow:0 8px 28px rgba(22,140,255,.23);
 }
 
 .btn-secondary{
-  background:var(--panel2);
-  color:white;
-  border:1px solid var(--border);
+background:var(--panel2);
+color:white;
+border:1px solid var(--border);
 }
 
 .hero-art{
-  position:relative;
-  min-height:280px;
-  border-radius:24px;
-  border:1px solid rgba(22,140,255,.2);
-  overflow:hidden;
-  background:
-    radial-gradient(circle at 70% 40%,rgba(22,140,255,.32),transparent 45%),
-    linear-gradient(135deg,#111e34,#080d19);
-  display:flex;
-  align-items:center;
-  justify-content:center;
+position:relative;
+min-height:285px;
+border-radius:24px;
+border:1px solid rgba(22,140,255,.2);
+overflow:hidden;
+background:
+radial-gradient(circle at 70% 40%,rgba(22,140,255,.32),transparent 45%),
+linear-gradient(135deg,#111e34,#080d19);
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
 }
 
 .hero-art:before{
-  content:"";
-  position:absolute;
-  width:250px;height:250px;
-  border-radius:50%;
-  border:1px solid rgba(22,140,255,.18);
+content:"";
+position:absolute;
+width:250px;height:250px;
+border-radius:50%;
+border:1px solid rgba(22,140,255,.18);
 }
 
 .hero-art:after{
-  content:"";
-  position:absolute;
-  width:190px;height:190px;
-  border-radius:50%;
-  border:1px solid rgba(245,196,81,.16);
+content:"";
+position:absolute;
+width:190px;height:190px;
+border-radius:50%;
+border:1px solid rgba(245,196,81,.16);
 }
 
 .art-logo{
-  z-index:2;
-  font-size:clamp(45px,7vw,80px);
-  font-weight:1000;
-  letter-spacing:-5px;
-  text-shadow:0 0 35px rgba(22,140,255,.5);
+z-index:2;
+font-size:clamp(45px,7vw,80px);
+font-weight:1000;
+letter-spacing:-5px;
+text-shadow:0 0 35px rgba(22,140,255,.5);
 }
 
 .art-logo span{color:var(--blue)}
 
 .art-tag{
-  position:absolute;
-  bottom:25px;
-  color:var(--gold);
-  font-size:12px;
-  font-weight:800;
-  letter-spacing:4px;
+position:absolute;
+bottom:25px;
+color:var(--gold);
+font-size:11px;
+font-weight:800;
+letter-spacing:2px;
+z-index:2;
+}
+
+/* VERSE BANNER */
+
+.verse-banner{
+margin-top:28px;
+padding:19px 22px;
+border:1px solid rgba(245,196,81,.18);
+border-radius:16px;
+background:linear-gradient(110deg,rgba(245,196,81,.06),rgba(22,140,255,.05));
+}
+
+.verse{
+color:#f3d78b;
+font-size:15px;
+font-weight:600;
+line-height:1.7;
+}
+
+.verse-ref{
+color:var(--muted);
+font-size:12px;
+margin-top:7px;
+}
+
+/* SECTIONS */
+
+.section{padding:28px 0 35px}
+
+.section-heading{
+display:flex;
+align-items:center;
+justify-content:space-between;
+margin-bottom:20px;
+gap:12px;
+}
+
+.section-heading h2{
+font-size:22px;
+font-weight:850;
+letter-spacing:-.5px;
+}
+
+.section-heading p{
+color:var(--muted);
+font-size:13px;
+margin-top:5px;
 }
 
 /* PLAYER */
 
-.section{padding:25px 0 35px}
-
-.section-heading{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  margin-bottom:20px;
-  gap:12px;
-}
-
-.section-heading h2{
-  font-size:22px;
-  font-weight:850;
-  letter-spacing:-.5px;
-}
-
-.section-heading p{
-  color:var(--muted);
-  font-size:13px;
-  margin-top:5px;
-}
-
 .player-layout{
-  display:grid;
-  grid-template-columns:1fr 310px;
-  gap:20px;
+display:grid;
+grid-template-columns:1fr 310px;
+gap:20px;
 }
 
 .player-card{
-  background:var(--panel);
-  border:1px solid var(--border);
-  border-radius:20px;
-  overflow:hidden;
+background:var(--panel);
+border:1px solid var(--border);
+border-radius:20px;
+overflow:hidden;
 }
 
 .video-wrap{
-  background:#000;
-  position:relative;
-  aspect-ratio:16/9;
+background:#000;
+position:relative;
+aspect-ratio:16/9;
 }
 
 video{
-  width:100%;
-  height:100%;
-  display:block;
-  background:#000;
+width:100%;
+height:100%;
+display:block;
+background:#000;
 }
 
 .player-overlay{
-  position:absolute;
-  top:15px;left:15px;
-  display:flex;
-  gap:9px;
-  align-items:center;
-  pointer-events:none;
+position:absolute;
+top:15px;left:15px;
+display:flex;
+gap:9px;
+align-items:center;
+pointer-events:none;
 }
 
 .live-label{
-  background:#e63131;
-  padding:6px 10px;
-  border-radius:6px;
-  font-size:11px;
-  font-weight:900;
-  letter-spacing:1px;
+background:#e63131;
+padding:6px 10px;
+border-radius:6px;
+font-size:11px;
+font-weight:900;
+letter-spacing:1px;
 }
 
 .quality-label{
-  background:rgba(0,0,0,.65);
-  border:1px solid rgba(255,255,255,.15);
-  padding:6px 9px;
-  border-radius:6px;
-  font-size:11px;
+background:rgba(0,0,0,.65);
+border:1px solid rgba(255,255,255,.15);
+padding:6px 9px;
+border-radius:6px;
+font-size:11px;
 }
 
 .player-info{
-  padding:18px;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:12px;
-  flex-wrap:wrap;
+padding:18px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:12px;
+flex-wrap:wrap;
 }
 
 .player-info h3{
-  font-size:18px;
-  font-weight:800;
+font-size:18px;
+font-weight:800;
 }
 
 .player-info p{
-  color:var(--muted);
-  font-size:13px;
-  margin-top:5px;
+color:var(--muted);
+font-size:13px;
+margin-top:5px;
 }
 
 .player-controls{
-  display:flex;
-  gap:8px;
+display:flex;
+gap:8px;
+flex-wrap:wrap;
 }
 
 .control-btn{
-  background:#1a2a42;
-  color:white;
-  border:1px solid var(--border);
-  border-radius:9px;
-  padding:10px 13px;
+background:#1a2a42;
+color:white;
+border:1px solid var(--border);
+border-radius:9px;
+padding:10px 13px;
+font-size:12px;
 }
 
 .control-btn:hover{background:#233b5e}
 
-/* CHANNEL LIST */
+.stream-message{
+padding:11px 17px;
+font-size:12px;
+color:var(--gold);
+border-top:1px solid var(--border);
+background:#0b1423;
+}
+
+/* CHANNELS */
 
 .channel-panel{
-  background:var(--panel);
-  border:1px solid var(--border);
-  border-radius:20px;
-  padding:18px;
+background:var(--panel);
+border:1px solid var(--border);
+border-radius:20px;
+padding:18px;
 }
 
 .channel-panel h3{
-  font-size:17px;
-  margin-bottom:15px;
+font-size:17px;
+margin-bottom:15px;
 }
 
 .channel-list{
-  display:flex;
-  flex-direction:column;
-  gap:10px;
+display:flex;
+flex-direction:column;
+gap:10px;
 }
 
 .channel{
-  display:flex;
-  align-items:center;
-  gap:12px;
-  background:#0b1423;
-  border:1px solid var(--border);
-  padding:12px;
-  border-radius:13px;
-  cursor:pointer;
-  transition:.2s;
+display:flex;
+align-items:center;
+gap:12px;
+background:#0b1423;
+border:1px solid var(--border);
+padding:12px;
+border-radius:13px;
+cursor:pointer;
+transition:.2s;
 }
 
 .channel:hover,.channel.active{
-  border-color:rgba(22,140,255,.55);
-  background:#12243b;
+border-color:rgba(22,140,255,.55);
+background:#12243b;
 }
 
 .channel-icon{
-  width:42px;height:42px;
-  display:grid;
-  place-items:center;
-  border-radius:11px;
-  background:linear-gradient(135deg,#15365d,#10223b);
-  font-size:18px;
+width:42px;height:42px;
+display:grid;
+place-items:center;
+border-radius:11px;
+background:linear-gradient(135deg,#15365d,#10223b);
+font-size:18px;
 }
 
 .channel-text{flex:1}
 
 .channel-text strong{
-  font-size:13px;
-  display:block;
+font-size:13px;
+display:block;
 }
 
 .channel-text small{
-  color:var(--muted);
-  font-size:11px;
-  display:block;
-  margin-top:4px;
+color:var(--muted);
+font-size:11px;
+display:block;
+margin-top:4px;
 }
 
 .channel-status{
-  width:7px;height:7px;
-  background:#28d17c;
-  border-radius:50%;
+width:7px;height:7px;
+background:var(--green);
+border-radius:50%;
 }
 
 /* CATEGORIES */
 
 .categories{
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:15px;
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:15px;
 }
 
 .category-card{
-  background:linear-gradient(145deg,#14243a,#0c1525);
-  border:1px solid var(--border);
-  border-radius:16px;
-  padding:22px;
-  transition:.25s;
+background:linear-gradient(145deg,#14243a,#0c1525);
+border:1px solid var(--border);
+border-radius:16px;
+padding:22px;
+transition:.25s;
 }
 
 .category-card:hover{
-  transform:translateY(-4px);
-  border-color:rgba(22,140,255,.4);
+transform:translateY(-4px);
+border-color:rgba(22,140,255,.4);
 }
 
 .category-icon{
-  font-size:28px;
-  margin-bottom:15px;
+font-size:28px;
+margin-bottom:15px;
 }
 
 .category-card h3{
-  font-size:15px;
-  margin-bottom:7px;
+font-size:15px;
+margin-bottom:7px;
 }
 
 .category-card p{
-  color:var(--muted);
-  font-size:12px;
-  line-height:1.6;
+color:var(--muted);
+font-size:12px;
+line-height:1.6;
 }
 
-/* PROGRAMS */
+/* PROGRAMMES */
 
 .program-grid{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:15px;
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:15px;
 }
 
 .program-card{
-  background:var(--panel);
-  border:1px solid var(--border);
-  border-radius:16px;
-  padding:17px;
+background:var(--panel);
+border:1px solid var(--border);
+border-radius:16px;
+padding:17px;
 }
 
 .program-time{
-  color:var(--blue);
-  font-weight:800;
-  font-size:12px;
-  margin-bottom:10px;
+color:var(--blue);
+font-weight:800;
+font-size:12px;
+margin-bottom:10px;
 }
 
 .program-card h3{
-  font-size:15px;
-  margin-bottom:7px;
+font-size:15px;
+margin-bottom:7px;
 }
 
 .program-card p{
-  font-size:12px;
-  color:var(--muted);
-  line-height:1.6;
+font-size:12px;
+color:var(--muted);
+line-height:1.6;
+}
+
+/* ABOUT */
+
+.about-card{
+background:linear-gradient(135deg,#10213a,#0b1423);
+border:1px solid var(--border);
+border-radius:20px;
+padding:25px;
+}
+
+.about-card h2{margin-bottom:12px}
+
+.about-card p{
+color:var(--muted);
+font-size:14px;
+line-height:1.8;
 }
 
 /* FOOTER */
 
 .footer{
-  border-top:1px solid var(--border);
-  margin-top:35px;
-  padding:30px 0;
-  color:var(--muted);
-  font-size:13px;
+border-top:1px solid var(--border);
+margin-top:35px;
+padding:30px 0;
+color:var(--muted);
+font-size:13px;
 }
 
 .footer-content{
-  display:flex;
-  justify-content:space-between;
-  gap:20px;
-  flex-wrap:wrap;
+display:flex;
+justify-content:space-between;
+gap:20px;
+flex-wrap:wrap;
 }
 
 .footer strong{color:white}
@@ -507,22 +560,22 @@ video{
 /* MOBILE */
 
 @media(max-width:850px){
-  .hero-content{grid-template-columns:1fr}
-  .hero-art{min-height:220px}
-  .player-layout{grid-template-columns:1fr}
-  .categories{grid-template-columns:repeat(2,1fr)}
-  .program-grid{grid-template-columns:1fr}
-  .navlinks{display:none}
+.hero-content{grid-template-columns:1fr}
+.hero-art{min-height:220px}
+.player-layout{grid-template-columns:1fr}
+.categories{grid-template-columns:repeat(2,1fr)}
+.program-grid{grid-template-columns:1fr}
+.navlinks{display:none}
 }
 
 @media(max-width:480px){
-  .hero{padding-top:35px}
-  .hero h1{letter-spacing:-1.5px}
-  .section-heading h2{font-size:19px}
-  .categories{gap:10px}
-  .category-card{padding:16px}
-  .player-info h3{font-size:16px}
-  .logo{font-size:19px}
+.hero{padding-top:35px}
+.hero h1{letter-spacing:-1.5px}
+.section-heading h2{font-size:19px}
+.categories{gap:10px}
+.category-card{padding:16px}
+.player-info h3{font-size:16px}
+.logo{font-size:19px}
 }
 </style>
 </head>
@@ -530,318 +583,478 @@ video{
 <body>
 
 <header class="header">
-  <div class="container nav">
+<div class="container nav">
 
-    <a href="#" class="logo">
-      <div class="logo-icon">▶</div>
-      RPM<span>TV</span>
-    </a>
+<a href="#" class="logo">
+<div class="logo-icon">✝</div>
+RPM<span>TV</span>
+</a>
 
-    <nav class="navlinks">
-      <a href="#">Home</a>
-      <a href="#live">Live TV</a>
-      <a href="#channels">Channels</a>
-      <a href="#programs">Programmes</a>
-    </nav>
+<nav class="navlinks">
+<a href="#">Home</a>
+<a href="#live">Live Gospel</a>
+<a href="#channels">Channels</a>
+<a href="#programs">Programmes</a>
+<a href="#about">About Us</a>
+</nav>
 
-    <a href="#live" class="live-btn">
-      <span class="dot"></span>
-      WATCH LIVE
-    </a>
+<a href="#live" class="live-btn">
+<span class="dot"></span>
+WATCH LIVE
+</a>
 
-  </div>
+</div>
 </header>
 
 <main>
 
+<!-- HERO -->
+
 <section class="hero">
-  <div class="container hero-content">
+<div class="container hero-content">
 
-    <div>
-      <div class="eyebrow">YOUR ENTERTAINMENT DESTINATION</div>
+<div>
+<div class="eyebrow">GOSPEL TELEVISION • CHRISTIAN MINISTRY</div>
 
-      <h1>
-        Feel the<br>
-        <span class="highlight">Entertainment.</span>
-      </h1>
+<h1>
+Watch the Gospel.<br>
+<span class="highlight">Grow in Faith.</span>
+</h1>
 
-      <p>
-        Welcome to RPM TV. Your destination for entertainment,
-        music, shows and live television. Watch your favourite
-        content anytime, anywhere.
-      </p>
+<p>
+Welcome to RPM TV, your Gospel television station dedicated
+to reaching people with the message of Christ. Experience
+inspiring worship, powerful preaching, Bible teaching,
+prayer, testimonies and Christian programmes.
+</p>
 
-      <div class="hero-actions">
-        <a href="#live" class="btn btn-primary">▶ Watch Live</a>
-        <a href="#channels" class="btn btn-secondary">Explore Channels</a>
-      </div>
-    </div>
+<div class="hero-actions">
+<a href="#live" class="btn btn-primary">▶ Watch Gospel Live</a>
+<a href="#programs" class="btn btn-secondary">Explore Programmes</a>
+</div>
+</div>
 
-    <div class="hero-art">
-      <div class="art-logo">RPM<span>TV</span></div>
-      <div class="art-tag">LIVE • ENTERTAINMENT • TV</div>
-    </div>
+<div class="hero-art">
+<div class="art-logo">RPM<span>TV</span></div>
+<div class="art-tag">JESUS CHRIST • FAITH • HOPE • SALVATION</div>
+</div>
 
-  </div>
+</div>
+
+<div class="container">
+<div class="verse-banner">
+<div class="verse">
+"Go ye into all the world, and preach the gospel to every creature."
+</div>
+<div class="verse-ref">Mark 16:15</div>
+</div>
+</div>
 </section>
+
+<!-- LIVE PLAYER -->
 
 <section class="section" id="live">
-  <div class="container">
+<div class="container">
 
-    <div class="section-heading">
-      <div>
-        <h2>Live Television</h2>
-        <p>Watch RPM TV wherever you are.</p>
-      </div>
+<div class="section-heading">
+<div>
+<h2>Live Gospel Broadcasting</h2>
+<p>Worship, the Word of God and Christian inspiration.</p>
+</div>
 
-      <span class="live-btn">
-        <span class="dot"></span>
-        LIVE
-      </span>
-    </div>
+<span class="live-btn">
+<span class="dot"></span>
+LIVE
+</span>
+</div>
 
-    <div class="player-layout">
+<div class="player-layout">
 
-      <div class="player-card">
+<div class="player-card">
 
-        <div class="video-wrap">
+<div class="video-wrap">
+<video id="videoPlayer" controls playsinline autoplay muted></video>
 
-          <video id="videoPlayer"
-                 controls
-                 playsinline
-                 autoplay
-                 muted>
-          </video>
+<div class="player-overlay">
+<span class="live-label">LIVE</span>
+<span class="quality-label">GOSPEL TV</span>
+</div>
+</div>
 
-          <div class="player-overlay">
-            <span class="live-label">LIVE</span>
-            <span class="quality-label">HD</span>
-          </div>
+<div class="player-info">
+<div>
+<h3 id="currentChannel">RPM GOSPEL LIVE</h3>
+<p id="currentProgram">Broadcasting the message of Christ</p>
+</div>
 
-        </div>
+<div class="player-controls">
+<button class="control-btn" onclick="toggleMute()">🔊 Sound</button>
+<button class="control-btn" onclick="fullscreen()">⛶ Fullscreen</button>
+</div>
+</div>
 
-        <div class="player-info">
-          <div>
-            <h3 id="currentChannel">RPM TV LIVE</h3>
-            <p id="currentProgram">Welcome to RPM TV</p>
-          </div>
+<div class="stream-message" id="streamMessage">
+Welcome to RPM TV. Live broadcasting stream will be connected here.
+</div>
 
-          <div class="player-controls">
-            <button class="control-btn" onclick="toggleMute()">
-              🔊 Sound
-            </button>
-            <button class="control-btn" onclick="fullscreen()">
-              ⛶ Fullscreen
-            </button>
-          </div>
-        </div>
+</div>
 
-      </div>
+<!-- CHANNELS -->
 
-      <aside class="channel-panel" id="channels">
+<aside class="channel-panel" id="channels">
+<h3>Gospel Channels</h3>
 
-        <h3>Channels</h3>
+<div class="channel-list">
 
-        <div class="channel-list">
+<div class="channel active" onclick="changeChannel(0,this)">
+<div class="channel-icon">✝</div>
+<div class="channel-text">
+<strong>RPM Gospel Live</strong>
+<small>Gospel Broadcasting</small>
+</div>
+<div class="channel-status"></div>
+</div>
 
-          <div class="channel active"
-               onclick="changeChannel(0,this)">
-            <div class="channel-icon">📺</div>
-            <div class="channel-text">
-              <strong>RPM TV</strong>
-              <small>Main Channel</small>
-            </div>
-            <div class="channel-status"></div>
-          </div>
+<div class="channel" onclick="changeChannel(1,this)">
+<div class="channel-icon">🎵</div>
+<div class="channel-text">
+<strong>RPM Worship</strong>
+<small>Praise & Worship</small>
+</div>
+<div class="channel-status"></div>
+</div>
 
-          <div class="channel"
-               onclick="changeChannel(1,this)">
-            <div class="channel-icon">🎵</div>
-            <div class="channel-text">
-              <strong>RPM Music</strong>
-              <small>Music & Entertainment</small>
-            </div>
-            <div class="channel-status"></div>
-          </div>
+<div class="channel" onclick="changeChannel(2,this)">
+<div class="channel-icon">📖</div>
+<div class="channel-text">
+<strong>RPM Word</strong>
+<small>Preaching & Bible Teaching</small>
+</div>
+<div class="channel-status"></div>
+</div>
 
-          <div class="channel"
-               onclick="changeChannel(2,this)">
-            <div class="channel-icon">🌍</div>
-            <div class="channel-text">
-              <strong>RPM Africa</strong>
-              <small>African Entertainment</small>
-            </div>
-            <div class="channel-status"></div>
-          </div>
+<div class="channel" onclick="changeChannel(3,this)">
+<div class="channel-icon">🙏</div>
+<div class="channel-text">
+<strong>RPM Prayer</strong>
+<small>Prayer & Intercession</small>
+</div>
+<div class="channel-status"></div>
+</div>
 
-        </div>
+</div>
+</aside>
 
-      </aside>
-
-    </div>
-  </div>
+</div>
+</div>
 </section>
+
+<!-- GOSPEL CATEGORIES -->
 
 <section class="section">
-  <div class="container">
+<div class="container">
 
-    <div class="section-heading">
-      <div>
-        <h2>Explore RPM TV</h2>
-        <p>Entertainment for everyone.</p>
-      </div>
-    </div>
+<div class="section-heading">
+<div>
+<h2>Our Gospel Ministry</h2>
+<p>Content that inspires, teaches and strengthens faith.</p>
+</div>
+</div>
 
-    <div class="categories">
+<div class="categories">
 
-      <div class="category-card">
-        <div class="category-icon">🎵</div>
-        <h3>Music</h3>
-        <p>Music videos and your favourite sounds.</p>
-      </div>
+<div class="category-card">
+<div class="category-icon">🎵</div>
+<h3>Gospel Music</h3>
+<p>Spirit-filled songs, worship music and Christian praise.</p>
+</div>
 
-      <div class="category-card">
-        <div class="category-icon">🎬</div>
-        <h3>Entertainment</h3>
-        <p>Shows, lifestyle and entertainment.</p>
-      </div>
+<div class="category-card">
+<div class="category-icon">📖</div>
+<h3>Bible Teaching</h3>
+<p>Understanding Scripture and growing in the Word of God.</p>
+</div>
 
-      <div class="category-card">
-        <div class="category-icon">🌍</div>
-        <h3>Africa</h3>
-        <p>African stories, culture and creativity.</p>
-      </div>
+<div class="category-card">
+<div class="category-icon">🎤</div>
+<h3>Gospel Preaching</h3>
+<p>Messages of salvation, faith, grace and the love of Christ.</p>
+</div>
 
-      <div class="category-card">
-        <div class="category-icon">📡</div>
-        <h3>Live TV</h3>
-        <p>Watch live programmes and broadcasts.</p>
-      </div>
+<div class="category-card">
+<div class="category-icon">🙏</div>
+<h3>Prayer</h3>
+<p>Prayer, intercession and spiritual encouragement.</p>
+</div>
 
-    </div>
-  </div>
+<div class="category-card">
+<div class="category-icon">🕊️</div>
+<h3>Testimonies</h3>
+<p>Stories of God's goodness, healing, hope and transformation.</p>
+</div>
+
+<div class="category-card">
+<div class="category-icon">🎬</div>
+<h3>Christian Films</h3>
+<p>Faith-based films, drama and stories with Christian values.</p>
+</div>
+
+<div class="category-card">
+<div class="category-icon">⛪</div>
+<h3>Church Services</h3>
+<p>Church services, conferences and special Gospel gatherings.</p>
+</div>
+
+<div class="category-card">
+<div class="category-icon">🌍</div>
+<h3>Evangelism</h3>
+<p>Sharing the Gospel and reaching people with the message of Jesus.</p>
+</div>
+
+</div>
+</div>
 </section>
 
+<!-- PROGRAMME GUIDE -->
+
 <section class="section" id="programs">
-  <div class="container">
+<div class="container">
 
-    <div class="section-heading">
-      <div>
-        <h2>Programme Guide</h2>
-        <p>Discover what's coming up.</p>
-      </div>
-    </div>
+<div class="section-heading">
+<div>
+<h2>Gospel Programme Guide</h2>
+<p>A sample programme schedule. Official schedule will be managed through the station dashboard.</p>
+</div>
+</div>
 
-    <div class="program-grid">
+<div class="program-grid">
 
-      <div class="program-card">
-        <div class="program-time">08:00 — 12:00</div>
-        <h3>Morning Entertainment</h3>
-        <p>Music, entertainment and a fresh start to your day.</p>
-      </div>
+<div class="program-card">
+<div class="program-time">06:00 – 08:00</div>
+<h3>Morning Prayer & Devotion</h3>
+<p>Begin the day in prayer, Scripture and devotion.</p>
+</div>
 
-      <div class="program-card">
-        <div class="program-time">12:00 — 16:00</div>
-        <h3>RPM Music Mix</h3>
-        <p>Enjoy nonstop music and favourite hits.</p>
-      </div>
+<div class="program-card">
+<div class="program-time">08:00 – 10:00</div>
+<h3>Morning Gospel Worship</h3>
+<p>Uplifting Gospel music and praise.</p>
+</div>
 
-      <div class="program-card">
-        <div class="program-time">16:00 — 22:00</div>
-        <h3>Prime Entertainment</h3>
-        <p>Evening entertainment and featured programmes.</p>
-      </div>
+<div class="program-card">
+<div class="program-time">10:00 – 12:00</div>
+<h3>Bible Teaching</h3>
+<p>Learning and growing through God's Word.</p>
+</div>
 
-    </div>
+<div class="program-card">
+<div class="program-time">12:00 – 14:00</div>
+<h3>Gospel Preaching</h3>
+<p>Powerful messages of faith, salvation and hope.</p>
+</div>
 
-  </div>
+<div class="program-card">
+<div class="program-time">14:00 – 16:00</div>
+<h3>Testimony Hour</h3>
+<p>Stories of transformation and God's faithfulness.</p>
+</div>
+
+<div class="program-card">
+<div class="program-time">16:00 – 18:00</div>
+<h3>Afternoon Praise</h3>
+<p>Gospel music, praise and worship.</p>
+</div>
+
+<div class="program-card">
+<div class="program-time">18:00 – 20:00</div>
+<h3>Church & Ministry</h3>
+<p>Christian services, conferences and ministry programmes.</p>
+</div>
+
+<div class="program-card">
+<div class="program-time">20:00 – 22:00</div>
+<h3>Evening Word</h3>
+<p>Teaching, preaching and spiritual encouragement.</p>
+</div>
+
+<div class="program-card">
+<div class="program-time">22:00 – 06:00</div>
+<h3>Night Worship & Prayer</h3>
+<p>Gospel worship, prayer and inspirational broadcasts.</p>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- ABOUT -->
+
+<section class="section" id="about">
+<div class="container">
+
+<div class="about-card">
+<h2>About RPM TV</h2>
+
+<p>
+RPM TV is a Gospel Christian television ministry dedicated
+to spreading the Good News of Jesus Christ. Our mission is
+to reach people through Gospel music, worship, preaching,
+Bible teaching, testimonies, prayer, Christian films and
+ministry broadcasts. We desire to inspire faith, share hope,
+encourage believers and proclaim salvation through Jesus Christ.
+</p>
+
+<br>
+
+<p>
+<strong style="color:#f5c451">
+Reaching People with the Message of Christ.
+</strong>
+</p>
+</div>
+
+</div>
 </section>
 
 </main>
 
+<!-- FOOTER -->
+
 <footer class="footer">
-  <div class="container footer-content">
-    <div><strong>RPM TV</strong> — Feel the Entertainment.</div>
-    <div>© <span id="year"></span> RPM TV. All rights reserved.</div>
-  </div>
+<div class="container footer-content">
+
+<div>
+<strong>RPM TV</strong><br>
+Reaching People with the Message of Christ.
+</div>
+
+<div>
+Jesus Christ • Faith • Worship • Hope • Salvation
+</div>
+
+<div>
+© <span id="year"></span> RPM TV
+</div>
+
+</div>
 </footer>
 
 <script>
 
-const channels = [
-  {
-    name:"RPM TV LIVE",
-    program:"Welcome to RPM TV",
-    url:"https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8"
-  },
-  {
-    name:"RPM MUSIC",
-    program:"Music Channel Test",
-    url:"https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8"
-  },
-  {
-    name:"RPM AFRICA",
-    program:"African Entertainment Test",
-    url:"https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8"
-  }
+/*
+CHANNEL CONFIGURATION
+
+Replace the stream URLs with authorized streams
+when your actual broadcasting streams are ready.
+
+Do not use unauthorized copyrighted streams.
+*/
+
+const channels=[
+{
+name:"RPM GOSPEL LIVE",
+program:"Broadcasting the message of Christ",
+url:""
+},
+{
+name:"RPM WORSHIP",
+program:"Praise and Worship",
+url:""
+},
+{
+name:"RPM WORD",
+program:"Preaching and Bible Teaching",
+url:""
+},
+{
+name:"RPM PRAYER",
+program:"Prayer and Intercession",
+url:""
+}
 ];
 
 const video=document.getElementById("videoPlayer");
+const message=document.getElementById("streamMessage");
 let hls=null;
 
 function loadStream(url){
 
-  if(hls){
-    hls.destroy();
-    hls=null;
-  }
+if(hls){
+hls.destroy();
+hls=null;
+}
 
-  if(video.canPlayType("application/vnd.apple.mpegurl")){
-    video.src=url;
-  }
-  else if(Hls.isSupported()){
-    hls=new Hls();
-    hls.loadSource(url);
-    hls.attachMedia(video);
-  }
-  else{
-    alert("Your browser does not support HLS streaming.");
-  }
+video.pause();
+video.removeAttribute("src");
+video.load();
 
-  video.play().catch(()=>{});
+if(!url){
+message.textContent=
+"This channel is ready for its authorized live Gospel stream. Stream configuration will be available through the RPM TV dashboard.";
+return;
+}
+
+message.textContent="Connecting to live broadcast...";
+
+if(video.canPlayType("application/vnd.apple.mpegurl")){
+video.src=url;
+video.play().catch(()=>{});
+}
+else if(Hls.isSupported()){
+hls=new Hls();
+
+hls.loadSource(url);
+hls.attachMedia(video);
+
+hls.on(Hls.Events.MANIFEST_PARSED,()=>{
+video.play().catch(()=>{});
+});
+
+hls.on(Hls.Events.ERROR,(event,data)=>{
+if(data.fatal){
+message.textContent="Stream connection error. Please try again later.";
+}
+});
+}
+else{
+message.textContent="Your browser does not support this live stream format.";
+}
 }
 
 function changeChannel(index,element){
 
-  const channel=channels[index];
+const channel=channels[index];
 
-  document.getElementById("currentChannel").textContent=channel.name;
-  document.getElementById("currentProgram").textContent=channel.program;
+document.getElementById("currentChannel").textContent=channel.name;
+document.getElementById("currentProgram").textContent=channel.program;
 
-  document.querySelectorAll(".channel").forEach(c=>{
-    c.classList.remove("active");
-  });
+document.querySelectorAll(".channel").forEach(c=>{
+c.classList.remove("active");
+});
 
-  element.classList.add("active");
+element.classList.add("active");
 
-  loadStream(channel.url);
+loadStream(channel.url);
 }
 
 function toggleMute(){
-  video.muted=!video.muted;
-  video.play().catch(()=>{});
+video.muted=!video.muted;
+video.play().catch(()=>{});
 }
 
 function fullscreen(){
-  if(video.requestFullscreen){
-    video.requestFullscreen();
-  }
-  else if(video.webkitEnterFullscreen){
-    video.webkitEnterFullscreen();
-  }
+const wrap=document.querySelector(".video-wrap");
+
+if(wrap.requestFullscreen){
+wrap.requestFullscreen();
+}
+else if(video.webkitEnterFullscreen){
+video.webkitEnterFullscreen();
+}
 }
 
-document.getElementById("year").textContent=new Date().getFullYear();
+document.getElementById("year").textContent=
+new Date().getFullYear();
 
 loadStream(channels[0].url);
 
