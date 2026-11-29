@@ -29,11 +29,1302 @@ min-height:100vh;
 }
 
 button,input,select,textarea{font:inherit}
-
 button{cursor:pointer}
 
-.layout{
+.layout{display:flex;min-height:100vh}
+
+/* SIDEBAR */
+
+.sidebar{
+width:250px;
+background:#0b1220;
+border-right:1px solid var(--border);
+padding:22px 15px;
+position:fixed;
+top:0;bottom:0;left:0;
+overflow-y:auto;
+z-index:100;
+transition:.3s;
+}
+
+.brand{
 display:flex;
+align-items:center;
+gap:12px;
+padding:5px 10px 25px;
+border-bottom:1px solid var(--border);
+margin-bottom:22px;
+}
+
+.logo{
+width:45px;height:45px;
+border-radius:13px;
+background:linear-gradient(135deg,var(--blue),#0755b8);
+display:flex;align-items:center;justify-content:center;
+font-size:21px;font-weight:900;
+box-shadow:0 0 20px #168cff44;
+}
+
+.brand h2{font-size:19px;letter-spacing:1px}
+.brand p{color:var(--gold);font-size:10px;margin-top:4px;letter-spacing:1px}
+
+.nav-title{
+font-size:10px;color:#607087;font-weight:bold;
+letter-spacing:1.5px;padding:12px 12px 8px;
+}
+
+.nav-btn{
+width:100%;display:flex;align-items:center;gap:12px;
+padding:12px;margin:4px 0;border:0;border-radius:10px;
+background:transparent;color:#a9b7ca;text-align:left;
+font-size:13px;transition:.2s;
+}
+
+.nav-btn:hover{background:#17243a;color:white}
+
+.nav-btn.active{
+background:linear-gradient(90deg,#168cff33,#168cff08);
+color:#65b5ff;border-left:3px solid var(--blue);
+}
+
+.nav-icon{width:23px;text-align:center;font-size:16px}
+
+.sidebar-bottom{
+margin-top:28px;padding:14px;background:#111b2c;
+border:1px solid var(--border);border-radius:12px;
+}
+
+.sidebar-bottom p{font-size:12px;color:var(--muted);line-height:1.6}
+.sidebar-bottom strong{color:var(--gold)}
+
+/* MAIN */
+
+.main{margin-left:250px;width:calc(100% - 250px);min-height:100vh}
+
+.topbar{
+height:75px;display:flex;align-items:center;justify-content:space-between;
+padding:0 30px;background:#0b1220;border-bottom:1px solid var(--border);
+position:sticky;top:0;z-index:50;
+}
+
+.top-left{display:flex;align-items:center;gap:15px}
+
+.menu-btn{
+background:#17243a;border:1px solid var(--border);
+color:white;padding:9px 12px;border-radius:9px;display:none;
+}
+
+.topbar h3{font-size:17px}
+
+.topbar-right{display:flex;align-items:center;gap:12px}
+
+.status{
+display:flex;align-items:center;gap:8px;padding:8px 12px;
+border-radius:30px;background:#142237;font-size:11px;color:#a8b8cd;
+}
+
+.dot{width:8px;height:8px;border-radius:50%;background:#f59e0b}
+
+.admin-avatar{
+width:36px;height:36px;border-radius:50%;
+background:linear-gradient(135deg,#168cff,#094ba3);
+display:flex;align-items:center;justify-content:center;font-weight:bold;
+}
+
+.content{padding:28px;max-width:1500px;margin:auto}
+
+.section{display:none}
+.section.active{display:block}
+
+.page-heading{
+display:flex;justify-content:space-between;align-items:center;
+gap:15px;margin-bottom:25px;flex-wrap:wrap;
+}
+
+.page-heading h1{font-size:25px;margin-bottom:7px}
+.page-heading p{color:var(--muted);font-size:13px}
+
+.btn{
+border:0;border-radius:9px;padding:11px 15px;
+background:var(--blue);color:white;font-size:12px;font-weight:bold;
+transition:.2s;
+}
+
+.btn:hover{filter:brightness(1.15)}
+.btn.gold{background:var(--gold);color:#111}
+.btn.secondary{background:#1a2940;border:1px solid var(--border);color:white}
+.btn.danger{background:#7f1d1d}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+
+/* CARDS */
+
+.stats{
+display:grid;grid-template-columns:repeat(4,1fr);
+gap:16px;margin-bottom:22px;
+}
+
+.stat-card{
+background:linear-gradient(145deg,#142239,#101827);
+border:1px solid var(--border);border-radius:15px;padding:20px;
+}
+
+.stat-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:17px}
+
+.stat-icon{
+width:40px;height:40px;border-radius:11px;background:#168cff20;
+display:flex;align-items:center;justify-content:center;font-size:19px;
+}
+
+.stat-label{font-size:12px;color:var(--muted)}
+.stat-value{font-size:25px;font-weight:800;margin-top:7px}
+.stat-note{font-size:11px;color:#8292a9;margin-top:9px}
+
+.grid2{display:grid;grid-template-columns:1.4fr 1fr;gap:20px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+
+.quick-card{
+padding:20px;background:#142137;border:1px solid var(--border);
+border-radius:13px;cursor:pointer;transition:.2s;
+}
+
+.quick-card:hover{transform:translateY(-3px);border-color:#168cff66}
+.q-icon{font-size:24px;margin-bottom:14px}
+.quick-card h3{font-size:14px;margin-bottom:7px}
+.quick-card p{font-size:12px;color:var(--muted);line-height:1.6}
+.arrow{color:var(--blue);font-size:12px;margin-top:13px}
+
+/* PANELS */
+
+.panel{
+background:var(--panel);border:1px solid var(--border);
+border-radius:15px;overflow:hidden;margin-bottom:20px;
+}
+
+.panel-head{
+padding:18px 20px;display:flex;align-items:center;
+justify-content:space-between;gap:12px;border-bottom:1px solid var(--border);
+flex-wrap:wrap;
+}
+
+.panel-head h3{font-size:15px}
+.panel-body{padding:20px}
+
+/* TABLES */
+
+.table-wrap{overflow-x:auto}
+
+table{width:100%;border-collapse:collapse;min-width:650px}
+
+th,td{
+padding:14px 13px;border-bottom:1px solid var(--border);
+text-align:left;font-size:12px;
+}
+
+th{color:#8fa1b8;font-weight:600;background:#101a2a}
+td{color:#d5deeb}
+
+.empty{text-align:center;padding:40px 20px;color:var(--muted)}
+.empty .big{font-size:32px;margin-bottom:12px}
+
+.badge{
+display:inline-block;padding:5px 9px;border-radius:20px;
+font-size:10px;font-weight:bold;background:#1d3556;color:#76baff;
+}
+
+.badge.gold{background:#4a3a15;color:var(--gold)}
+.badge.green{background:#123523;color:#4ade80}
+.badge.gray{background:#263244;color:#aab8cb}
+
+/* FORMS */
+
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.form-group{margin-bottom:15px}
+.form-group.full{grid-column:1/-1}
+
+label{display:block;font-size:12px;color:#aab8ca;margin-bottom:8px}
+
+input,select,textarea{
+width:100%;background:#0b1422;color:white;
+border:1px solid #29374b;border-radius:9px;padding:12px;outline:none;
+}
+
+input:focus,select:focus,textarea:focus{border-color:var(--blue)}
+textarea{min-height:100px;resize:vertical}
+select option{background:#111b2c}
+
+.notice{
+padding:15px;border-radius:10px;background:#14243a;
+border:1px solid #254367;color:#a8c8ec;
+font-size:12px;line-height:1.7;margin-bottom:18px;
+}
+
+.notice.gold-notice{background:#302817;border-color:#64501e;color:#e6ce8c}
+.notice.warning{background:#351a1a;border-color:#6d3030;color:#ffb4b4}
+
+.placeholder-box{
+border:1px dashed #34445b;border-radius:12px;
+padding:30px;text-align:center;color:var(--muted);
+}
+
+.placeholder-box h3{color:white;margin:12px 0;font-size:15px}
+.placeholder-box p{font-size:12px;line-height:1.7}
+
+/* SCHEDULE */
+
+.schedule-row{
+display:flex;align-items:center;gap:15px;padding:15px;
+border-bottom:1px solid var(--border);
+}
+
+.schedule-time{min-width:110px;font-weight:bold;color:var(--gold);font-size:12px}
+.schedule-info h4{font-size:13px;margin-bottom:5px}
+.schedule-info p{font-size:11px;color:var(--muted)}
+
+/* ANALYTICS */
+
+.analytics-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+
+.analytics-card{
+background:#142137;border-radius:12px;padding:18px;border:1px solid var(--border);
+}
+
+.analytics-card h4{font-size:12px;color:var(--muted);margin-bottom:15px}
+.analytics-card .number{font-size:24px;font-weight:bold;color:var(--gold)}
+.analytics-card p{font-size:11px;margin-top:8px;color:#7f91a9}
+
+.footer{
+padding:20px;text-align:center;font-size:11px;color:#65758b;
+border-top:1px solid var(--border);margin-top:30px;
+}
+
+.mobile-overlay{display:none}
+
+/* MOBILE */
+
+@media(max-width:1100px){
+.stats{grid-template-columns:repeat(2,1fr)}
+.grid2{grid-template-columns:1fr}
+}
+
+@media(max-width:750px){
+
+.sidebar{transform:translateX(-100%);width:250px}
+.sidebar.open{transform:translateX(0)}
+
+.mobile-overlay.show{
+display:block;position:fixed;inset:0;background:#0009;z-index:90;
+}
+
+.main{margin-left:0;width:100%}
+.menu-btn{display:block}
+.topbar{padding:0 15px;height:65px}
+.content{padding:17px}
+.page-heading h1{font-size:21px}
+.stats{gap:10px}
+.stat-card{padding:14px}
+.stat-value{font-size:21px}
+.grid3{grid-template-columns:1fr}
+.analytics-grid{grid-template-columns:1fr}
+.form-grid{grid-template-columns:1fr}
+.form-group.full{grid-column:auto}
+.topbar h3{font-size:14px}
+.status{font-size:10px;padding:7px}
+.schedule-row{flex-wrap:wrap}
+}
+</style>
+</head>
+
+<body>
+
+<div class="mobile-overlay" id="overlay" onclick="toggleSidebar()"></div>
+
+<div class="layout">
+
+<aside class="sidebar" id="sidebar">
+
+<div class="brand">
+<div class="logo">RPM</div>
+<div>
+<h2>RPM TV</h2>
+<p>GOSPEL BROADCASTING</p>
+</div>
+</div>
+
+<div class="nav-title">CONTROL CENTER</div>
+
+<button class="nav-btn active" onclick="showPage('dashboard',this)">
+<span class="nav-icon">📊</span> Dashboard
+</button>
+
+<button class="nav-btn" onclick="showPage('channels',this)">
+<span class="nav-icon">📡</span> Channel Manager
+</button>
+
+<button class="nav-btn" onclick="showPage('videos',this)">
+<span class="nav-icon">🎬</span> Video Library
+</button>
+
+<button class="nav-btn" onclick="showPage('playlists',this)">
+<span class="nav-icon">🎵</span> Playlists
+</button>
+
+<button class="nav-btn" onclick="showPage('schedule',this)">
+<span class="nav-icon">📅</span> Programme Schedule
+</button>
+
+<div class="nav-title">MINISTRY CONTENT</div>
+
+<button class="nav-btn" onclick="showPage('jingles',this)">
+<span class="nav-icon">🙏</span> Gospel Jingles
+</button>
+
+<button class="nav-btn" onclick="showPage('announcements',this)">
+<span class="nav-icon">📢</span> Announcements
+</button>
+
+<button class="nav-btn" onclick="showPage('analytics',this)">
+<span class="nav-icon">📈</span> Visitor Analytics
+</button>
+
+<div class="nav-title">SYSTEM</div>
+
+<button class="nav-btn" onclick="showPage('settings',this)">
+<span class="nav-icon">⚙️</span> Settings
+</button>
+
+<div class="sidebar-bottom">
+<p><strong>RPM TV</strong><br>
+Reaching People with the Message of Christ.</p>
+</div>
+
+</aside>
+
+<main class="main">
+
+<header class="topbar">
+<div class="top-left">
+<button class="menu-btn" onclick="toggleSidebar()">☰</button>
+<h3 id="topTitle">Dashboard</h3>
+</div>
+
+<div class="topbar-right">
+<div class="status">
+<span class="dot"></span>
+Backend Not Connected
+</div>
+<div class="admin-avatar">R</div>
+</div>
+</header>
+
+<div class="content">
+
+<!-- DASHBOARD -->
+
+<section class="section active" id="dashboard">
+
+<div class="page-heading">
+<div>
+<h1>Welcome to RPM TV 🙏</h1>
+<p>Your Gospel broadcasting control room.</p>
+</div>
+<span class="badge gold">REACHING PEOPLE WITH THE MESSAGE OF CHRIST</span>
+</div>
+
+<div class="stats">
+
+<div class="stat-card">
+<div class="stat-top">
+<span class="stat-label">LIVE VIEWERS</span>
+<div class="stat-icon">📺</div>
+</div>
+<div class="stat-value">—</div>
+<div class="stat-note">Analytics not connected</div>
+</div>
+
+<div class="stat-card">
+<div class="stat-top">
+<span class="stat-label">TOTAL VIDEOS</span>
+<div class="stat-icon">🎬</div>
+</div>
+<div class="stat-value">—</div>
+<div class="stat-note">Video database not connected</div>
+</div>
+
+<div class="stat-card">
+<div class="stat-top">
+<span class="stat-label">ACTIVE CHANNELS</span>
+<div class="stat-icon">📡</div>
+</div>
+<div class="stat-value" id="dashboardChannels">0</div>
+<div class="stat-note">Channels saved on this browser</div>
+</div>
+
+<div class="stat-card">
+<div class="stat-top">
+<span class="stat-label">VISITORS TODAY</span>
+<div class="stat-icon">👥</div>
+</div>
+<div class="stat-value">—</div>
+<div class="stat-note">Analytics not connected</div>
+</div>
+
+</div>
+
+<div class="grid2">
+
+<div class="panel">
+<div class="panel-head">
+<h3>📡 Broadcast Status</h3>
+<span class="badge gray">NOT CONNECTED</span>
+</div>
+<div class="panel-body">
+<div class="placeholder-box">
+<div class="big">📺</div>
+<h3>No Broadcast Connected</h3>
+<p>Your live Gospel channel will appear here after we connect the broadcasting system.</p>
+</div>
+</div>
+</div>
+
+<div class="panel">
+<div class="panel-head">
+<h3>📅 Today's Programme</h3>
+<span class="badge gold">SAMPLE SCHEDULE</span>
+</div>
+<div class="panel-body">
+
+<div class="schedule-row">
+<div class="schedule-time">06:00 – 08:00</div>
+<div class="schedule-info">
+<h4>Morning Worship</h4>
+<p>Prayer, praise and worship</p>
+</div>
+</div>
+
+<div class="schedule-row">
+<div class="schedule-time">08:00 – 10:00</div>
+<div class="schedule-info">
+<h4>Word of God</h4>
+<p>Bible teaching and preaching</p>
+</div>
+</div>
+
+<div class="schedule-row">
+<div class="schedule-time">10:00 – 12:00</div>
+<div class="schedule-info">
+<h4>Gospel Music</h4>
+<p>Christian music and praise</p>
+</div>
+</div>
+
+<div class="schedule-row">
+<div class="schedule-time">12:00 – 14:00</div>
+<div class="schedule-info">
+<h4>Prayer & Testimonies</h4>
+<p>Prayer, faith and testimonies</p>
+</div>
+</div>
+
+<div class="notice gold-notice" style="margin-top:15px;margin-bottom:0">
+Sample programme times only.
+</div>
+
+</div>
+</div>
+
+<div class="panel">
+<div class="panel-head">
+<h3>⚡ Quick Actions</h3>
+</div>
+<div class="panel-body">
+<div class="grid3">
+
+<div class="quick-card" onclick="showPage('channels')">
+<div class="q-icon">📡</div>
+<h3>Manage Channels</h3>
+<p>Add Gospel channels and authorized streaming links.</p>
+<div class="arrow">Open Channel Manager →</div>
+</div>
+
+<div class="quick-card" onclick="showPage('videos')">
+<div class="q-icon">🎬</div>
+<h3>Video Library</h3>
+<p>Manage sermons, worship videos and Christian programmes.</p>
+<div class="arrow">Open Video Library →</div>
+</div>
+
+<div class="quick-card" onclick="showPage('schedule')">
+<div class="q-icon">📅</div>
+<h3>Programme Schedule</h3>
+<p>Organize broadcasting programmes by time.</p>
+<div class="arrow">Manage Schedule →</div>
+</div>
+
+</div>
+</div>
+</div>
+
+</section>
+
+<!-- CHANNEL MANAGER -->
+
+<section class="section" id="channels">
+
+<div class="page-heading">
+<div>
+<h1>Channel Manager 📡</h1>
+<p>Manage RPM TV Gospel broadcasting channels.</p>
+</div>
+<button class="btn" onclick="addChannel()">＋ Add Channel</button>
+</div>
+
+<div class="notice gold-notice">
+Manage your Gospel channels, programme titles and authorized HTTPS stream links. Channels are currently saved locally in this browser.
+</div>
+
+<div class="panel">
+<div class="panel-head">
+<h3>📺 Your Channels</h3>
+<span class="badge gold" id="channelCount">0 CHANNELS</span>
+</div>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>CHANNEL</th>
+<th>PROGRAMME</th>
+<th>STREAM URL</th>
+<th>STATUS</th>
+<th>ACTIONS</th>
+</tr>
+</thead>
+<tbody id="channelTable"></tbody>
+</table>
+</div>
+</div>
+
+<div class="panel" id="channelFormPanel">
+<div class="panel-head">
+<h3 id="channelFormTitle">➕ Add Channel</h3>
+</div>
+
+<div class="panel-body">
+
+<div class="form-grid">
+
+<div class="form-group">
+<label>Channel Name</label>
+<input id="channelName" placeholder="e.g. RPM Gospel Live">
+</div>
+
+<div class="form-group">
+<label>Programme Title</label>
+<input id="programmeName" placeholder="e.g. Live Worship">
+</div>
+
+<div class="form-group full">
+<label>Authorized Stream URL (HTTPS)</label>
+<input id="streamURL" type="url" placeholder="https://your-authorized-stream/live.m3u8">
+</div>
+
+<div class="form-group">
+<label>Channel Status</label>
+<select id="channelStatus">
+<option value="ON">ON</option>
+<option value="OFF">OFF</option>
+</select>
+</div>
+
+</div>
+
+<button class="btn" onclick="saveChannel()">💾 Save Channel</button>
+<button class="btn secondary" onclick="clearChannelForm()">Clear Form</button>
+
+</div>
+</div>
+
+</section>
+
+<!-- VIDEO LIBRARY -->
+
+<section class="section" id="videos">
+
+<div class="page-heading">
+<div>
+<h1>Video Library 🎬</h1>
+<p>Manage Gospel videos, sermons and Christian programmes.</p>
+</div>
+<button class="btn" onclick="showNotice()">＋ Upload Videos</button>
+</div>
+
+<div class="notice">
+Secure cloud video upload is not connected yet. We will add video storage, upload progress, title editing, categories and delete controls.
+</div>
+
+<div class="panel">
+<div class="panel-head"><h3>Media Library</h3></div>
+<div class="panel-body">
+<div class="placeholder-box">
+<div class="big">🎞️</div>
+<h3>Your Gospel Video Library</h3>
+<p>Uploaded videos will appear here. Manage sermons, worship, testimonies, Christian films and Bible teachings.</p>
+</div>
+</div>
+
+<div class="grid3">
+
+<div class="quick-card">
+<div class="q-icon">📖</div>
+<h3>Preaching</h3>
+<p>Bible teaching and sermons.</p>
+</div>
+
+<div class="quick-card">
+<div class="q-icon">🎶</div>
+<h3>Worship</h3>
+<p>Gospel praise and worship music.</p>
+</div>
+
+<div class="quick-card">
+<div class="q-icon">🕊️</div>
+<h3>Testimonies</h3>
+<p>Faith stories and Christian testimonies.</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- PLAYLISTS -->
+
+<section class="section" id="playlists">
+
+<div class="page-heading">
+<div>
+<h1>Playlists 🎵</h1>
+<p>Organize Gospel video playback.</p>
+</div>
+<button class="btn" onclick="showNotice()">＋ Create Playlist</button>
+</div>
+
+<div class="grid3">
+
+<div class="quick-card">
+<div class="q-icon">🎵</div>
+<h3>Gospel Music</h3>
+<p>Gospel music videos and praise songs.</p>
+<div class="arrow">Not connected</div>
+</div>
+
+<div class="quick-card">
+<div class="q-icon">🙏</div>
+<h3>Worship & Prayer</h3>
+<p>Worship sessions and prayer programmes.</p>
+<div class="arrow">Not connected</div>
+</div>
+
+<div class="quick-card">
+<div class="q-icon">📖</div>
+<h3>Word & Preaching</h3>
+<p>Sermons, Bible teaching and messages.</p>
+<div class="arrow">Not connected</div>
+</div>
+
+</div>
+
+<div class="panel" style="margin-top:20px">
+<div class="panel-head"><h3>Playlist Controls</h3></div>
+<div class="panel-body">
+<div class="notice">
+Shuffle, autoplay, repeat, video ordering and playlist saving will be connected to the broadcasting engine.
+</div>
+
+<button class="btn secondary" onclick="showNotice()">🔀 Shuffle Playlist</button>
+<button class="btn secondary" onclick="showNotice()">▶ Play Playlist</button>
+<button class="btn secondary" onclick="showNotice()">＋ Add Videos</button>
+</div>
+</div>
+
+</section>
+
+<!-- SCHEDULE -->
+
+<section class="section" id="schedule">
+
+<div class="page-heading">
+<div>
+<h1>Programme Schedule 📅</h1>
+<p>Plan your Gospel broadcasting throughout the day.</p>
+</div>
+<button class="btn" onclick="showNotice()">＋ Add Programme</button>
+</div>
+
+<div class="notice">
+Schedule controls will support a 24-hour clock, programme title, category, start/end times and assigned videos or channels.
+</div>
+
+<div class="panel">
+<div class="panel-head">
+<h3>Sample Daily Schedule</h3>
+<span class="badge gold">24-HOUR FORMAT</span>
+</div>
+
+<div class="panel-body">
+
+<div class="schedule-row">
+<div class="schedule-time">00:00 – 04:00</div>
+<div class="schedule-info"><h4>Night Prayer</h4><p>Prayer, worship and reflection</p></div>
+<span class="badge">Prayer</span>
+</div>
+
+<div class="schedule-row">
+<div class="schedule-time">04:00 – 06:00</div>
+<div class="schedule-info"><h4>Morning Devotion</h4><p>Bible reading and devotion</p></div>
+<span class="badge">Word</span>
+</div>
+
+<div class="schedule-row">
+<div class="schedule-time">06:00 – 08:00</div>
+<div class="schedule-info"><h4>Morning Worship</h4><p>Praise and worship</p></div>
+<span class="badge">Worship</span>
+</div>
+
+<div class="schedule-row">
+<div class="schedule-time">08:00 – 12:00</div>
+<div class="schedule-info"><h4>Gospel Music</h4><p>Gospel music and ministry</p></div>
+<span class="badge">Music</span>
+</div>
+
+<div class="schedule-row">
+<div class="schedule-time">12:00 – 14:00</div>
+<div class="schedule-info"><h4>Word & Teaching</h4><p>Christian teaching and preaching</p></div>
+<span class="badge">Teaching</span>
+</div>
+
+<div class="schedule-row">
+<div class="schedule-time">14:00 – 16:00</div>
+<div class="schedule-info"><h4>Testimonies</h4><p>Testimonies of God's goodness</p></div>
+<span class="badge">Testimony</span>
+</div>
+
+<div class="schedule-row">
+<div class="schedule-time">16:00 – 20:00</div>
+<div class="schedule-info"><h4>Gospel Music</h4><p>Music, praise and encouragement</p></div>
+<span class="badge">Music</span>
+</div>
+
+<div class="schedule-row">
+<div class="schedule-time">20:00 – 00:00</div>
+<div class="schedule-info"><h4>Evening Word</h4><p>Sermons, Bible teaching and prayer</p></div>
+<span class="badge">Word</span>
+</div>
+
+</div>
+</div>
+
+</section>
+
+<!-- JINGLES -->
+
+<section class="section" id="jingles">
+
+<div class="page-heading">
+<div>
+<h1>Gospel Jingles 🙏</h1>
+<p>RPM TV station IDs, Gospel messages and ministry promotions.</p>
+</div>
+<button class="btn" onclick="showNotice()">＋ Add Jingle</button>
+</div>
+
+<div class="grid3">
+
+<div class="quick-card">
+<div class="q-icon">📺</div>
+<h3>Station ID</h3>
+<p>RPM TV — Reaching People with the Message of Christ.</p>
+</div>
+
+<div class="quick-card">
+<div class="q-icon">✝️</div>
+<h3>Gospel Message</h3>
+<p>Short messages about Jesus Christ and salvation.</p>
+</div>
+
+<div class="quick-card">
+<div class="q-icon">🎵</div>
+<h3>Music Jingles</h3>
+<p>Musical station identifications and transitions.</p>
+</div>
+
+</div>
+
+<div class="panel" style="margin-top:20px">
+<div class="panel-head"><h3>Jingle Library</h3></div>
+<div class="panel-body">
+<div class="placeholder-box">
+<div class="big">🎧</div>
+<h3>No Jingles Uploaded</h3>
+<p>Your station jingles and Gospel announcements will appear here after storage is connected.</p>
+</div>
+</div>
+
+</section>
+
+<!-- ANNOUNCEMENTS -->
+
+<section class="section" id="announcements">
+
+<div class="page-heading">
+<div>
+<h1>Announcements 📢</h1>
+<p>Share Christian events, ministry updates and Gospel notices.</p>
+</div>
+<button class="btn" onclick="showNotice()">＋ New Announcement</button>
+</div>
+
+<div class="notice gold-notice">
+Christian ministry notices, church events, prayer meetings, conferences, Gospel outreach and ministry announcements.
+</div>
+
+<div class="panel">
+<div class="panel-head"><h3>Announcement Board</h3></div>
+<div class="panel-body">
+<div class="placeholder-box">
+<div class="big">📢</div>
+<h3>No Announcements Yet</h3>
+<p>Announcements will be managed here after we connect the database.</p>
+</div>
+</div>
+
+</section>
+
+<!-- ANALYTICS -->
+
+<section class="section" id="analytics">
+
+<div class="page-heading">
+<div>
+<h1>Visitor Analytics 📈</h1>
+<p>Monitor RPM TV audience activity.</p>
+</div>
+</div>
+
+<div class="notice warning">
+Real visitor statistics are not yet connected. We will connect genuine website tracking instead of displaying fake numbers.
+</div>
+
+<div class="analytics-grid">
+
+<div class="analytics-card">
+<h4>TODAY</h4>
+<div class="number">—</div>
+<p>Visitors today</p>
+</div>
+
+<div class="analytics-card">
+<h4>THIS WEEK</h4>
+<div class="number">—</div>
+<p>Visitors this week</p>
+</div>
+
+<div class="analytics-card">
+<h4>THIS MONTH</h4>
+<div class="number">—</div>
+<p>Visitors this month</p>
+</div>
+
+</div>
+
+<div class="panel" style="margin-top:20px">
+<div class="panel-head"><h3>Audience Activity</h3></div>
+<div class="panel-body">
+<div class="placeholder-box">
+<div class="big">📊</div>
+<h3>Analytics Connection Pending</h3>
+<p>We will add daily, weekly and monthly visitors, live viewers, page views and audience trends.</p>
+</div>
+</div>
+
+<div class="panel">
+<div class="panel-head"><h3>Analytics Features Planned</h3></div>
+<div class="panel-body">
+<div class="grid3">
+
+<div class="quick-card">
+<h3>👥 Visitors</h3>
+<p>Unique daily, weekly and monthly visitors.</p>
+</div>
+
+<div class="quick-card">
+<h3>📱 Devices</h3>
+<p>Mobile, computer and tablet audience.</p>
+</div>
+
+<div class="quick-card">
+<h3>🌍 Locations</h3>
+<p>Audience countries and regions where available.</p>
+</div>
+
+</div>
+</div>
+</div>
+
+</section>
+
+<!-- SETTINGS -->
+
+<section class="section" id="settings">
+
+<div class="page-heading">
+<div>
+<h1>Station Settings ⚙️</h1>
+<p>RPM TV broadcasting and website configuration.</p>
+</div>
+</div>
+
+<div class="panel">
+<div class="panel-head"><h3>Station Information</h3></div>
+
+<div class="panel-body">
+
+<div class="form-grid">
+
+<div class="form-group">
+<label>Station Name</label>
+<input value="RPM TV" readonly>
+</div>
+
+<div class="form-group">
+<label>Station Slogan</label>
+<input value="Reaching People with the Message of Christ" readonly>
+</div>
+
+<div class="form-group">
+<label>Broadcast Category</label>
+<input value="Christian / Gospel Television" readonly>
+</div>
+
+<div class="form-group">
+<label>Broadcast Status</label>
+<input value="Not connected" readonly>
+</div>
+
+</div>
+
+<div class="notice">
+Settings are currently a visual preview. Actual configuration will be saved securely after backend setup.
+</div>
+</div>
+
+<div class="panel">
+<div class="panel-head"><h3>System Connections</h3></div>
+<div class="panel-body">
+
+<div class="schedule-row">
+<div class="schedule-info"><h4>Video Storage</h4><p>Cloud video storage</p></div>
+<span class="badge gray">NOT CONNECTED</span>
+</div>
+
+<div class="schedule-row">
+<div class="schedule-info"><h4>Database</h4><p>Channels, videos and programme schedules</p></div>
+<span class="badge gray">NOT CONNECTED</span>
+</div>
+
+<div class="schedule-row">
+<div class="schedule-info"><h4>Visitor Analytics</h4><p>Website visitor tracking</p></div>
+<span class="badge gray">NOT CONNECTED</span>
+</div>
+
+<div class="schedule-row">
+<div class="schedule-info"><h4>Admin Security</h4><p>Secure administrator authentication</p></div>
+<span class="badge gold">TO BE CONFIGURED</span>
+</div>
+
+</div>
+</div>
+
+</section>
+
+</div>
+
+<footer class="footer">
+RPM TV • Reaching People with the Message of Christ • Admin Control Room
+</footer>
+
+</main>
+</div>
+
+<script>
+
+/* NAVIGATION */
+
+const pageTitles={
+dashboard:"Dashboard",
+channels:"Channel Manager",
+videos:"Video Library",
+playlists:"Playlists",
+schedule:"Programme Schedule",
+jingles:"Gospel Jingles",
+announcements:"Announcements",
+analytics:"Visitor Analytics",
+settings:"Station Settings"
+};
+
+function showPage(page,button){
+
+document.querySelectorAll(".section").forEach(s=>{
+s.classList.remove("active");
+});
+
+const target=document.getElementById(page);
+
+if(target){
+target.classList.add("active");
+}
+
+document.querySelectorAll(".nav-btn").forEach(b=>{
+b.classList.remove("active");
+});
+
+if(button){
+button.classList.add("active");
+}else{
+document.querySelectorAll(".nav-btn").forEach(b=>{
+if(b.getAttribute("onclick") &&
+b.getAttribute("onclick").includes("'"+page+"'")){
+b.classList.add("active");
+}
+});
+}
+
+document.getElementById("topTitle").textContent=
+pageTitles[page]||"RPM TV";
+
+window.scrollTo({top:0,behavior:"smooth"});
+
+if(window.innerWidth<=750){
+document.getElementById("sidebar").classList.remove("open");
+document.getElementById("overlay").classList.remove("show");
+}
+
+}
+
+function toggleSidebar(){
+document.getElementById("sidebar").classList.toggle("open");
+document.getElementById("overlay").classList.toggle("show");
+}
+
+function showNotice(){
+alert(
+"RPM TV Control Room\n\n"+
+"This feature is not connected yet.\n\n"+
+"We will connect the secure database, uploads and broadcasting system in future steps."
+);
+}
+
+/* CHANNEL MANAGER */
+
+let rpmChannels=[];
+
+try{
+rpmChannels=JSON.parse(localStorage.getItem("rpm_tv_channels")||"[]");
+}catch(e){
+rpmChannels=[];
+}
+
+let editingChannel=-1;
+
+function saveChannelsToBrowser(){
+localStorage.setItem("rpm_tv_channels",JSON.stringify(rpmChannels));
+}
+
+function escapeChannelText(value){
+return String(value||"").replace(/[&<>"']/g,function(c){
+return {
+"&":"&amp;",
+"<":"&lt;",
+">":"&gt;",
+'"':"&quot;",
+"'":"&#39;"
+}[c];
+});
+}
+
+function renderChannels(){
+
+const table=document.getElementById("channelTable");
+const count=document.getElementById("channelCount");
+const dashboardCount=document.getElementById("dashboardChannels");
+
+if(!table)return;
+
+count.textContent=rpmChannels.length+" CHANNELS";
+
+if(dashboardCount){
+dashboardCount.textContent=rpmChannels.filter(c=>c.status==="ON").length;
+}
+
+if(rpmChannels.length===0){
+
+table.innerHTML=`
+<tr>
+<td colspan="5" class="empty">
+<div class="big">📡</div>
+No channels yet.<br>
+Tap Add Channel to create your first Gospel channel.
+</td>
+</tr>`;
+
+return;
+}
+
+table.innerHTML=rpmChannels.map((c,i)=>`
+
+<tr>
+
+<td><strong>${escapeChannelText(c.name)}</strong></td>
+
+<td>${escapeChannelText(c.programme)}</td>
+
+<td>
+<span title="${escapeChannelText(c.url)}">
+${escapeChannelText(
+c.url ? (c.url.length>35?c.url.substring(0,35)+"...":c.url) : "Not configured"
+)}
+</span>
+</td>
+
+<td>
+<span class="badge ${c.status==="ON"?"green":"gray"}">
+${escapeChannelText(c.status)}
+</span>
+</td>
+
+<td>
+<button class="btn secondary" onclick="editChannel(${i})">Edit</button>
+<button class="btn danger" onclick="deleteChannel(${i})">Delete</button>
+</td>
+
+</tr>
+
+`).join("");
+
+}
+
+function addChannel(){
+
+clearChannelForm();
+
+document.getElementById("channelFormTitle").textContent="➕ Add Channel";
+
+document.getElementById("channelName").focus();
+
+document.getElementById("channelFormPanel").scrollIntoView({
+behavior:"smooth",
+block:"start"
+});
+
+}
+
+function saveChannel(){
+
+const name=document.getElementById("channelName").value.trim();
+const programme=document.getElementById("programmeName").value.trim();
+const url=document.getElementById("streamURL").value.trim();
+const status=document.getElementById("channelStatus").value;
+
+if(!name){
+alert("Please enter a channel name.");
+return;
+}
+
+if(!programme){
+alert("Please enter the programme title.");
+return;
+}
+
+if(url && !url.toLowerCase().startsWith("https://")){
+alert("Stream URL must start with https://");
+return;
+}
+
+const channel={
+name:name,
+programme:programme,
+url:url,
+status:status
+};
+
+if(editingChannel>=0){
+rpmChannels[editingChannel]=channel;
+}else{
+rpmChannels.push(channel);
+}
+
+saveChannelsToBrowser();
+renderChannels();
+clearChannelForm();
+
+alert("Channel saved successfully on this browser.");
+
+}
+
+function editChannel(index){
+
+const c=rpmChannels[index];
+
+document.getElementById("channelName").value=c.name;
+document.getElementById("programmeName").value=c.programme;
+document.getElementById("streamURL").value=c.url;
+document.getElementById("channelStatus").value=c.status;
+
+editingChannel=index;
+
+document.getElementById("channelFormTitle").textContent="✏️ Edit Channel";
+
+document.getElementById("channelFormPanel").scrollIntoView({
+behavior:"smooth",
+block:"start"
+});
+
+}
+
+function deleteChannel(index){
+
+if(!confirm("Are you sure you want to delete this channel?")){
+return;
+}
+
+rpmChannels.splice(index,1);
+
+saveChannelsToBrowser();
+renderChannels();
+clearChannelForm();
+
+}
+
+function clearChannelForm(){
+
+document.getElementById("channelName").value="";
+document.getElementById("programmeName").value="";
+document.getElementById("streamURL").value="";
+document.getElementById("channelStatus").value="ON";
+
+editingChannel=-1;
+
+document.getElementById("channelFormTitle").textContent="➕ Add Channel";
+
+}
+
+/* INITIALIZE */
+
+renderChannels();
+
+</script>
+
+</body>
+</html>
 min-height:100vh;
 }
 
