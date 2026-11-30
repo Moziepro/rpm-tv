@@ -27,9 +27,7 @@
 }
 
 body{
-background:
-radial-gradient(circle at 10% 0%,rgba(22,140,255,.09),transparent 30%),
-var(--bg);
+background:radial-gradient(circle at 10% 0%,rgba(22,140,255,.09),transparent 30%),var(--bg);
 color:var(--text);
 font-family:Inter,Roboto,"Segoe UI",Arial,sans-serif;
 min-height:100vh;
@@ -112,9 +110,7 @@ box-shadow:0 0 12px #ff4040;
 animation:pulse 1.5s infinite;
 }
 
-@keyframes pulse{
-50%{opacity:.4}
-}
+@keyframes pulse{50%{opacity:.4}}
 
 /* HERO */
 
@@ -194,9 +190,7 @@ min-height:285px;
 border-radius:24px;
 border:1px solid rgba(22,140,255,.2);
 overflow:hidden;
-background:
-radial-gradient(circle at 70% 40%,rgba(22,140,255,.32),transparent 45%),
-linear-gradient(135deg,#111e34,#080d19);
+background:radial-gradient(circle at 70% 40%,rgba(22,140,255,.32),transparent 45%),linear-gradient(135deg,#111e34,#080d19);
 display:flex;
 align-items:center;
 justify-content:center;
@@ -239,7 +233,7 @@ letter-spacing:2px;
 z-index:2;
 }
 
-/* VERSE BANNER */
+/* VERSE */
 
 .verse-banner{
 margin-top:28px;
@@ -687,7 +681,6 @@ font-family:inherit;
 }
 
 .admin-field input:focus,
-.admin-field select:focus,
 .admin-field textarea:focus{
 border-color:#168cff;
 }
@@ -771,6 +764,113 @@ margin-top:15px;
 line-height:1.7;
 }
 
+/* ADMIN LOGIN */
+
+#adminLogin{
+display:none;
+position:fixed;
+inset:0;
+z-index:10001;
+overflow-y:auto;
+background:
+radial-gradient(circle at top,rgba(22,140,255,.15),transparent 40%),
+#080d19;
+}
+
+#adminLogin.open{display:block}
+
+.login-wrapper{
+min-height:100vh;
+display:grid;
+place-items:center;
+padding:20px;
+}
+
+.login-card{
+width:min(430px,100%);
+background:#101a2b;
+border:1px solid rgba(255,255,255,.09);
+border-radius:22px;
+padding:30px;
+text-align:center;
+box-shadow:0 25px 80px rgba(0,0,0,.45);
+}
+
+.login-cross{
+width:70px;
+height:70px;
+border-radius:20px;
+background:linear-gradient(135deg,#168cff,#0754ba);
+display:grid;
+place-items:center;
+font-size:32px;
+margin:0 auto 20px;
+box-shadow:0 0 30px rgba(22,140,255,.25);
+}
+
+.login-card h2{
+font-size:24px;
+font-weight:900;
+margin-bottom:8px;
+}
+
+.login-card h2 span{color:#168cff}
+
+.login-subtitle{
+color:#94a4bd;
+font-size:12px;
+margin-bottom:25px;
+}
+
+.login-card input{
+width:100%;
+padding:14px;
+background:#080d19;
+border:1px solid rgba(255,255,255,.12);
+border-radius:11px;
+color:white;
+font-size:16px;
+outline:none;
+}
+
+.login-card input:focus{border-color:#168cff}
+
+.login-button{
+width:100%;
+margin-top:15px;
+padding:14px;
+border:none;
+border-radius:11px;
+background:linear-gradient(135deg,#168cff,#075bc7);
+color:white;
+font-size:13px;
+font-weight:900;
+}
+
+.login-error{
+color:#ff6565;
+font-size:12px;
+margin-top:13px;
+min-height:18px;
+}
+
+.login-back{
+margin-top:20px;
+background:#1a2a42;
+color:white;
+border:1px solid var(--border);
+padding:11px 15px;
+border-radius:9px;
+font-size:12px;
+}
+
+.login-security-note{
+font-size:10px;
+color:#71819b;
+line-height:1.6;
+margin-top:18px;
+}
+
 /* MOBILE */
 
 @media(max-width:850px){
@@ -796,6 +896,7 @@ line-height:1.7;
 .admin-stat h2{font-size:24px}
 .admin-title h1{font-size:23px}
 .admin-button{padding:11px 12px}
+.login-card{padding:24px 19px}
 }
 </style>
 </head>
@@ -833,6 +934,56 @@ WATCH LIVE
 
 </div>
 </header>
+
+<!-- ADMIN LOGIN -->
+
+<div id="adminLogin">
+
+<div class="login-wrapper">
+
+<div class="login-card">
+
+<div class="login-cross">✝</div>
+
+<h2>RPM <span>TV</span> ADMIN</h2>
+
+<p class="login-subtitle">
+AUTHORIZED STATION MANAGEMENT
+</p>
+
+<div class="admin-field" style="text-align:left">
+
+<label for="adminPasswordInput">
+Administrator Password
+</label>
+
+<input
+id="adminPasswordInput"
+type="password"
+placeholder="Enter administrator password"
+autocomplete="current-password"
+onkeydown="if(event.key==='Enter')adminLogin()"
+>
+
+</div>
+
+<button class="login-button" onclick="adminLogin()">
+LOGIN TO CONTROL ROOM
+</button>
+
+<p id="adminLoginError" class="login-error"></p>
+
+<button class="login-back" onclick="closeAdmin()">
+← BACK TO WEBSITE
+</button>
+
+<p class="login-security-note">
+RPM TV • Reaching People with the Message of Christ.
+</p>
+
+</div>
+</div>
+</div>
 
 <!-- ADMIN DASHBOARD -->
 
@@ -931,7 +1082,6 @@ STOP PLAYER
 </button>
 
 </div>
-
 </div>
 
 <!-- ANALYTICS -->
@@ -1420,7 +1570,12 @@ Jesus Christ • Faith • Worship • Hope • Salvation
 
 <script>
 
-/* CHANNEL CONFIGURATION */
+/* ===============================
+   RPM TV CONFIGURATION
+================================ */
+
+/* CHANGE THIS PASSWORD BEFORE PUBLISHING */
+const RPM_ADMIN_PASSWORD="RPM2026!";
 
 const channels=[
 {
@@ -1451,7 +1606,76 @@ const message=document.getElementById("streamMessage");
 let hls=null;
 let playerStopped=false;
 
-/* STREAM PLAYER */
+/* ===============================
+   ADMIN LOGIN
+================================ */
+
+function openAdmin(){
+
+document.getElementById("adminLogin").classList.add("open");
+
+document.getElementById("adminPasswordInput").value="";
+document.getElementById("adminLoginError").textContent="";
+
+setTimeout(()=>{
+document.getElementById("adminPasswordInput").focus();
+},100);
+
+}
+
+function adminLogin(){
+
+const entered=
+document.getElementById("adminPasswordInput").value;
+
+if(entered!==RPM_ADMIN_PASSWORD){
+
+document.getElementById("adminLoginError").textContent=
+"Incorrect password. Access denied.";
+
+document.getElementById("adminPasswordInput").value="";
+
+return;
+
+}
+
+document.getElementById("adminLogin").classList.remove("open");
+
+document.getElementById("adminScreen").classList.add("open");
+
+document.getElementById("adminChannelName").value=
+channels[0].name;
+
+document.getElementById("adminProgramName").value=
+channels[0].program;
+
+document.getElementById("adminStreamURL").value=
+channels[0].url;
+
+document.getElementById("manageChannelName").value=
+channels[0].name;
+
+document.getElementById("manageProgramName").value=
+channels[0].program;
+
+document.getElementById("manageStreamURL").value=
+channels[0].url;
+
+updateAdminStatus();
+
+}
+
+function closeAdmin(){
+
+document.getElementById("adminScreen").classList.remove("open");
+
+document.getElementById("adminLogin").classList.remove("open");
+
+}
+
+/* ===============================
+   STREAM PLAYER
+================================ */
 
 function loadStream(url){
 
@@ -1467,17 +1691,24 @@ video.load();
 playerStopped=false;
 
 if(!url){
+
 message.textContent=
 "This channel is ready for its authorized live Gospel stream. Add the stream URL through the RPM TV dashboard.";
+
 return;
+
 }
 
 message.textContent="Connecting to live broadcast...";
 
 if(video.canPlayType("application/vnd.apple.mpegurl")){
+
 video.src=url;
+
 video.play().catch(()=>{});
+
 }
+
 else if(window.Hls && Hls.isSupported()){
 
 hls=new Hls();
@@ -1486,30 +1717,46 @@ hls.loadSource(url);
 hls.attachMedia(video);
 
 hls.on(Hls.Events.MANIFEST_PARSED,()=>{
+
 video.play().catch(()=>{});
+
 });
 
 hls.on(Hls.Events.ERROR,(event,data)=>{
+
 if(data.fatal){
-message.textContent="Stream connection error. Please check the stream URL or try again later.";
+
+message.textContent=
+"Stream connection error. Please check the stream URL or try again later.";
+
 }
+
 });
 
 }
+
 else{
-message.textContent="Your browser does not support this live stream format.";
-}
+
+message.textContent=
+"Your browser does not support this live stream format.";
 
 }
 
-/* CHANNEL SWITCHING */
+}
+
+/* ===============================
+   CHANNEL SWITCHING
+================================ */
 
 function changeChannel(index,element){
 
 const channel=channels[index];
 
-document.getElementById("currentChannel").textContent=channel.name;
-document.getElementById("currentProgram").textContent=channel.program;
+document.getElementById("currentChannel").textContent=
+channel.name;
+
+document.getElementById("currentProgram").textContent=
+channel.program;
 
 document.querySelectorAll(".channel").forEach(c=>{
 c.classList.remove("active");
@@ -1521,7 +1768,9 @@ loadStream(channel.url);
 
 }
 
-/* PLAYER CONTROLS */
+/* ===============================
+   PLAYER CONTROLS
+================================ */
 
 function toggleMute(){
 
@@ -1544,46 +1793,35 @@ video.webkitEnterFullscreen();
 
 }
 
-/* ADMIN DASHBOARD */
-
-function openAdmin(){
-
-document.getElementById("adminScreen").classList.add("open");
-
-document.getElementById("adminChannelName").value=channels[0].name;
-document.getElementById("adminProgramName").value=channels[0].program;
-document.getElementById("adminStreamURL").value=channels[0].url;
-
-document.getElementById("manageChannelName").value=channels[0].name;
-document.getElementById("manageProgramName").value=channels[0].program;
-document.getElementById("manageStreamURL").value=channels[0].url;
-
-updateAdminStatus();
-
-}
-
-function closeAdmin(){
-
-document.getElementById("adminScreen").classList.remove("open");
-
-}
-
-/* SAVE BROADCAST */
+/* ===============================
+   SAVE BROADCAST
+================================ */
 
 function saveBroadcast(){
 
-const name=document.getElementById("adminChannelName").value.trim();
-const program=document.getElementById("adminProgramName").value.trim();
-const url=document.getElementById("adminStreamURL").value.trim();
+const name=
+document.getElementById("adminChannelName").value.trim();
+
+const program=
+document.getElementById("adminProgramName").value.trim();
+
+const url=
+document.getElementById("adminStreamURL").value.trim();
 
 if(!name || !program){
+
 alert("Please enter the channel name and programme title.");
+
 return;
+
 }
 
 if(url && !url.startsWith("https://")){
+
 alert("Stream URL must use HTTPS.");
+
 return;
+
 }
 
 channels[0].name=name;
@@ -1593,13 +1831,17 @@ channels[0].url=url;
 saveRPMData();
 
 document.getElementById("currentChannel").textContent=name;
+
 document.getElementById("currentProgram").textContent=program;
 
 document.getElementById("manageChannelName").value=name;
+
 document.getElementById("manageProgramName").value=program;
+
 document.getElementById("manageStreamURL").value=url;
 
 document.querySelector(".channel-text strong").textContent=name;
+
 document.querySelector(".channel-text small").textContent=program;
 
 loadStream(url);
@@ -1610,7 +1852,9 @@ alert("RPM TV broadcast settings saved successfully.");
 
 }
 
-/* CHANNEL MANAGER */
+/* ===============================
+   CHANNEL MANAGER
+================================ */
 
 function saveChannelManager(){
 
@@ -1627,32 +1871,46 @@ saveBroadcast();
 
 }
 
-/* TEST STREAM */
+/* ===============================
+   TEST STREAM
+================================ */
 
 function testBroadcast(){
 
-const url=document.getElementById("adminStreamURL").value.trim();
+const url=
+document.getElementById("adminStreamURL").value.trim();
 
 if(!url){
+
 alert("Enter your authorized HTTPS stream URL first.");
+
 return;
+
 }
 
 if(!url.startsWith("https://")){
+
 alert("Stream URL must use HTTPS.");
+
 return;
+
 }
 
 channels[0].url=url;
 
-document.getElementById("currentChannel").textContent=channels[0].name;
-document.getElementById("currentProgram").textContent=channels[0].program;
+document.getElementById("currentChannel").textContent=
+channels[0].name;
+
+document.getElementById("currentProgram").textContent=
+channels[0].program;
 
 loadStream(url);
 
 }
 
-/* STOP PLAYER */
+/* ===============================
+   STOP PLAYER
+================================ */
 
 function stopBroadcast(){
 
@@ -1667,7 +1925,8 @@ hls=null;
 
 playerStopped=true;
 
-message.textContent="Broadcast playback stopped by station administrator.";
+message.textContent=
+"Broadcast playback stopped by station administrator.";
 
 document.getElementById("adminBroadcastStatus").textContent=
 "● PLAYER STOPPED";
@@ -1677,23 +1936,30 @@ document.getElementById("adminBroadcastStatus").className=
 
 }
 
-/* STATUS DISPLAY */
+/* ===============================
+   STATUS DISPLAY
+================================ */
 
 function updateAdminStatus(){
 
-const status=document.getElementById("adminBroadcastStatus");
+const status=
+document.getElementById("adminBroadcastStatus");
 
 if(playerStopped){
 
 status.textContent="● PLAYER STOPPED";
 status.className="admin-status";
 
-}else if(channels[0].url){
+}
+
+else if(channels[0].url){
 
 status.textContent="● STREAM CONFIGURED";
 status.className="admin-status online";
 
-}else{
+}
+
+else{
 
 status.textContent="● STREAM NOT CONFIGURED";
 status.className="admin-status";
@@ -1702,13 +1968,18 @@ status.className="admin-status";
 
 }
 
-/* SAVE TO THIS BROWSER */
+/* ===============================
+   LOCAL SETTINGS STORAGE
+================================ */
 
 function saveRPMData(){
 
 try{
 
-localStorage.setItem("rpmTVChannels",JSON.stringify(channels));
+localStorage.setItem(
+"rpmTVChannels",
+JSON.stringify(channels)
+);
 
 }catch(e){
 
@@ -1718,13 +1989,16 @@ console.log("Could not save RPM TV settings.");
 
 }
 
-/* LOAD SAVED SETTINGS */
+/* ===============================
+   LOAD SETTINGS
+================================ */
 
 function loadRPMData(){
 
 try{
 
-const saved=localStorage.getItem("rpmTVChannels");
+const saved=
+localStorage.getItem("rpmTVChannels");
 
 if(saved){
 
@@ -1734,9 +2008,14 @@ if(Array.isArray(data) && data.length===channels.length){
 
 data.forEach((savedChannel,index)=>{
 
-channels[index].name=savedChannel.name || channels[index].name;
-channels[index].program=savedChannel.program || channels[index].program;
-channels[index].url=savedChannel.url || "";
+channels[index].name=
+savedChannel.name || channels[index].name;
+
+channels[index].program=
+savedChannel.program || channels[index].program;
+
+channels[index].url=
+savedChannel.url || "";
 
 });
 
@@ -1752,7 +2031,9 @@ console.log("RPM TV settings could not be loaded.");
 
 }
 
-/* BACKUP SETTINGS */
+/* ===============================
+   BACKUP SETTINGS
+================================ */
 
 function exportRPMSettings(){
 
@@ -1770,14 +2051,18 @@ const file=new Blob(
 const link=document.createElement("a");
 
 link.href=URL.createObjectURL(file);
+
 link.download="rpm-tv-settings-backup.json";
+
 link.click();
 
 URL.revokeObjectURL(link.href);
 
 }
 
-/* INITIALIZE WEBSITE */
+/* ===============================
+   INITIALIZE WEBSITE
+================================ */
 
 document.getElementById("year").textContent=
 new Date().getFullYear();
