@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -447,817 +446,1502 @@ box-shadow:0 4px 20px rgba(20,40,80,.04)
 body.light-mode .control:hover,body.light-mode .btn:hover{filter:brightness(.97)}
 </style>
 </head>
-
 <body>
-<header class="header">
-<div class="container nav">
-<a href="#" class="logo"><span class="logo-icon">✝</span> RPM <span class="logo-tv">TV</span></a>
-<nav class="navlinks">
-<a href="#">Home</a><a href="#live">Live Gospel</a>
-<a href="#channels">Channels</a><a href="#programs">Programmes</a><a href="#about">About</a>
-</nav>
-<div class="nav-actions">
-<button class="control" id="themeToggle" onclick="toggleTheme()">🌙 DARK</button>
-<a href="#live" class="pill"><span class="live-dot"></span> WATCH LIVE</a>
-<button class="control" onclick="openAdmin()">⚙ ADMIN</button>
-</div>
-</div>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="#" class="brand">
+      <span class="brand-icon">✝</span>
+      <span class="brand-text">
+        <strong>RPM TV</strong>
+        <small>GOSPEL TELEVISION</small>
+      </span>
+    </a>
+
+    <nav class="main-nav">
+      <a href="#home">Home</a>
+      <a href="#live">Live Gospel</a>
+      <a href="#channels">Channels</a>
+      <a href="#programmes">Programmes</a>
+      <a href="#about">About</a>
+    </nav>
+
+    <div class="header-actions">
+      <button id="themeToggle" class="theme-toggle" onclick="toggleTheme()">☀️</button>
+      <a href="#live" class="btn btn-primary">▶ Watch Live</a>
+      <button class="btn btn-outline" onclick="openAdmin()">⚙ Admin</button>
+    </div>
+  </div>
 </header>
 
-<main id="mainContent">
-<section class="hero">
-<div class="container hero-grid">
-<div>
-<div class="eyebrow">GOSPEL TELEVISION · CHRISTIAN MINISTRY</div>
-<h1>Watch the Gospel.<br><span class="gradient">Grow in Faith.</span></h1>
-<p class="hero-copy">Welcome to RPM TV, your Gospel television station dedicated to reaching people with the message of Christ. Experience inspiring worship, powerful preaching, Bible teaching, prayer, testimonies and Christian programmes.</p>
-<div class="hero-buttons">
-<a href="#live" class="btn btn-primary">▶ Watch Gospel Live</a>
-<a href="#programs" class="btn btn-secondary">Explore Programmes</a>
-</div>
-</div>
-<div class="hero-art">
-<div class="art-logo">RPM<span>TV</span></div>
-<div class="art-tag">JESUS CHRIST · FAITH · HOPE · SALVATION</div>
-</div>
-</div>
-<div class="container">
-<div class="verse">
-<div class="verse-text">“Go ye into all the world, and preach the gospel to every creature.”</div>
-<div class="verse-ref">Mark 16:15</div>
-</div>
-</div>
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="container hero-content">
+    <div class="hero-badge">✝ GOSPEL TELEVISION · CHRISTIAN MINISTRY</div>
+
+    <h1>Watch the Gospel.<br>
+      <span>Grow in Faith.</span>
+    </h1>
+
+    <p>
+      Welcome to RPM TV, your Gospel television station dedicated
+      to reaching people with the message of Christ. Experience
+      inspiring worship, powerful preaching, Bible teaching,
+      prayer, testimonies and Christian programmes.
+    </p>
+
+    <div class="hero-actions">
+      <a href="#live" class="btn btn-primary">▶ Watch Gospel Live</a>
+      <a href="#programmes" class="btn btn-outline">Explore Programmes</a>
+    </div>
+
+    <div class="hero-verse">
+      <span>📖</span>
+      <p>
+        "Go into all the world and preach the gospel to all creation."
+      </p>
+      <small>MARK 16:15</small>
+    </div>
+  </div>
 </section>
 
-<section class="section" id="live">
-<div class="container">
-<div class="section-head">
-<div><h2>Live Gospel Broadcasting</h2><p>Worship, the Word of God and Christian inspiration.</p></div>
-<span class="pill"><span class="live-dot"></span> LIVE</span>
-</div>
-<div class="player-grid">
-<div class="player-card">
-<div class="video-wrap" id="videoWrap">
-<video id="videoPlayer" controls playsinline preload="none"></video>
-<div class="video-badges"><span class="live-label">LIVE</span></div>
-<div class="rpm-watermark">
-<div class="rpm-watermark-cross">✝</div>
-<div class="rpm-watermark-text"><div class="rpm-watermark-name">RPM <span>TV</span></div></div>
-</div>
-<div class="broadcast-lower-third" id="broadcastLowerThird">
-<div class="lower-third-accent"></div>
-<div class="lower-third-content">
-<span class="lower-third-label">NOW ON RPM TV</span>
-<div class="lower-third-program" id="lowerThirdProgram">Loading programme…</div>
-<div class="lower-third-tagline"></div>
-</div>
-</div>
-<div class="broadcast-ticker" id="broadcastTicker">
-<div class="ticker-brand">✝ <span>RPM TV</span></div>
-<div class="ticker-content">
-<div class="ticker-track" id="tickerTrack">
-<div class="ticker-text" id="tickerText">
-<span class="ticker-highlight">WELCOME TO RPM TV ✝</span>
-&nbsp;&nbsp; Reaching People with the Message of Christ.
-&nbsp;&nbsp; Jesus Christ is Lord.
-&nbsp;&nbsp; God's Word brings faith, hope and salvation.
-&nbsp;&nbsp; “Go ye into all the world, and preach the gospel to every creature.” — Mark 16:15
-&nbsp;&nbsp; Join us in prayer and worship.
-&nbsp;&nbsp; Stay connected with RPM TV for Gospel preaching, Bible teaching, worship and testimonies.
-&nbsp;&nbsp; <span class="ticker-highlight">JESUS CHRIST · FAITH · HOPE · SALVATION</span>
-</div>
-<div class="ticker-text" id="tickerTextDuplicate" aria-hidden="true"></div>
-</div>
-</div>
-</div>
-<div class="player-overlay" id="playerOverlay">
-<button class="big-play" onclick="playStream()" aria-label="Play stream">▶</button>
-</div>
-<div class="player-status" id="playerStatus">Ready to connect</div>
-</div>
-<div class="player-info">
-<div><h3 id="currentChannel">RPM GOSPEL LIVE</h3><p id="currentProgram"></p></div>
-<div class="player-controls">
-<button class="control" id="playPauseBtn" onclick="togglePlay()">▶ Play</button>
-<button class="control" id="muteBtn" onclick="toggleMute()">🔊 Sound</button>
-<button class="control" onclick="goFullscreen()">⛶ Fullscreen</button>
-<button class="control" onclick="retryStream()">↻ Retry</button>
-</div>
-</div>
-<div class="stream-message">
-<span id="streamMessage">Welcome to Rod Of Power Ministry TV. Configure your live stream in Admin to begin broadcasting.</span>
-<button class="retry-btn" id="retryButton" onclick="retryStream()" style="display:none">RECONNECT</button>
-</div>
-</div>
+<!-- LIVE TV -->
+<section class="live-section" id="live">
+  <div class="container">
 
-<aside class="channel-panel" id="channels">
-<h3>Gospel Channels</h3>
-<div class="channel-list">
-<button class="channel active" onclick="selectChannel(0,this)">
-<span class="channel-icon">✝</span><span class="channel-text"><strong>RPM Gospel Live</strong><small>Gospel Broadcasting</small></span><span class="channel-status"></span>
-</button>
-<button class="channel" onclick="selectChannel(1,this)">
-<span class="channel-icon">🎵</span><span class="channel-text"><strong>RPM Worship</strong><small>Praise & Worship</small></span><span class="channel-status"></span>
-</button>
-<button class="channel" onclick="selectChannel(2,this)">
-<span class="channel-icon">📖</span><span class="channel-text"><strong>RPM Word</strong><small>Preaching & Bible Teaching</small></span><span class="channel-status"></span>
-</button>
-<button class="channel" onclick="selectChannel(3,this)">
-<span class="channel-icon">🙏</span><span class="channel-text"><strong>RPM Prayer</strong><small>Prayer & Intercession</small></span><span class="channel-status"></span>
-</button>
-</div>
-</aside>
-</div>
-</div>
+    <div class="section-heading">
+      <div>
+        <span class="section-label">NOW BROADCASTING</span>
+        <h2>Watch RPM TV Live</h2>
+      </div>
+      <span class="live-badge"><span class="live-dot"></span> LIVE</span>
+    </div>
+
+    <div class="live-layout">
+
+      <!-- PLAYER -->
+      <div class="player-container">
+
+        <div class="video-wrapper" id="videoWrapper">
+
+          <video
+            id="videoPlayer"
+            controls
+            playsinline
+            preload="none">
+          </video>
+
+          <div class="player-watermark">
+            <strong>RPM</strong>
+            <span>TV</span>
+          </div>
+
+          <div class="player-live-label">
+            <span class="live-dot"></span> LIVE
+          </div>
+
+          <div class="lower-third" id="lowerThird">
+            <strong>RPM TV</strong>
+            <span id="currentProgramTitle">Gospel Television</span>
+          </div>
+
+          <div class="ticker">
+            <div class="ticker-content" id="tickerContent">
+              Welcome to RPM TV Gospel Television —
+              Reaching People with the Message of Christ —
+              Worship, Prayer, Preaching, Bible Teaching and Testimonies.
+            </div>
+          </div>
+
+          <div class="play-overlay" id="playOverlay">
+            <button onclick="playVideo()" class="big-play-btn">▶</button>
+            <p>Watch Gospel Live</p>
+          </div>
+
+          <div class="player-status" id="playerStatus">
+            Ready to watch
+          </div>
+
+        </div>
+
+        <div class="player-controls-extra">
+          <button onclick="retryStream()" class="btn btn-outline">
+            ↻ Reconnect
+          </button>
+
+          <button onclick="goFullscreen()" class="btn btn-outline">
+            ⛶ Fullscreen
+          </button>
+        </div>
+
+      </div>
+
+      <!-- CHANNEL LIST -->
+      <aside class="channel-sidebar" id="channels">
+        <div class="sidebar-heading">
+          <h3>Our Channels</h3>
+          <span>Choose a channel</span>
+        </div>
+
+        <button class="channel-card active" onclick="selectChannel('live')">
+          <span class="channel-icon">📺</span>
+          <span class="channel-info">
+            <strong>RPM Gospel Live</strong>
+            <small>Main Gospel Broadcast</small>
+          </span>
+          <span class="channel-indicator">●</span>
+        </button>
+
+        <button class="channel-card" onclick="selectChannel('worship')">
+          <span class="channel-icon">🎵</span>
+          <span class="channel-info">
+            <strong>RPM Worship</strong>
+            <small>Worship & Praise</small>
+          </span>
+        </button>
+
+        <button class="channel-card" onclick="selectChannel('word')">
+          <span class="channel-icon">📖</span>
+          <span class="channel-info">
+            <strong>RPM Word</strong>
+            <small>Preaching & Bible Teaching</small>
+          </span>
+        </button>
+
+        <button class="channel-card" onclick="selectChannel('prayer')">
+          <span class="channel-icon">🙏</span>
+          <span class="channel-info">
+            <strong>RPM Prayer</strong>
+            <small>Prayer & Intercession</small>
+          </span>
+        </button>
+
+        <div class="channel-note">
+          <span>✝</span>
+          <p>Christ-centred broadcasting, bringing faith, hope and salvation.</p>
+        </div>
+      </aside>
+
+    </div>
+  </div>
 </section>
 
-<section class="section">
-<div class="container">
-<div class="section-head"><div><h2>Our Gospel Ministry</h2><p>Content that inspires, teaches and strengthens faith.</p></div></div>
-<div class="categories">
-<article class="category"><div class="category-icon">🎵</div><h3>Gospel Music</h3><p>Spirit-filled songs, worship music and Christian praise.</p></article>
-<article class="category"><div class="category-icon">📖</div><h3>Bible Teaching</h3><p>Understanding Scripture and growing in the Word of God.</p></article>
-<article class="category"><div class="category-icon">🎤</div><h3>Gospel Preaching</h3><p>Messages of salvation, faith, grace and the love of Christ.</p></article>
-<article class="category"><div class="category-icon">🙏</div><h3>Prayer</h3><p>Prayer, intercession and spiritual encouragement.</p></article>
-<article class="category"><div class="category-icon">🕊️</div><h3>Testimonies</h3><p>Stories of God's goodness, hope and transformation.</p></article>
-<article class="category"><div class="category-icon">🎬</div><h3>Christian Films</h3><p>Faith-based films, drama and stories with Christian values.</p></article>
-<article class="category"><div class="category-icon">⛪</div><h3>Church Services</h3><p>Church services, conferences and special Gospel gatherings.</p></article>
-<article class="category"><div class="category-icon">🌍</div><h3>Evangelism</h3><p>Sharing the Gospel and reaching people with the message of Jesus.</p></article>
-</div>
-</div>
+<!-- GOSPEL PROGRAMMES -->
+<section class="categories-section" id="categories">
+  <div class="container">
+
+    <div class="section-heading">
+      <div>
+        <span class="section-label">OUR CONTENT</span>
+        <h2>Explore Gospel Programmes</h2>
+      </div>
+    </div>
+
+    <div class="category-grid">
+
+      <div class="category-card">
+        <div class="category-icon">🎵</div>
+        <h3>Gospel Music</h3>
+        <p>Inspirational Christian music and songs of praise.</p>
+      </div>
+
+      <div class="category-card">
+        <div class="category-icon">🙏</div>
+        <h3>Prayer</h3>
+        <p>Prayer sessions, intercession and spiritual encouragement.</p>
+      </div>
+
+      <div class="category-card">
+        <div class="category-icon">🎤</div>
+        <h3>Preaching</h3>
+        <p>Powerful messages proclaiming the Word of God.</p>
+      </div>
+
+      <div class="category-card">
+        <div class="category-icon">📖</div>
+        <h3>Bible Teaching</h3>
+        <p>Grow in knowledge, understanding and faith in Scripture.</p>
+      </div>
+
+      <div class="category-card">
+        <div class="category-icon">✨</div>
+        <h3>Testimonies</h3>
+        <p>Stories of God's goodness, healing and transformation.</p>
+      </div>
+
+      <div class="category-card">
+        <div class="category-icon">⛪</div>
+        <h3>Church Services</h3>
+        <p>Worship services and church gatherings.</p>
+      </div>
+
+      <div class="category-card">
+        <div class="category-icon">🎬</div>
+        <h3>Christian Films</h3>
+        <p>Faith-based films and inspirational Christian stories.</p>
+      </div>
+
+      <div class="category-card">
+        <div class="category-icon">🌍</div>
+        <h3>Evangelism</h3>
+        <p>Sharing the Gospel and the message of salvation.</p>
+      </div>
+
+    </div>
+  </div>
 </section>
 
-<section class="section" id="programs">
-<div class="container">
-<div class="section-head">
-<div><h2>Gospel Programme Guide</h2><p>Daily Gospel programming · Uganda time (EAT)</p></div>
-<span class="pill">📅 DAILY SCHEDULE</span>
-</div>
-<div class="now-playing-grid">
-<article class="now-card">
-<div class="now-label"><span class="live-dot"></span> NOW ON AIR</div>
-<h3 class="now-title" id="nowTitle">Loading programme…</h3>
-<p class="now-description" id="nowDescription">Finding the current programme.</p>
-<div class="now-time" id="nowTime">--:--</div>
-<div class="progress-track"><div class="progress-fill" id="nowProgress"></div></div>
-<div class="uganda-clock" id="ugandaClock">Uganda time: --:--:--</div>
-</article>
-<article class="now-card next">
-<div class="now-label">⏭ UP NEXT</div>
-<h3 class="now-title" id="nextTitle">Loading…</h3>
-<p class="now-description" id="nextDescription">The next programme will appear here.</p>
-<div class="now-time" id="nextTime">--:--</div>
-</article>
-</div>
-<div class="program-grid" id="programGrid">
-<article class="program" id="program-0"><div class="program-time">06:00 – 08:00</div><h3>Morning Prayer & Devotion</h3><p>Begin the day in prayer, Scripture and devotion.</p></article>
-<article class="program" id="program-1"><div class="program-time">08:00 – 10:00</div><h3>Morning Gospel Worship</h3><p>Uplifting Gospel music and praise.</p></article>
-<article class="program" id="program-2"><div class="program-time">10:00 – 12:00</div><h3>Bible Teaching</h3><p>Learning and growing through God's Word.</p></article>
-<article class="program" id="program-3"><div class="program-time">12:00 – 14:00</div><h3>Gospel Preaching</h3><p>Messages of faith, salvation and hope.</p></article>
-<article class="program" id="program-4"><div class="program-time">14:00 – 16:00</div><h3>Testimony Hour</h3><p>Stories of transformation and God's faithfulness.</p></article>
-<article class="program" id="program-5"><div class="program-time">16:00 – 18:00</div><h3>Afternoon Praise</h3><p>Gospel music, praise and worship.</p></article>
-<article class="program" id="program-6"><div class="program-time">18:00 – 20:00</div><h3>Church & Ministry</h3><p>Services, conferences and ministry programmes.</p></article>
-<article class="program" id="program-7"><div class="program-time">20:00 – 22:00</div><h3>Evening Word</h3><p>Teaching, preaching and spiritual encouragement.</p></article>
-<article class="program" id="program-8"><div class="program-time">22:00 – 06:00</div><h3>Night Worship & Prayer</h3><p>Gospel worship, prayer and inspirational broadcasts.</p></article>
-</div>
-</div>
+<!-- PROGRAMME GUIDE -->
+<section class="programmes-section" id="programmes">
+  <div class="container">
+
+    <div class="section-heading">
+      <div>
+        <span class="section-label">BROADCAST SCHEDULE</span>
+        <h2>Programme Guide</h2>
+        <p>Daily Gospel television programming</p>
+      </div>
+    </div>
+
+    <div class="programme-layout">
+
+      <div class="programme-list">
+
+        <div class="programme-item">
+          <span class="programme-time">06:00 – 08:00</span>
+          <div class="programme-details">
+            <strong>Morning Prayer & Devotion</strong>
+            <small>Begin your day in God's presence.</small>
+          </div>
+        </div>
+
+        <div class="programme-item">
+          <span class="programme-time">08:00 – 10:00</span>
+          <div class="programme-details">
+            <strong>Morning Gospel Worship</strong>
+            <small>Music, praise and worship.</small>
+          </div>
+        </div>
+
+        <div class="programme-item">
+          <span class="programme-time">10:00 – 12:00</span>
+          <div class="programme-details">
+            <strong>Bible Teaching</strong>
+            <small>Understanding the Word of God.</small>
+          </div>
+        </div>
+
+        <div class="programme-item">
+          <span class="programme-time">12:00 – 14:00</span>
+          <div class="programme-details">
+            <strong>Gospel Preaching</strong>
+            <small>Messages of faith and salvation.</small>
+          </div>
+        </div>
+
+        <div class="programme-item">
+          <span class="programme-time">14:00 – 16:00</span>
+          <div class="programme-details">
+            <strong>Testimony Hour</strong>
+            <small>Stories of God's faithfulness.</small>
+          </div>
+        </div>
+
+        <div class="programme-item">
+          <span class="programme-time">16:00 – 18:00</span>
+          <div class="programme-details">
+            <strong>Afternoon Praise</strong>
+            <small>Gospel music and praise.</small>
+          </div>
+        </div>
+
+        <div class="programme-item">
+          <span class="programme-time">18:00 – 20:00</span>
+          <div class="programme-details">
+            <strong>Church & Ministry</strong>
+            <small>Church services and ministry programmes.</small>
+          </div>
+        </div>
+
+        <div class="programme-item">
+          <span class="programme-time">20:00 – 22:00</span>
+          <div class="programme-details">
+            <strong>Evening Word</strong>
+            <small>Evening preaching and Bible teaching.</small>
+          </div>
+        </div>
+
+        <div class="programme-item">
+          <span class="programme-time">22:00 – 06:00</span>
+          <div class="programme-details">
+            <strong>Night Worship & Prayer</strong>
+            <small>Worship, prayer and spiritual reflection.</small>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- NOW AND NEXT -->
+      <div class="programme-sidebar">
+
+        <div class="now-card">
+          <span class="section-label">NOW ON AIR</span>
+          <h3 id="nowOnAir">Gospel Television</h3>
+          <p id="nowTime">Live Broadcast</p>
+          <span class="live-badge"><span class="live-dot"></span> ON AIR</span>
+        </div>
+
+        <div class="next-card">
+          <span class="section-label">UP NEXT</span>
+          <h3 id="upNext">Gospel Programming</h3>
+          <p>Stay tuned to RPM TV.</p>
+        </div>
+
+        <div class="schedule-note">
+          <span>🕐</span>
+          <p>All programme times are East Africa Time (EAT), Uganda.</p>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
 </section>
 
-<section class="section" id="about">
-<div class="container">
-<article class="about-card">
-<h2>About RPM TV</h2>
-<p>RPM TV is a Gospel Christian television ministry dedicated to spreading the Good News of Jesus Christ. Our mission is to reach people through Gospel music, worship, preaching, Bible teaching, testimonies, prayer, Christian films and ministry broadcasts. We desire to inspire faith, share hope, encourage believers and proclaim salvation through Jesus Christ.</p>
-<p class="mission">Reaching People with the Message of Christ.</p>
-</article>
-</div>
-</section>
-</main>
+<!-- ABOUT -->
+<section class="about-section" id="about">
+  <div class="container about-content">
 
-<footer class="footer">
-<div class="container footer-row">
-<div><strong>RPM TV</strong><br>Reaching People with the Message of Christ.</div>
-<div>Jesus Christ · Faith · Worship · Hope · Salvation</div>
-<div>© <span id="year">2026</span> RPM TV</div>
-</div>
+    <div class="about-logo">
+      <div class="logo-symbol">✝</div>
+      <h2>RPM TV</h2>
+      <span>GOSPEL TELEVISION</span>
+    </div>
+
+    <div class="about-text">
+      <span class="section-label">OUR MISSION</span>
+      <h2>Reaching People with the Message of Christ.</h2>
+
+      <p>
+        RPM TV is a Christian Gospel television platform committed
+        to spreading the Gospel of Jesus Christ through television
+        and digital broadcasting.
+      </p>
+
+      <p>
+        Our mission is to share the Word of God, inspire worship,
+        strengthen believers, encourage prayer and bring the message
+        of hope and salvation to people everywhere.
+      </p>
+
+      <div class="about-values">
+        <span>✝ Faith</span>
+        <span>♥ Hope</span>
+        <span>🙏 Prayer</span>
+        <span>📖 God's Word</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="container footer-content">
+
+    <div class="footer-brand">
+      <strong>✝ RPM TV</strong>
+      <span>Gospel Television</span>
+      <p>Reaching People with the Message of Christ.</p>
+    </div>
+
+    <div class="footer-links">
+      <a href="#home">Home</a>
+      <a href="#live">Watch Live</a>
+      <a href="#channels">Channels</a>
+      <a href="#programmes">Programmes</a>
+      <a href="#about">About Us</a>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© <span id="footerYear"></span> RPM TV. All rights reserved.</p>
+      <p>Jesus Christ · Faith · Hope · Salvation</p>
+    </div>
+
+  </div>
 </footer>
 
-<div class="overlay" id="loginOverlay" aria-hidden="true">
-<div class="login-wrap">
-<div class="login-card">
-<div class="login-icon">✝</div>
-<h2>RPM <span>TV</span> ADMIN</h2>
-<p>AUTHORIZED STATION MANAGEMENT</p>
-<div class="field">
-<label for="adminPassword">Administrator password</label>
-<input id="adminPassword" type="password" autocomplete="current-password" placeholder="Enter password" onkeydown="if(event.key==='Enter')loginAdmin()">
-</div>
-<button class="btn btn-primary login-submit" onclick="loginAdmin()">LOGIN TO CONTROL ROOM</button>
-<div class="error" id="loginError"></div>
-<button class="control" onclick="closeAdmin()">← Back to website</button>
-</div>
-</div>
+<!-- ADMIN LOGIN -->
+<div class="modal-overlay" id="adminLogin">
+  <div class="modal-box">
+
+    <button class="modal-close" onclick="closeAdmin()">✕</button>
+
+    <div class="admin-logo">✝ RPM TV</div>
+    <h2>Administrator Login</h2>
+    <p>Manage your Gospel television broadcast.</p>
+
+    <form onsubmit="loginAdmin(event)">
+      <label for="adminPassword">Admin Password</label>
+      <input
+        type="password"
+        id="adminPassword"
+        placeholder="Enter administrator password"
+        required>
+
+      <button type="submit" class="btn btn-primary full-width">
+        Login to Dashboard
+      </button>
+    </form>
+
+    <div class="login-error" id="loginError"></div>
+
+  </div>
 </div>
 
-<div class="overlay" id="adminOverlay" aria-hidden="true">
-<header class="admin-head">
-<div class="admin-head-inner">
-<strong>✝ RPM TV | CONTROL ROOM</strong>
-<button class="control danger" onclick="closeAdmin()">EXIT</button>
-</div>
-</header>
-<div class="admin-content">
-<h1>Station Control Room</h1>
-<p class="sub">Manage your Gospel television broadcast.</p>
-<div class="admin-box">
-<h3>📡 Broadcast Configuration</h3>
-<div class="field"><label for="settingName">Channel name</label><input id="settingName" value="RPM GOSPEL LIVE"></div>
-<div class="field"><label for="settingProgram">Programme title</label><input id="settingProgram" value="Gospel Broadcast"></div>
-<div class="field"><label for="settingUrl">Live stream URL (HTTPS HLS .m3u8)</label><input id="settingUrl" placeholder="https://your-authorized-stream-url/live.m3u8"></div>
-<div class="admin-actions">
-<button class="btn btn-primary" onclick="saveSettings()">SAVE SETTINGS & LOAD STREAM</button>
-<button class="control" onclick="testStream()">TEST STREAM</button>
-<button class="control danger" onclick="stopStream()">STOP PLAYER</button>
-</div>
-</div>
-<div class="admin-box">
-<h3>📊 Audience Analytics</h3>
-<div class="admin-note">Live viewers and visitor totals are not connected to an analytics backend yet. This dashboard does not invent visitor numbers.</div>
-</div>
-<div class="admin-box">
-<h3>✝ Station Information</h3>
-<p class="sub">RPM TV · Gospel Television · Reaching People with the Message of Christ.</p>
-<div class="admin-note">This admin login is a front-end demonstration. Do not use it to protect confidential settings; a real secure administrator system requires server-side authentication.</div>
-</div>
-<div class="admin-box">
-<h3>Backup</h3>
-<button class="control" onclick="backupSettings()">DOWNLOAD SETTINGS BACKUP</button>
-</div>
-</div>
-</div>
+<!-- ADMIN DASHBOARD -->
+<div class="modal-overlay" id="adminDashboard">
+  <div class="admin-dashboard">
 
+    <div class="admin-header">
+      <div>
+        <span class="section-label">RPM TV CONTROL</span>
+        <h2>Broadcast Dashboard</h2>
+      </div>
+
+      <button class="modal-close" onclick="closeAdmin()">✕</button>
+    </div>
+
+    <div class="admin-tabs">
+      <button class="admin-tab active" onclick="showAdminTab('broadcast')">
+        📡 Broadcast
+      </button>
+
+      <button class="admin-tab" onclick="showAdminTab('analytics')">
+        📊 Analytics
+      </button>
+
+      <button class="admin-tab" onclick="showAdminTab('station')">
+        ⚙ Station Settings
+      </button>
+    </div>
+
+    <!-- BROADCAST SETTINGS -->
+    <div class="admin-tab-content active" id="adminBroadcast">
+
+      <h3>Broadcast Configuration</h3>
+
+      <label>Channel Name</label>
+      <input type="text" id="adminChannelName" placeholder="RPM Gospel Live">
+
+      <label>Current Programme</label>
+      <input type="text" id="adminProgramName" placeholder="Gospel Worship">
+
+      <label>Streaming URL (HLS / M3U8)</label>
+      <input
+        type="url"
+        id="adminStreamUrl"
+        placeholder="https://your-stream-url/live.m3u8">
+
+      <div class="admin-actions">
+        <button class="btn btn-primary" onclick="saveBroadcast()">
+          💾 Save Broadcast
+        </button>
+
+        <button class="btn btn-outline" onclick="testStream()">
+          ▶ Test Stream
+        </button>
+
+        <button class="btn btn-danger" onclick="stopStream()">
+          ■ Stop Stream
+        </button>
+      </div>
+
+      <div class="admin-message" id="adminMessage"></div>
+
+    </div>
+
+    <!-- ANALYTICS -->
+    <div class="admin-tab-content" id="adminAnalytics">
+
+      <h3>Audience Analytics</h3>
+
+      <div class="analytics-grid">
+
+        <div class="analytics-card">
+          <span>Current Viewers</span>
+          <strong id="viewerCount">—</strong>
+        </div>
+
+        <div class="analytics-card">
+          <span>Broadcast Status</span>
+          <strong id="broadcastStatus">Offline</strong>
+        </div>
+
+        <div class="analytics-card">
+          <span>Active Channel</span>
+          <strong id="analyticsChannel">RPM TV</strong>
+        </div>
+
+      </div>
+
+      <p class="admin-notice">
+        Viewer statistics require a connected analytics service.
+        The figures shown here are not independently verified
+        audience measurements.
+      </p>
+
+    </div>
+
+    <!-- STATION SETTINGS -->
+    <div class="admin-tab-content" id="adminStation">
+
+      <h3>Station Information</h3>
+
+      <label>Station Name</label>
+      <input type="text" id="stationName" value="RPM TV">
+
+      <label>Station Slogan</label>
+      <input
+        type="text"
+        id="stationSlogan"
+        value="Reaching People with the Message of Christ.">
+
+      <label>Station Description</label>
+      <textarea id="stationDescription" rows="4">RPM TV Gospel Television — worship, preaching, prayer, Bible teaching, testimonies and Christian programmes.</textarea>
+
+      <div class="admin-actions">
+        <button class="btn btn-primary" onclick="saveStationSettings()">
+          Save Settings
+        </button>
+
+        <button class="btn btn-outline" onclick="backupSettings()">
+          Download Backup
+        </button>
+      </div>
+
+      <div class="admin-message" id="stationMessage"></div>
+
+    </div>
+
+    <div class="admin-footer">
+      <button class="btn btn-outline" onclick="logoutAdmin()">
+        Log Out
+      </button>
+    </div>
+
+  </div>
+</div>
 <script>
-"use strict";
+/* =========================================
+   RPM TV GOSPEL TELEVISION
+   WEBSITE JAVASCRIPT
+========================================= */
 
-/* THEME */
-function applyTheme(theme){
- document.body.classList.toggle("light-mode",theme==="light");
- const button=document.getElementById("themeToggle");
- if(button)button.textContent=theme==="light"?"☀️ LIGHT":"🌙 DARK";
- try{localStorage.setItem("rpmTVTheme",theme)}catch(e){}
-}
-function toggleTheme(){
- applyTheme(document.body.classList.contains("light-mode")?"dark":"light");
-}
-function initializeTheme(){
- let saved="dark";
- try{saved=localStorage.getItem("rpmTVTheme")||"dark"}catch(e){}
- applyTheme(saved);
-}
-initializeTheme();
+const RPM_ADMIN_PASSWORD = "RPM2026!";
 
-/* PLAYER */
-const RPM_ADMIN_PASSWORD="RPM2026!"; // Front-end demonstration only.
+const RPM_CHANNELS = {
+  live: {
+    name: "RPM Gospel Live",
+    program: "Gospel Television",
+    url: ""
+  },
+  worship: {
+    name: "RPM Worship",
+    program: "Worship & Praise",
+    url: ""
+  },
+  word: {
+    name: "RPM Word",
+    program: "Bible Teaching & Preaching",
+    url: ""
+  },
+  prayer: {
+    name: "RPM Prayer",
+    program: "Prayer & Intercession",
+    url: ""
+  }
+};
 
-const defaultChannels=[
- {name:"RPM GOSPEL LIVE",program:"Gospel Broadcast",url:""},
- {name:"RPM WORSHIP",program:"Praise and Worship",url:""},
- {name:"RPM WORD",program:"Preaching and Bible Teaching",url:""},
- {name:"RPM PRAYER",program:"Prayer and Intercession",url:""}
-];
+let currentChannel = "live";
+let hlsInstance = null;
+let streamRequest = 0;
+let adminAuthenticated = false;
+let tickerTimer = null;
 
-let channels=defaultChannels.map(c=>({...c}));
-let activeChannel=0;
-let hlsInstance=null;
-let hlsLoadingPromise=null;
-let loadRequestId=0;
-let stopped=false;
-let currentStreamUrl="";
+/* =========================================
+   THEME
+========================================= */
 
-const video=document.getElementById("videoPlayer");
-const message=document.getElementById("streamMessage");
-const status=document.getElementById("playerStatus");
-const playerOverlay=document.getElementById("playerOverlay");
-const playButton=document.getElementById("playPauseBtn");
-const muteButton=document.getElementById("muteBtn");
-const retryButton=document.getElementById("retryButton");
+function initializeTheme() {
+  const savedTheme = localStorage.getItem("rpm_theme") || "dark";
 
-function setMessage(text){message.textContent=text}
-function setStatus(text){status.textContent=text}
-function showOverlay(show){playerOverlay.classList.toggle("hidden",!show)}
+  document.documentElement.setAttribute("data-theme", savedTheme);
 
-function updatePlayButton(){
- playButton.textContent=video.paused?"▶ Play":"❚❚ Pause";
-}
-function updateMuteButton(){
- muteButton.textContent=video.muted?"🔇 Muted":"🔊 Sound";
-}
-function destroyHls(){
- if(hlsInstance){
-  try{hlsInstance.destroy()}catch(e){}
-  hlsInstance=null;
- }
-}
-function resetPlayer(){
- destroyHls();
- video.pause();
- video.removeAttribute("src");
- video.load();
- retryButton.style.display="none";
- showOverlay(true);
- updatePlayButton();
+  document.body.classList.toggle("light-theme", savedTheme === "light");
+
+  const button = document.getElementById("themeToggle");
+
+  if (button) {
+    button.textContent = savedTheme === "light" ? "🌙" : "☀️";
+  }
 }
 
-/* Load the HLS library once */
-function loadHlsLibrary(){
- if(window.Hls)return Promise.resolve(window.Hls);
- if(hlsLoadingPromise)return hlsLoadingPromise;
+function toggleTheme() {
+  const current = localStorage.getItem("rpm_theme") || "dark";
 
- hlsLoadingPromise=new Promise((resolve,reject)=>{
-  const script=document.createElement("script");
-  script.src="https://cdn.jsdelivr.net/npm/hls.js@1.5.18";
-  script.async=true;
-  script.onload=()=>{
-   if(window.Hls)resolve(window.Hls);
-   else reject(new Error("HLS library unavailable"));
-  };
-  script.onerror=()=>reject(new Error("HLS library failed to load"));
-  document.head.appendChild(script);
- }).finally(()=>{
-  hlsLoadingPromise=null;
- });
- return hlsLoadingPromise;
+  const next = current === "dark" ? "light" : "dark";
+
+  localStorage.setItem("rpm_theme", next);
+
+  document.documentElement.setAttribute("data-theme", next);
+
+  document.body.classList.toggle("light-theme", next === "light");
+
+  const button = document.getElementById("themeToggle");
+
+  if (button) {
+    button.textContent = next === "light" ? "🌙" : "☀️";
+  }
 }
 
-function loadStream(url){
- const requestId=++loadRequestId;
- currentStreamUrl=(url||"").trim();
- stopped=false;
- resetPlayer();
+/* =========================================
+   PLAYER
+========================================= */
 
- if(!currentStreamUrl){
-  setStatus("Waiting for stream");
-  setMessage("RPM TV is ready. Add your authorized live stream URL in Admin to begin broadcasting.");
-  return;
- }
+function getVideo() {
+  return document.getElementById("videoPlayer");
+}
 
- let parsedUrl;
- try{parsedUrl=new URL(currentStreamUrl)}catch(e){
-  setStatus("Invalid stream URL");
-  setMessage("Please enter a valid HTTPS stream URL in Admin.");
-  return;
- }
- if(parsedUrl.protocol!=="https:"){
-  setStatus("Invalid stream URL");
-  setMessage("Please enter a secure HTTPS stream URL.");
-  return;
- }
+function updatePlayerStatus(message) {
+  const status = document.getElementById("playerStatus");
 
- setStatus("Connecting…");
- setMessage("Connecting to RPM TV live broadcast…");
+  if (status) {
+    status.textContent = message;
+  }
+}
 
- /* Native HLS support */
- if(video.canPlayType("application/vnd.apple.mpegurl")){
-  video.src=currentStreamUrl;
+function showPlayOverlay(show = true) {
+  const overlay = document.getElementById("playOverlay");
+
+  if (overlay) {
+    overlay.style.display = show ? "flex" : "none";
+  }
+}
+
+function destroyHls() {
+  if (hlsInstance) {
+    try {
+      hlsInstance.destroy();
+    } catch (e) {
+      console.warn("HLS cleanup:", e);
+    }
+
+    hlsInstance = null;
+  }
+}
+
+function loadStream(url, autoplay = false) {
+  const video = getVideo();
+
+  if (!video) return;
+
+  streamRequest++;
+
+  const requestId = streamRequest;
+
+  destroyHls();
+
+  video.pause();
+
+  video.removeAttribute("src");
+
   video.load();
-  video.play().then(()=>{
-   if(requestId!==loadRequestId)return;
-   setStatus("LIVE · Connected");
-   setMessage("Connected to live broadcast.");
-  }).catch(()=>{
-   if(requestId!==loadRequestId)return;
-   setStatus("Stream ready");
-   setMessage("Stream loaded. Press Play to start watching.");
-   showOverlay(true);
+
+  showPlayOverlay(true);
+
+  if (!url || !url.trim()) {
+    updatePlayerStatus("Stream URL not configured");
+
+    return;
+  }
+
+  if (!url.startsWith("https://")) {
+    updatePlayerStatus("Please use a secure HTTPS stream URL");
+
+    return;
+  }
+
+  updatePlayerStatus("Connecting to broadcast...");
+
+  /* Native HLS support */
+  if (video.canPlayType("application/vnd.apple.mpegurl")) {
+
+    video.src = url;
+
+    video.load();
+
+    video.onloadedmetadata = function() {
+      if (requestId !== streamRequest) return;
+
+      updatePlayerStatus("Stream connected");
+
+      if (autoplay) {
+        playVideo();
+      }
+    };
+
+    video.onerror = function() {
+      if (requestId !== streamRequest) return;
+
+      updatePlayerStatus("Unable to load stream. Check URL.");
+
+      showPlayOverlay(true);
+    };
+
+    return;
+  }
+
+  /* Load HLS.js when needed */
+  if (typeof Hls !== "undefined") {
+    startHls(url, autoplay, requestId);
+
+  } else {
+    loadHlsLibrary(function() {
+      if (requestId !== streamRequest) return;
+
+      if (typeof Hls !== "undefined") {
+        startHls(url, autoplay, requestId);
+      } else {
+        updatePlayerStatus("HLS playback is not supported");
+      }
+    });
+  }
+}
+
+function loadHlsLibrary(callback) {
+  if (typeof Hls !== "undefined") {
+    callback();
+    return;
+  }
+
+  if (document.getElementById("hlsLibrary")) {
+    const check = setInterval(function() {
+      if (typeof Hls !== "undefined") {
+        clearInterval(check);
+        callback();
+      }
+    }, 200);
+
+    setTimeout(function() {
+      clearInterval(check);
+      callback();
+    }, 10000);
+
+    return;
+  }
+
+  const script = document.createElement("script");
+
+  script.id = "hlsLibrary";
+
+  script.src = "https://cdn.jsdelivr.net/npm/hls.js@latest";
+
+  script.onload = callback;
+
+  script.onerror = function() {
+    updatePlayerStatus("Could not load streaming player");
+  };
+
+  document.head.appendChild(script);
+}
+
+function startHls(url, autoplay, requestId) {
+  const video = getVideo();
+
+  if (!video || requestId !== streamRequest) return;
+
+  if (!Hls.isSupported()) {
+    updatePlayerStatus("Your browser does not support this stream");
+
+    return;
+  }
+
+  hlsInstance = new Hls({
+    enableWorker: true,
+    lowLatencyMode: true,
+    backBufferLength: 30,
+    maxBufferLength: 30
   });
-  return;
- }
 
- /* HLS.js support */
- loadHlsLibrary().then(HlsLibrary=>{
-  if(requestId!==loadRequestId)return;
+  hlsInstance.loadSource(url);
 
-  if(!HlsLibrary.isSupported()){
-   setStatus("Unsupported format");
-   setMessage("This browser cannot play this HLS stream. Try another browser or stream format.");
-   retryButton.style.display="inline-block";
-   return;
-  }
-  attachHls(currentStreamUrl,requestId,HlsLibrary);
- }).catch(()=>{
-  if(requestId!==loadRequestId)return;
-  setStatus("Player unavailable");
-  setMessage("Could not load the HLS player library. Check your internet connection and retry.");
-  retryButton.style.display="inline-block";
- });
-}
+  hlsInstance.attachMedia(video);
 
-function attachHls(url,requestId,HlsLibrary){
- if(requestId!==loadRequestId)return;
- destroyHls();
+  hlsInstance.on(Hls.Events.MANIFEST_PARSED, function() {
+    if (requestId !== streamRequest) return;
 
- const instance=new HlsLibrary({
-  enableWorker:true,
-  lowLatencyMode:true,
-  backBufferLength:30
- });
- hlsInstance=instance;
+    updatePlayerStatus("Stream connected");
 
- instance.loadSource(url);
- instance.attachMedia(video);
-
- instance.on(HlsLibrary.Events.MANIFEST_PARSED,()=>{
-  if(requestId!==loadRequestId||hlsInstance!==instance)return;
-  setStatus("Stream ready");
-  setMessage("Live stream is ready. Starting playback…");
-  video.play().then(()=>{
-   if(requestId!==loadRequestId)return;
-   setStatus("LIVE · Connected");
-   setMessage("Connected to live broadcast.");
-  }).catch(()=>{
-   if(requestId!==loadRequestId)return;
-   showOverlay(true);
-   setMessage("Stream is ready. Press Play to begin watching.");
+    if (autoplay) {
+      playVideo();
+    }
   });
- });
 
- instance.on(HlsLibrary.Events.ERROR,(event,data)=>{
-  if(requestId!==loadRequestId||hlsInstance!==instance||!data.fatal)return;
+  hlsInstance.on(Hls.Events.ERROR, function(event, data) {
+    if (requestId !== streamRequest) return;
 
-  setStatus("Connection problem");
-  setMessage("The live stream encountered an error. Check your stream URL or reconnect.");
-  retryButton.style.display="inline-block";
-  showOverlay(true);
+    if (data.fatal) {
 
-  if(data.type===HlsLibrary.ErrorTypes.NETWORK_ERROR){
-   try{instance.startLoad()}catch(e){}
-  }else if(data.type===HlsLibrary.ErrorTypes.MEDIA_ERROR){
-   try{instance.recoverMediaError()}catch(e){}
-  }else{
-   destroyHls();
+      updatePlayerStatus("Broadcast connection interrupted");
+
+      if (data.type === Hls.ErrorTypes.NETWORK_ERROR) {
+        hlsInstance.startLoad();
+      } else if (data.type === Hls.ErrorTypes.MEDIA_ERROR) {
+        hlsInstance.recoverMediaError();
+      } else {
+        destroyHls();
+      }
+    }
+  });
+}
+
+function playVideo() {
+  const video = getVideo();
+
+  if (!video) return;
+
+  video.play()
+    .then(function() {
+      showPlayOverlay(false);
+
+      updatePlayerStatus("Playing");
+    })
+    .catch(function() {
+      showPlayOverlay(true);
+
+      updatePlayerStatus("Press play to start watching");
+    });
+}
+
+function retryStream() {
+  const channel = RPM_CHANNELS[currentChannel];
+
+  if (!channel) return;
+
+  loadStream(channel.url, true);
+}
+
+function stopStream() {
+  const video = getVideo();
+
+  streamRequest++;
+
+  destroyHls();
+
+  if (video) {
+    video.pause();
+
+    video.removeAttribute("src");
+
+    video.load();
   }
- });
+
+  showPlayOverlay(true);
+
+  updatePlayerStatus("Broadcast stopped");
+
+  setAdminMessage("Stream stopped.", "success");
 }
 
-function playStream(){
- if(!currentStreamUrl){
-  setMessage("No stream configured yet. Open Admin and enter your authorized stream URL.");
-  setStatus("Waiting for stream");
-  return;
- }
- video.play().then(()=>{
-  showOverlay(false);
-  setStatus("LIVE · Playing");
-  setMessage("Playing live broadcast.");
- }).catch(()=>{
-  setStatus("Playback blocked");
-  setMessage("Tap the Play button on the video player to begin.");
- });
-}
-function togglePlay(){
- if(video.paused)playStream();
- else video.pause();
-}
-function toggleMute(){
- video.muted=!video.muted;
- updateMuteButton();
- if(!video.paused&&!video.muted)video.play().catch(()=>{});
-}
-function goFullscreen(){
- const box=document.getElementById("videoWrap");
- if(box.requestFullscreen){
-  box.requestFullscreen().catch(()=>{});
- }else if(video.webkitEnterFullscreen){
-  video.webkitEnterFullscreen();
- }else if(video.webkitRequestFullscreen){
-  video.webkitRequestFullscreen();
- }
-}
-function retryStream(){
- if(!currentStreamUrl){
-  setMessage("No stream URL configured. Enter one in Admin first.");
-  return;
- }
- setMessage("Reconnecting to live broadcast…");
- setStatus("Reconnecting…");
- loadStream(currentStreamUrl);
-}
-function selectChannel(index,button){
- if(index<0||index>=channels.length)return;
- activeChannel=index;
+function goFullscreen() {
+  const wrapper = document.getElementById("videoWrapper");
 
- document.querySelectorAll(".channel").forEach(c=>c.classList.remove("active"));
- button.classList.add("active");
+  if (!wrapper) return;
 
- document.getElementById("currentChannel").textContent=channels[index].name;
- document.getElementById("currentProgram").textContent=channels[index].program;
+  if (wrapper.requestFullscreen) {
+    wrapper.requestFullscreen();
 
- const settingName=document.getElementById("settingName");
- if(settingName){
-  document.getElementById("settingName").value=channels[index].name;
-  document.getElementById("settingProgram").value=channels[index].program;
-  document.getElementById("settingUrl").value=channels[index].url;
- }
-
- loadStream(channels[index].url);
-}
-
-/* VIDEO EVENTS */
-video.addEventListener("playing",()=>{
- setStatus("LIVE · Playing");
- setMessage("Connected to live broadcast.");
- showOverlay(false);
- retryButton.style.display="none";
- updatePlayButton();
-});
-video.addEventListener("pause",()=>{
- updatePlayButton();
- if(!stopped&&!video.ended)showOverlay(true);
-});
-video.addEventListener("waiting",()=>{
- setStatus("Buffering…");
- setMessage("Buffering the live broadcast…");
-});
-video.addEventListener("stalled",()=>{
- setStatus("Connection stalled");
- setMessage("The stream is taking longer to load. Try reconnecting.");
- retryButton.style.display="inline-block";
-});
-video.addEventListener("error",()=>{
- if(!currentStreamUrl)return;
- setStatus("Stream error");
- setMessage("Unable to play the stream. Check the stream URL or reconnect.");
- retryButton.style.display="inline-block";
- showOverlay(true);
-});
-video.addEventListener("ended",()=>{
- updatePlayButton();
- showOverlay(true);
-});
-
-/* ADMIN */
-function openAdmin(){
- document.getElementById("loginOverlay").classList.add("open");
- document.getElementById("loginOverlay").setAttribute("aria-hidden","false");
- document.getElementById("adminPassword").value="";
- document.getElementById("loginError").textContent="";
- setTimeout(()=>document.getElementById("adminPassword").focus(),80);
-}
-function closeAdmin(){
- document.querySelectorAll(".overlay").forEach(o=>{
-  o.classList.remove("open");
-  o.setAttribute("aria-hidden","true");
- });
-}
-function loginAdmin(){
- if(document.getElementById("adminPassword").value!==RPM_ADMIN_PASSWORD){
-  document.getElementById("loginError").textContent="Incorrect password.";
-  return;
- }
-
- document.getElementById("loginOverlay").classList.remove("open");
- document.getElementById("loginOverlay").setAttribute("aria-hidden","true");
- document.getElementById("adminOverlay").classList.add("open");
- document.getElementById("adminOverlay").setAttribute("aria-hidden","false");
-
- document.getElementById("settingName").value=channels[activeChannel].name;
- document.getElementById("settingProgram").value=channels[activeChannel].program;
- document.getElementById("settingUrl").value=channels[activeChannel].url;
-}
-
-function saveSettings(){
- const name=document.getElementById("settingName").value.trim();
- const program=document.getElementById("settingProgram").value.trim();
- const url=document.getElementById("settingUrl").value.trim();
-
- if(!name||!program){
-  alert("Enter a channel name and programme title.");
-  return;
- }
-
- if(url){
-  try{
-   if(new URL(url).protocol!=="https:")throw new Error();
-  }catch(e){
-   alert("Please enter a valid HTTPS stream URL.");
-   return;
+  } else if (wrapper.webkitRequestFullscreen) {
+    wrapper.webkitRequestFullscreen();
   }
- }
-
- channels[activeChannel]={name,program,url};
-
- try{
-  localStorage.setItem("rpmTVChannels",JSON.stringify(channels));
- }catch(e){
-  alert("Could not save settings in this browser.");
- }
-
- document.getElementById("currentChannel").textContent=name;
- document.getElementById("currentProgram").textContent=program;
-
- const activeButton=document.querySelectorAll(".channel")[activeChannel];
- if(activeButton){
-  activeButton.querySelector(".channel-text strong").textContent=name;
-  activeButton.querySelector(".channel-text small").textContent=program;
- }
-
- loadStream(url);
- alert("Settings saved in this browser.");
 }
 
-function testStream(){
- const url=document.getElementById("settingUrl").value.trim();
- if(!url){alert("Enter your stream URL first.");return}
- try{
-  if(new URL(url).protocol!=="https:")throw new Error();
- }catch(e){
-  alert("Enter a valid HTTPS stream URL.");
-  return;
- }
- loadStream(url);
-}
-function stopStream(){
- stopped=true;
- currentStreamUrl="";
- loadRequestId++;
- resetPlayer();
- setStatus("Stopped");
- setMessage("Playback stopped by administrator.");
-}
-function backupSettings(){
- const blob=new Blob([
-  JSON.stringify({
-   station:"RPM TV",
-   channels:channels,
-   exported:new Date().toISOString()
-  },null,2)
- ],{type:"application/json"});
+/* =========================================
+   CHANNEL SWITCHING
+========================================= */
 
- const a=document.createElement("a");
- const objectUrl=URL.createObjectURL(blob);
- a.href=objectUrl;
- a.download="rpm-tv-settings.json";
- a.click();
- setTimeout(()=>URL.revokeObjectURL(objectUrl),1000);
+function selectChannel(channelId) {
+  if (!RPM_CHANNELS[channelId]) return;
+
+  currentChannel = channelId;
+
+  const channel = RPM_CHANNELS[channelId];
+
+  document.querySelectorAll(".channel-card").forEach(function(card) {
+    card.classList.remove("active");
+  });
+
+  const cards = document.querySelectorAll(".channel-card");
+
+  const channelOrder = ["live", "worship", "word", "prayer"];
+
+  const index = channelOrder.indexOf(channelId);
+
+  if (index >= 0 && cards[index]) {
+    cards[index].classList.add("active");
+  }
+
+  const title = document.getElementById("currentProgramTitle");
+
+  if (title) {
+    title.textContent = channel.program;
+  }
+
+  const analyticsChannel = document.getElementById("analyticsChannel");
+
+  if (analyticsChannel) {
+    analyticsChannel.textContent = channel.name;
+  }
+
+  const adminName = document.getElementById("adminChannelName");
+
+  const adminProgram = document.getElementById("adminProgramName");
+
+  const adminUrl = document.getElementById("adminStreamUrl");
+
+  if (adminName) adminName.value = channel.name;
+
+  if (adminProgram) adminProgram.value = channel.program;
+
+  if (adminUrl) adminUrl.value = channel.url;
+
+  loadStream(channel.url, false);
 }
 
-/* PROGRAMME GUIDE */
-const RPM_SCHEDULE=[
- {title:"Morning Prayer & Devotion",description:"Begin the day in prayer, Scripture and devotion.",start:360,end:480},
- {title:"Morning Gospel Worship",description:"Uplifting Gospel music and praise.",start:480,end:600},
- {title:"Bible Teaching",description:"Learning and growing through God's Word.",start:600,end:720},
- {title:"Gospel Preaching",description:"Messages of faith, salvation and hope.",start:720,end:840},
- {title:"Testimony Hour",description:"Stories of transformation and God's faithfulness.",start:840,end:960},
- {title:"Afternoon Praise",description:"Gospel music, praise and worship.",start:960,end:1080},
- {title:"Church & Ministry",description:"Services, conferences and ministry programmes.",start:1080,end:1200},
- {title:"Evening Word",description:"Teaching, preaching and spiritual encouragement.",start:1200,end:1320},
- {title:"Night Worship & Prayer",description:"Gospel worship, prayer and inspirational broadcasts.",start:1320,end:360}
+/* =========================================
+   BROADCAST SETTINGS
+========================================= */
+
+function loadChannelSettings() {
+  const saved = localStorage.getItem("rpm_channels");
+
+  if (!saved) return;
+
+  try {
+    const parsed = JSON.parse(saved);
+
+    Object.keys(RPM_CHANNELS).forEach(function(key) {
+      if (parsed[key]) {
+        RPM_CHANNELS[key] = {
+          ...RPM_CHANNELS[key],
+          ...parsed[key]
+        };
+      }
+    });
+
+  } catch (e) {
+    console.warn("Could not load channel settings");
+  }
+}
+
+function saveChannelSettings() {
+  localStorage.setItem("rpm_channels", JSON.stringify(RPM_CHANNELS));
+}
+
+function saveBroadcast() {
+  const name = document.getElementById("adminChannelName").value.trim();
+
+  const program = document.getElementById("adminProgramName").value.trim();
+
+  const url = document.getElementById("adminStreamUrl").value.trim();
+
+  if (!name) {
+    setAdminMessage("Please enter a channel name.", "error");
+    return;
+  }
+
+  if (url && !url.startsWith("https://")) {
+    setAdminMessage("Stream URL must use HTTPS.", "error");
+    return;
+  }
+
+  RPM_CHANNELS[currentChannel].name = name;
+
+  RPM_CHANNELS[currentChannel].program = program || name;
+
+  RPM_CHANNELS[currentChannel].url = url;
+
+  saveChannelSettings();
+
+  const title = document.getElementById("currentProgramTitle");
+
+  if (title) {
+    title.textContent = RPM_CHANNELS[currentChannel].program;
+  }
+
+  setAdminMessage("Broadcast settings saved successfully.", "success");
+
+  updateBroadcastStatus();
+}
+
+function testStream() {
+  const url = document.getElementById("adminStreamUrl").value.trim();
+
+  if (!url) {
+    setAdminMessage("Enter a streaming URL first.", "error");
+    return;
+  }
+
+  if (!url.startsWith("https://")) {
+    setAdminMessage("Use a secure HTTPS stream URL.", "error");
+    return;
+  }
+
+  RPM_CHANNELS[currentChannel].url = url;
+
+  loadStream(url, true);
+
+  setAdminMessage("Testing broadcast connection...", "success");
+}
+
+function updateBroadcastStatus() {
+  const video = getVideo();
+
+  const status = document.getElementById("broadcastStatus");
+
+  if (!status || !video) return;
+
+  if (!video.paused && !video.ended) {
+    status.textContent = "Playing";
+  } else {
+    status.textContent = "Ready";
+  }
+}
+
+/* =========================================
+   ADMIN PANEL
+========================================= */
+
+function openAdmin() {
+  const login = document.getElementById("adminLogin");
+
+  if (login) {
+    login.style.display = "flex";
+  }
+
+  const password = document.getElementById("adminPassword");
+
+  if (password) {
+    password.value = "";
+    password.focus();
+  }
+
+  const error = document.getElementById("loginError");
+
+  if (error) {
+    error.textContent = "";
+  }
+}
+
+function closeAdmin() {
+  document.getElementById("adminLogin").style.display = "none";
+
+  document.getElementById("adminDashboard").style.display = "none";
+}
+
+function loginAdmin(event) {
+  event.preventDefault();
+
+  const password = document.getElementById("adminPassword").value;
+
+  if (password === RPM_ADMIN_PASSWORD) {
+    adminAuthenticated = true;
+
+    document.getElementById("adminLogin").style.display = "none";
+
+    document.getElementById("adminDashboard").style.display = "flex";
+
+    populateAdmin();
+
+    setAdminMessage("", "");
+
+  } else {
+    document.getElementById("loginError").textContent =
+      "Incorrect password. Please try again.";
+  }
+}
+
+function logoutAdmin() {
+  adminAuthenticated = false;
+
+  closeAdmin();
+}
+
+function populateAdmin() {
+  const channel = RPM_CHANNELS[currentChannel];
+
+  document.getElementById("adminChannelName").value = channel.name;
+
+  document.getElementById("adminProgramName").value = channel.program;
+
+  document.getElementById("adminStreamUrl").value = channel.url;
+
+  const settings = JSON.parse(
+    localStorage.getItem("rpm_station") || "{}"
+  );
+
+  document.getElementById("stationName").value =
+    settings.name || "RPM TV";
+
+  document.getElementById("stationSlogan").value =
+    settings.slogan || "Reaching People with the Message of Christ.";
+
+  document.getElementById("stationDescription").value =
+    settings.description ||
+    "RPM TV Gospel Television — worship, preaching, prayer, Bible teaching, testimonies and Christian programmes.";
+
+  updateBroadcastStatus();
+}
+
+function showAdminTab(tab) {
+  document.querySelectorAll(".admin-tab").forEach(function(button) {
+    button.classList.remove("active");
+  });
+
+  document.querySelectorAll(".admin-tab-content").forEach(function(content) {
+    content.classList.remove("active");
+  });
+
+  const tabs = document.querySelectorAll(".admin-tab");
+
+  const contentMap = {
+    broadcast: "adminBroadcast",
+    analytics: "adminAnalytics",
+    station: "adminStation"
+  };
+
+  const tabIndex = {
+    broadcast: 0,
+    analytics: 1,
+    station: 2
+  };
+
+  if (tabs[tabIndex[tab]]) {
+    tabs[tabIndex[tab]].classList.add("active");
+  }
+
+  const target = document.getElementById(contentMap[tab]);
+
+  if (target) {
+    target.classList.add("active");
+  }
+}
+
+function setAdminMessage(message, type) {
+  const box = document.getElementById("adminMessage");
+
+  if (!box) return;
+
+  box.textContent = message;
+
+  box.className = "admin-message " + (type || "");
+}
+
+/* =========================================
+   STATION SETTINGS
+========================================= */
+
+function saveStationSettings() {
+  const settings = {
+    name: document.getElementById("stationName").value.trim(),
+    slogan: document.getElementById("stationSlogan").value.trim(),
+    description: document.getElementById("stationDescription").value.trim()
+  };
+
+  localStorage.setItem("rpm_station", JSON.stringify(settings));
+
+  const message = document.getElementById("stationMessage");
+
+  if (message) {
+    message.textContent = "Station settings saved.";
+
+    message.className = "admin-message success";
+  }
+}
+
+function backupSettings() {
+  const backup = {
+    channels: RPM_CHANNELS,
+    station: JSON.parse(localStorage.getItem("rpm_station") || "{}"),
+    theme: localStorage.getItem("rpm_theme"),
+    backupDate: new Date().toISOString()
+  };
+
+  const blob = new Blob(
+    [JSON.stringify(backup, null, 2)],
+    {type: "application/json"}
+  );
+
+  const url = URL.createObjectURL(blob);
+
+  const link = document.createElement("a");
+
+  link.href = url;
+
+  link.download = "rpm-tv-backup.json";
+
+  link.click();
+
+  URL.revokeObjectURL(url);
+}
+
+/* =========================================
+   PROGRAMME GUIDE
+========================================= */
+
+const RPM_SCHEDULE = [
+  {
+    start: 6,
+    end: 8,
+    title: "Morning Prayer & Devotion"
+  },
+  {
+    start: 8,
+    end: 10,
+    title: "Morning Gospel Worship"
+  },
+  {
+    start: 10,
+    end: 12,
+    title: "Bible Teaching"
+  },
+  {
+    start: 12,
+    end: 14,
+    title: "Gospel Preaching"
+  },
+  {
+    start: 14,
+    end: 16,
+    title: "Testimony Hour"
+  },
+  {
+    start: 16,
+    end: 18,
+    title: "Afternoon Praise"
+  },
+  {
+    start: 18,
+    end: 20,
+    title: "Church & Ministry"
+  },
+  {
+    start: 20,
+    end: 22,
+    title: "Evening Word"
+  },
+  {
+    start: 22,
+    end: 30,
+    title: "Night Worship & Prayer"
+  }
 ];
 
-function getUgandaTime(){
- const parts=new Intl.DateTimeFormat("en-GB",{
-  timeZone:"Africa/Kampala",
-  hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"
- }).formatToParts(new Date());
+function getUgandaHour() {
+  const parts = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Africa/Kampala",
+    hour: "2-digit",
+    minute: "2-digit",
+    hourCycle: "h23"
+  }).formatToParts(new Date());
 
- const values={};
- parts.forEach(p=>values[p.type]=p.value);
+  const hour = Number(parts.find(p => p.type === "hour").value);
 
- return {
-  hour:Number(values.hour),
-  minute:Number(values.minute),
-  second:Number(values.second),
-  formatted:values.hour+":"+values.minute+":"+values.second
- };
-}
-function getUgandaMinutes(){
- const t=getUgandaTime();
- return t.hour*60+t.minute;
-}
-function formatScheduleTime(minutes){
- minutes=((minutes%1440)+1440)%1440;
- const hour=Math.floor(minutes/60);
- const minute=minutes%60;
- return String(hour).padStart(2,"0")+":"+String(minute).padStart(2,"0");
-}
-function isSlotActive(slot,now){
- if(slot.start<slot.end)return now>=slot.start&&now<slot.end;
- return now>=slot.start||now<slot.end;
-}
-function getCurrentSlotIndex(now){
- for(let i=0;i<RPM_SCHEDULE.length;i++){
-  if(isSlotActive(RPM_SCHEDULE[i],now))return i;
- }
- return 0;
-}
-function getSlotDuration(slot){
- if(slot.end>slot.start)return slot.end-slot.start;
- return (1440-slot.start)+slot.end;
-}
-function getSlotElapsed(slot,now){
- if(slot.start<slot.end)return now-slot.start;
- if(now>=slot.start)return now-slot.start;
- return (1440-slot.start)+now;
-}
-function updateProgrammeGuide(){
- const now=getUgandaMinutes();
- const clock=getUgandaTime();
- const currentIndex=getCurrentSlotIndex(now);
- const current=RPM_SCHEDULE[currentIndex];
- const next=RPM_SCHEDULE[(currentIndex+1)%RPM_SCHEDULE.length];
+  const minute = Number(parts.find(p => p.type === "minute").value);
 
- document.getElementById("nowTitle").textContent=current.title;
- document.getElementById("nowDescription").textContent=current.description;
- document.getElementById("nowTime").textContent=
-  formatScheduleTime(current.start)+" – "+formatScheduleTime(current.end);
-
- document.getElementById("nextTitle").textContent=next.title;
- document.getElementById("nextDescription").textContent=next.description;
- document.getElementById("nextTime").textContent=
-  formatScheduleTime(next.start)+" – "+formatScheduleTime(next.end);
-
- document.getElementById("ugandaClock").textContent="Uganda time (EAT): "+clock.formatted;
- document.getElementById("lowerThirdProgram").textContent=current.title;
-
- const elapsed=getSlotElapsed(current,now);
- const duration=getSlotDuration(current);
- const progress=Math.max(0,Math.min(100,(elapsed/duration)*100));
- document.getElementById("nowProgress").style.width=progress+"%";
-
- RPM_SCHEDULE.forEach((slot,index)=>{
-  const card=document.getElementById("program-"+index);
-  if(card)card.classList.toggle("current-program",index===currentIndex);
- });
+  return hour + minute / 60;
 }
-updateProgrammeGuide();
-setInterval(updateProgrammeGuide,1000);
 
-/* TICKER */
-const RPM_TICKER_MESSAGES=[
-'WELCOME TO RPM TV ✝ Reaching People with the Message of Christ.',
-'JESUS CHRIST IS LORD — Put your faith and hope in Him.',
-'“Go ye into all the world, and preach the gospel to every creature.” — Mark 16:15',
-'God’s Word brings faith, hope, salvation and eternal life.',
-'Join us for Gospel worship, powerful preaching, Bible teaching and prayer.',
-'“The Lord is my shepherd; I shall not want.” — Psalm 23:1',
-'May the peace of God be with you and your family today.',
-'RPM TV — JESUS CHRIST · FAITH · HOPE · SALVATION',
-'“For God so loved the world, that he gave his only begotten Son.” — John 3:16',
-'Stay blessed. Keep praying. Keep believing. Jesus Christ is Lord.'
+function getCurrentSchedule() {
+  let hour = getUgandaHour();
+
+  if (hour < 6) {
+    hour += 24;
+  }
+
+  return RPM_SCHEDULE.find(function(program) {
+    return hour >= program.start && hour < program.end;
+  }) || RPM_SCHEDULE[0];
+}
+
+function updateProgrammeGuide() {
+  const current = getCurrentSchedule();
+
+  const index = RPM_SCHEDULE.indexOf(current);
+
+  const next = RPM_SCHEDULE[(index + 1) % RPM_SCHEDULE.length];
+
+  const now = document.getElementById("nowOnAir");
+
+  const nextElement = document.getElementById("upNext");
+
+  const timeElement = document.getElementById("nowTime");
+
+  const title = document.getElementById("currentProgramTitle");
+
+  if (now) {
+    now.textContent = current.title;
+  }
+
+  if (nextElement) {
+    nextElement.textContent = next.title;
+  }
+
+  if (timeElement) {
+    timeElement.textContent = "Uganda Time · EAT";
+  }
+
+  if (title) {
+    title.textContent = current.title;
+  }
+}
+
+/* =========================================
+   TICKER
+========================================= */
+
+const RPM_TICKER_MESSAGES = [
+  "Welcome to RPM TV Gospel Television.",
+  "Reaching People with the Message of Christ.",
+  "Watch Gospel worship, preaching and Bible teaching.",
+  "Jesus Christ · Faith · Hope · Salvation.",
+  "Stay connected with RPM TV.",
+  "Go into all the world and preach the Gospel — Mark 16:15."
 ];
-let tickerMessageIndex=0;
 
-function updateTickerMessage(){
- const tickerText=document.getElementById("tickerText");
- const tickerDuplicate=document.getElementById("tickerTextDuplicate");
- if(!tickerText||!tickerDuplicate)return;
+function initializeTicker() {
+  const ticker = document.getElementById("tickerContent");
 
- const currentMessage=RPM_TICKER_MESSAGES[tickerMessageIndex];
+  if (!ticker) return;
 
- tickerText.replaceChildren();
+  let index = 0;
 
- const brand=document.createElement("span");
- brand.className="ticker-highlight";
- brand.textContent="RPM TV ✝";
- tickerText.appendChild(brand);
- tickerText.appendChild(document.createTextNode("  "));
- tickerText.appendChild(document.createTextNode(currentMessage));
- tickerText.appendChild(document.createTextNode("  "));
+  ticker.textContent = RPM_TICKER_MESSAGES[index];
 
- const ending=document.createElement("span");
- ending.className="ticker-highlight";
- ending.textContent="RPM TV";
- tickerText.appendChild(ending);
+  if (tickerTimer) {
+    clearInterval(tickerTimer);
+  }
 
- /* Copy the generated ticker content without using HTML strings */
- tickerDuplicate.replaceChildren(...Array.from(tickerText.childNodes).map(node=>node.cloneNode(true)));
+  tickerTimer = setInterval(function() {
+    index = (index + 1) % RPM_TICKER_MESSAGES.length;
 
- tickerMessageIndex=(tickerMessageIndex+1)%RPM_TICKER_MESSAGES.length;
+    ticker.textContent = RPM_TICKER_MESSAGES[index];
+  }, 8000);
 }
-updateTickerMessage();
-setInterval(updateTickerMessage,25000);
 
-/* INITIALIZE */
-document.getElementById("year").textContent=new Date().getFullYear();
+/* =========================================
+   FOOTER
+========================================= */
 
-try{
- const saved=JSON.parse(localStorage.getItem("rpmTVChannels")||"null");
- if(Array.isArray(saved)&&saved.length===4){
-  channels=saved.map((s,i)=>({...defaultChannels[i],...s}));
- }
-}catch(e){}
+function initializeFooter() {
+  const year = document.getElementById("footerYear");
 
-document.querySelectorAll(".channel").forEach((button,index)=>{
- button.querySelector(".channel-text strong").textContent=channels[index].name;
- button.querySelector(".channel-text small").textContent=channels[index].program;
+  if (year) {
+    year.textContent = new Date().getFullYear();
+  }
+}
+
+/* =========================================
+   VIDEO EVENTS
+========================================= */
+
+function initializePlayerEvents() {
+  const video = getVideo();
+
+  if (!video) return;
+
+  video.addEventListener("playing", function() {
+    showPlayOverlay(false);
+
+    updatePlayerStatus("Playing");
+
+    updateBroadcastStatus();
+  });
+
+  video.addEventListener("pause", function() {
+    showPlayOverlay(true);
+
+    updateBroadcastStatus();
+  });
+
+  video.addEventListener("waiting", function() {
+    updatePlayerStatus("Buffering...");
+  });
+
+  video.addEventListener("error", function() {
+    updatePlayerStatus("Playback error. Try reconnecting.");
+  });
+
+  video.addEventListener("ended", function() {
+    updatePlayerStatus("Stream ended");
+  });
+}
+
+/* =========================================
+   MODAL CLICK OUTSIDE
+========================================= */
+
+document.addEventListener("click", function(event) {
+  const login = document.getElementById("adminLogin");
+
+  const dashboard = document.getElementById("adminDashboard");
+
+  if (event.target === login) {
+    closeAdmin();
+  }
+
+  if (event.target === dashboard) {
+    closeAdmin();
+  }
 });
 
-document.getElementById("currentChannel").textContent=channels[0].name;
-document.getElementById("currentProgram").textContent=channels[0].program;
+/* =========================================
+   INITIALIZATION
+========================================= */
 
-updatePlayButton();
-updateMuteButton();
-loadStream(channels[0].url);
+function initializeRPMTV() {
+  initializeTheme();
+
+  loadChannelSettings();
+
+  initializePlayerEvents();
+
+  initializeTicker();
+
+  initializeFooter();
+
+  updateProgrammeGuide();
+
+  setInterval(updateProgrammeGuide, 60000);
+
+  selectChannel("live");
+
+  const video = getVideo();
+
+  if (video) {
+    video.pause();
+  }
+
+  updatePlayerStatus("Ready to watch");
+
+  showPlayOverlay(true);
+}
+
+document.addEventListener("DOMContentLoaded", initializeRPMTV);
+
 </script>
+
 </body>
 </html>
