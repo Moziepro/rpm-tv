@@ -245,11 +245,11 @@ color:#f5c451;font-size:13px;font-weight:900
 .quality-label .rpm-name{display:flex;align-items:center;gap:3px}
 .quality-label .rpm-tv{color:#f5c451;font-weight:1000;letter-spacing:1.5px}
 
-/* NEW: AUTOMATIC BROADCAST LOWER THIRD */
+/* AUTOMATIC PROGRAMME LOWER THIRD */
 
 .broadcast-lower-third{
 position:absolute;
-bottom:58px;
+bottom:46px;
 left:18px;
 z-index:8;
 display:flex;
@@ -290,6 +290,89 @@ color:rgba(255,255,255,.65);
 font-size:8px;letter-spacing:1px;margin-top:4px
 }
 
+/* RPM TV BROADCAST TICKER */
+
+.broadcast-ticker{
+position:absolute;
+bottom:0;
+left:0;
+right:0;
+height:38px;
+display:flex;
+align-items:center;
+overflow:hidden;
+z-index:12;
+background:rgba(5,12,26,.97);
+border-top:1px solid rgba(245,196,81,.35);
+pointer-events:auto;
+}
+
+.ticker-brand{
+height:100%;
+min-width:105px;
+display:flex;
+align-items:center;
+justify-content:center;
+gap:6px;
+padding:0 12px;
+background:linear-gradient(135deg,#0754ba,#168cff);
+color:#fff;
+font-size:11px;
+font-weight:1000;
+letter-spacing:1px;
+z-index:2;
+flex-shrink:0;
+}
+
+.ticker-brand span{
+color:#f5c451;
+font-size:14px;
+}
+
+.ticker-content{
+flex:1;
+overflow:hidden;
+white-space:nowrap;
+display:flex;
+align-items:center;
+height:100%;
+}
+
+.ticker-track{
+display:flex;
+width:max-content;
+animation:rpmTickerScroll 38s linear infinite;
+}
+
+.ticker-text{
+color:#fff;
+font-size:11px;
+font-weight:700;
+letter-spacing:.4px;
+padding-right:50px;
+white-space:nowrap;
+}
+
+.ticker-highlight{
+color:#f5c451;
+font-weight:1000;
+}
+
+.broadcast-ticker:hover .ticker-track{
+animation-play-state:paused;
+}
+
+@keyframes rpmTickerScroll{
+0%{transform:translateX(0)}
+100%{transform:translateX(-50%)}
+}
+
+@media(prefers-reduced-motion:reduce){
+.ticker-track{animation:none}
+}
+
+/* PLAYER OVERLAY */
+
 .player-overlay{
 position:absolute;inset:0;display:flex;
 align-items:center;justify-content:center;
@@ -308,9 +391,13 @@ box-shadow:0 0 35px #168cff55
 .player-overlay.hidden{opacity:0}
 
 .player-status{
-position:absolute;bottom:14px;left:14px;
+position:absolute;
+bottom:48px;
+right:12px;
+left:auto;
 background:#000b;padding:7px 10px;border-radius:8px;
-font-size:11px;color:#fff;max-width:85%;pointer-events:none
+font-size:11px;color:#fff;max-width:65%;pointer-events:none;
+z-index:9
 }
 
 .player-info{
@@ -521,7 +608,7 @@ border:1px solid #f5c45122;padding:11px;border-radius:9px;line-height:1.6
 /* MOBILE LOWER THIRD */
 .broadcast-lower-third{
 left:9px;
-bottom:48px;
+bottom:40px;
 max-width:88%;
 min-width:180px
 }
@@ -530,6 +617,20 @@ min-width:180px
 .lower-third-program{font-size:14px}
 .lower-third-tagline{font-size:7px;letter-spacing:.7px}
 .lower-third-label{font-size:8px;letter-spacing:1.5px}
+
+/* MOBILE TICKER */
+.broadcast-ticker{height:34px}
+.ticker-brand{min-width:83px;padding:0 8px;font-size:10px}
+.ticker-brand span{font-size:12px}
+.ticker-text{font-size:10px;padding-right:30px}
+
+/* PLAYER STATUS ABOVE TICKER */
+.player-status{
+bottom:40px;
+right:8px;
+max-width:58%;
+font-size:10px
+}
 }
 
 @media(max-width:500px){
@@ -552,6 +653,7 @@ min-width:180px
 }
 
 /* LIGHT MODE FINISHING TOUCHES */
+
 body.light-mode .navlinks a:hover{color:var(--blue)}
 body.light-mode .pill{background:var(--panel2);color:var(--text)}
 body.light-mode .btn-secondary{background:var(--panel2);color:var(--text)}
@@ -577,7 +679,6 @@ body.light-mode .program,
 body.light-mode .about-card{
 box-shadow:0 4px 20px rgba(20,40,80,.04)
 }
-
 body.light-mode .control:hover,
 body.light-mode .btn:hover{filter:brightness(.97)}
 </style>
@@ -616,7 +717,7 @@ body.light-mode .btn:hover{filter:brightness(.97)}
 <div>
 <div class="eyebrow">GOSPEL TELEVISION · CHRISTIAN MINISTRY</div>
 <h1>Watch the Gospel.<br><span class="gradient">Grow in Faith.</span></h1>
-<p class="hero-copy">Welcome to Rod Of Power Ministry TV, your Gospel television station dedicated to reaching people with the message of Christ. Experience inspiring worship, powerful preaching, Bible teaching, prayer, testimonies and Christian programmes.</p>
+<p class="hero-copy">Welcome to RPM TV, your Gospel television station dedicated to reaching people with the message of Christ. Experience inspiring worship, powerful preaching, Bible teaching, prayer, testimonies and Christian programmes.</p>
 <div class="hero-buttons">
 <a href="#live" class="btn btn-primary">▶ Watch Gospel Live</a>
 <a href="#programs" class="btn btn-secondary">Explore Programmes</a>
@@ -671,6 +772,29 @@ body.light-mode .btn:hover{filter:brightness(.97)}
 <div class="lower-third-tagline">JESUS CHRIST · FAITH · HOPE · SALVATION</div>
 </div>
 
+<!-- RPM TV SCROLLING BROADCAST TICKER -->
+<div class="broadcast-ticker" id="broadcastTicker">
+<div class="ticker-brand">✝ <span>RPM TV</span></div>
+<div class="ticker-content">
+<div class="ticker-track" id="tickerTrack">
+
+<div class="ticker-text" id="tickerText">
+<span class="ticker-highlight">WELCOME TO RPM TV ✝</span>
+&nbsp;&nbsp; Reaching People with the Message of Christ.
+&nbsp;&nbsp; Jesus Christ is Lord.
+&nbsp;&nbsp; God's Word brings faith, hope and salvation.
+&nbsp;&nbsp; “Go ye into all the world, and preach the gospel to every creature.” — Mark 16:15
+&nbsp;&nbsp; Join us in prayer and worship.
+&nbsp;&nbsp; Stay connected with RPM TV for Gospel preaching, Bible teaching, worship and testimonies.
+&nbsp;&nbsp; <span class="ticker-highlight">JESUS CHRIST · FAITH · HOPE · SALVATION</span>
+</div>
+
+<div class="ticker-text" id="tickerTextDuplicate" aria-hidden="true"></div>
+
+</div>
+</div>
+</div>
+
 <div class="player-overlay" id="playerOverlay">
 <button class="big-play" onclick="playStream()" aria-label="Play stream">▶</button>
 </div>
@@ -704,25 +828,37 @@ body.light-mode .btn:hover{filter:brightness(.97)}
 
 <button class="channel active" onclick="selectChannel(0,this)">
 <span class="channel-icon">✝</span>
-<span class="channel-text"><strong>RPM Gospel Live</strong><small>Gospel Broadcasting</small></span>
+<span class="channel-text">
+<strong>RPM Gospel Live</strong>
+<small>Gospel Broadcasting</small>
+</span>
 <span class="channel-status"></span>
 </button>
 
 <button class="channel" onclick="selectChannel(1,this)">
 <span class="channel-icon">🎵</span>
-<span class="channel-text"><strong>RPM Worship</strong><small>Praise & Worship</small></span>
+<span class="channel-text">
+<strong>RPM Worship</strong>
+<small>Praise & Worship</small>
+</span>
 <span class="channel-status"></span>
 </button>
 
 <button class="channel" onclick="selectChannel(2,this)">
 <span class="channel-icon">📖</span>
-<span class="channel-text"><strong>RPM Word</strong><small>Preaching & Bible Teaching</small></span>
+<span class="channel-text">
+<strong>RPM Word</strong>
+<small>Preaching & Bible Teaching</small>
+</span>
 <span class="channel-status"></span>
 </button>
 
 <button class="channel" onclick="selectChannel(3,this)">
 <span class="channel-icon">🙏</span>
-<span class="channel-text"><strong>RPM Prayer</strong><small>Prayer & Intercession</small></span>
+<span class="channel-text">
+<strong>RPM Prayer</strong>
+<small>Prayer & Intercession</small>
+</span>
 <span class="channel-status"></span>
 </button>
 
@@ -1447,6 +1583,49 @@ function updateProgrammeGuide(){
 
 updateProgrammeGuide();
 setInterval(updateProgrammeGuide,1000);
+
+/* RPM TV AUTOMATIC MINISTRY TICKER */
+
+const RPM_TICKER_MESSAGES=[
+'WELCOME TO RPM TV ✝ Reaching People with the Message of Christ.',
+'JESUS CHRIST IS LORD — Put your faith and hope in Him.',
+'“Go ye into all the world, and preach the gospel to every creature.” — Mark 16:15',
+'God’s Word brings faith, hope, salvation and eternal life.',
+'Join us for Gospel worship, powerful preaching, Bible teaching and prayer.',
+'“The Lord is my shepherd; I shall not want.” — Psalm 23:1',
+'May the peace of God be with you and your family today.',
+'RPM TV — JESUS CHRIST · FAITH · HOPE · SALVATION',
+'“For God so loved the world, that he gave his only begotten Son.” — John 3:16',
+'Stay blessed. Keep praying. Keep believing. Jesus Christ is Lord.'
+];
+
+let tickerMessageIndex=0;
+
+function updateTickerMessage(){
+ const tickerText=document.getElementById("tickerText");
+ const tickerDuplicate=document.getElementById("tickerTextDuplicate");
+
+ if(!tickerText||!tickerDuplicate)return;
+
+ const message=RPM_TICKER_MESSAGES[tickerMessageIndex];
+
+ tickerText.innerHTML=
+ '<span class="ticker-highlight">RPM TV ✝</span>'+
+ ' &nbsp;&nbsp; '+message+
+ ' &nbsp;&nbsp; <span class="ticker-highlight">REACHING PEOPLE WITH THE MESSAGE OF CHRIST</span>'+
+ ' &nbsp;&nbsp; ';
+
+ tickerDuplicate.innerHTML=tickerText.innerHTML;
+
+ tickerMessageIndex++;
+
+ if(tickerMessageIndex>=RPM_TICKER_MESSAGES.length){
+  tickerMessageIndex=0;
+ }
+}
+
+updateTickerMessage();
+setInterval(updateTickerMessage,25000);
 
 /* INITIALIZE STATION */
 
