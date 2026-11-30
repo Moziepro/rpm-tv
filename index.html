@@ -115,6 +115,100 @@ video{width:100%;height:100%;display:block;background:#000}
 .danger{background:#9c2935}
 @media(max-width:850px){.hero-grid{grid-template-columns:1fr}.hero-art{min-height:215px}.player-grid{grid-template-columns:1fr}.categories{grid-template-columns:repeat(2,1fr)}.program-grid{grid-template-columns:repeat(2,1fr)}.navlinks{display:none}}
 @media(max-width:500px){.hero{padding-top:30px}.hero h1{letter-spacing:-1.2px}.hero-art{min-height:195px}.section-head h2{font-size:19px}.categories{gap:9px}.category{padding:14px}.program-grid{grid-template-columns:1fr}.player-info{padding:12px}.logo{font-size:19px}.nav{min-height:64px}.pill,.btn{padding:9px 11px;font-size:11px}.admin-content h1{font-size:22px}}
+  /* RPM TV AUTOMATED PLAYLIST */
+.playlist-box{
+  margin-top:15px;
+  padding:17px;
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:15px;
+}
+.playlist-box h3{
+  font-size:16px;
+  margin-bottom:12px;
+}
+.playlist-actions{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  margin:12px 0;
+}
+.playlist-actions button{
+  flex:1;
+  min-width:100px;
+}
+.upload-label{
+  display:block;
+  padding:13px;
+  border:1px dashed #168cff88;
+  background:#168cff0b;
+  border-radius:12px;
+  text-align:center;
+  color:var(--text);
+  font-size:12px;
+  font-weight:800;
+  cursor:pointer;
+}
+.upload-label input{
+  display:none;
+}
+.playlist-item{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:11px;
+  border:1px solid var(--border);
+  background:#0b1423;
+  border-radius:10px;
+  margin-top:8px;
+}
+.playlist-item.playing{
+  border-color:var(--green);
+  background:#123023;
+}
+.playlist-number{
+  color:var(--gold);
+  font-weight:900;
+  min-width:24px;
+}
+.playlist-title{
+  flex:1;
+  min-width:0;
+  overflow-wrap:anywhere;
+  font-size:12px;
+  font-weight:700;
+}
+.playlist-item small{
+  color:var(--muted);
+  display:block;
+  font-size:10px;
+}
+.playlist-item button{
+  border:1px solid var(--border);
+  background:var(--panel2);
+  color:white;
+  border-radius:7px;
+  padding:6px 8px;
+  font-size:11px;
+}
+.playlist-empty{
+  text-align:center;
+  padding:20px 10px;
+  color:var(--muted);
+  font-size:12px;
+}
+.playlist-status{
+  padding:10px;
+  background:#0b1423;
+  border-radius:9px;
+  font-size:11px;
+  color:var(--gold);
+  margin-top:10px;
+}
+.now-playing-title{
+  color:var(--gold);
+  font-weight:800;
+}
 </style>
 </head>
 <body>
@@ -218,6 +312,73 @@ video{width:100%;height:100%;display:block;background:#000}
 <div class="field"><label>Live stream URL (HTTPS HLS .m3u8)</label><input id="settingUrl" placeholder="https://your-authorized-stream-url/live.m3u8"></div>
 <div class="admin-actions"><button class="btn btn-primary" onclick="saveSettings()">SAVE SETTINGS & LOAD STREAM</button><button class="control" onclick="testStream()">TEST STREAM</button><button class="control danger" onclick="stopStream()">STOP PLAYER</button></div>
 </div>
+  <!-- AUTOMATED 24/7 VIDEO BROADCAST -->
+<div class="admin-box">
+  <h3>📺 24/7 Automated Broadcasting</h3>
+
+  <div class="admin-note">
+    Upload MP4 videos to create your continuous Gospel television playlist.
+    Videos are saved in this browser for this initial version.
+  </div>
+
+  <div class="playlist-box">
+
+    <label class="upload-label">
+      📁 SELECT MP4 VIDEOS TO UPLOAD
+      <input
+        type="file"
+        id="mp4Upload"
+        accept="video/mp4,.mp4"
+        multiple
+        onchange="uploadMP4Videos(this.files)">
+    </label>
+
+    <div class="playlist-actions">
+      <button class="btn btn-primary" onclick="startBroadcast()">
+        ▶ START BROADCAST
+      </button>
+
+      <button class="control" onclick="pauseBroadcast()">
+        ⏸ PAUSE
+      </button>
+
+      <button class="control danger" onclick="stopBroadcast()">
+        ■ STOP
+      </button>
+    </div>
+
+    <div class="playlist-actions">
+      <button class="control" onclick="shufflePlaylist()">
+        🔀 SHUFFLE
+      </button>
+
+      <button class="control" onclick="clearPlaylist()">
+        🗑 CLEAR PLAYLIST
+      </button>
+    </div>
+
+    <div class="playlist-status" id="playlistStatus">
+      Broadcast system ready.
+    </div>
+
+    <div class="playlist-status">
+      <strong>NOW PLAYING:</strong>
+      <span id="playlistNowPlaying">Nothing playing</span>
+    </div>
+
+    <div class="playlist-status">
+      <strong>UP NEXT:</strong>
+      <span id="playlistNext">No next video</span>
+    </div>
+
+    <div id="playlistList">
+      <div class="playlist-empty">
+        Your playlist is empty. Upload MP4 videos to begin.
+      </div>
+    </div>
+
+  </div>
+</div>
 <div class="admin-box"><h3>📊 Audience Analytics</h3><div class="admin-note">Live viewers and visitor totals are not connected to an analytics backend yet. This dashboard does not invent visitor numbers.</div></div>
 <div class="admin-box"><h3>✝ Station Information</h3><p class="sub">RPM TV · Gospel Television · Reaching People with the Message of Christ.</p><div class="admin-note">This admin login is a front-end demonstration. Do not use it to protect confidential settings; a real secure administrator system requires server-side authentication.</div></div>
 <div class="admin-box"><h3>Backup</h3><button class="control" onclick="backupSettings()">DOWNLOAD SETTINGS BACKUP</button></div>
@@ -265,6 +426,560 @@ document.getElementById("currentProgram").textContent=channels[0].program;
 document.querySelector(".channel-text strong").textContent=channels[0].name;
 document.querySelector(".channel-text small").textContent=channels[0].program;
 loadStream(channels[0].url);
+  /* ==========================================
+   RPM TV 24/7 AUTOMATED MP4 PLAYLIST ENGINE
+========================================== */
+
+let rpmPlaylist = [];
+let rpmCurrentIndex = -1;
+let rpmBroadcastActive = false;
+let rpmVideoObjectURL = null;
+let rpmDatabase = null;
+
+/* Open browser video database */
+function openRPMVideoDB(){
+  return new Promise((resolve,reject)=>{
+    const request = indexedDB.open("RPMTV_VideoLibrary",1);
+
+    request.onupgradeneeded = function(event){
+      const db = event.target.result;
+
+      if(!db.objectStoreNames.contains("videos")){
+        db.createObjectStore("videos",{keyPath:"id"});
+      }
+    };
+
+    request.onsuccess = function(){
+      rpmDatabase = request.result;
+      resolve(rpmDatabase);
+    };
+
+    request.onerror = function(){
+      reject(request.error);
+    };
+  });
+}
+
+/* Save uploaded MP4 */
+async function saveRPMVideo(file){
+  const db = await openRPMVideoDB();
+
+  const id = Date.now().toString()+"_"+Math.random().toString(36).slice(2);
+
+  return new Promise((resolve,reject)=>{
+    const transaction = db.transaction("videos","readwrite");
+
+    transaction.objectStore("videos").put({
+      id:id,
+      name:file.name,
+      type:file.type || "video/mp4",
+      size:file.size,
+      blob:file,
+      date:Date.now()
+    });
+
+    transaction.oncomplete = ()=>resolve(id);
+
+    transaction.onerror = ()=>reject(transaction.error);
+  });
+}
+
+/* Retrieve uploaded video */
+async function getRPMVideo(id){
+  const db = await openRPMVideoDB();
+
+  return new Promise((resolve,reject)=>{
+    const transaction = db.transaction("videos","readonly");
+
+    const request = transaction.objectStore("videos").get(id);
+
+    request.onsuccess = ()=>resolve(request.result || null);
+
+    request.onerror = ()=>reject(request.error);
+  });
+}
+
+/* Delete stored video */
+async function deleteRPMVideoFile(id){
+  const db = await openRPMVideoDB();
+
+  return new Promise((resolve,reject)=>{
+    const transaction = db.transaction("videos","readwrite");
+
+    transaction.objectStore("videos").delete(id);
+
+    transaction.oncomplete = ()=>resolve();
+
+    transaction.onerror = ()=>reject(transaction.error);
+  });
+}
+
+/* Save playlist order */
+function saveRPMPlaylist(){
+  localStorage.setItem(
+    "rpmTVPlaylist",
+    JSON.stringify(rpmPlaylist)
+  );
+}
+
+/* Playlist status */
+function playlistMessage(message){
+  const status = document.getElementById("playlistStatus");
+
+  if(status){
+    status.textContent = message;
+  }
+}
+
+/* Upload videos */
+async function uploadMP4Videos(files){
+  if(!files || !files.length)return;
+
+  playlistMessage("Uploading videos into this browser...");
+
+  let successful = 0;
+
+  for(const file of files){
+
+    if(!file.type.startsWith("video/") &&
+       !file.name.toLowerCase().endsWith(".mp4")){
+      continue;
+    }
+
+    try{
+      const id = await saveRPMVideo(file);
+
+      rpmPlaylist.push({
+        id:id,
+        name:file.name,
+        size:file.size
+      });
+
+      successful++;
+
+    }catch(error){
+      console.error(error);
+
+      playlistMessage(
+        "Storage error. Your browser may not have enough storage."
+      );
+    }
+  }
+
+  saveRPMPlaylist();
+
+  renderRPMPlaylist();
+
+  playlistMessage(
+    successful+" video(s) added to the playlist."
+  );
+
+  const input = document.getElementById("mp4Upload");
+
+  if(input)input.value="";
+}
+
+/* Format file size */
+function rpmFormatSize(bytes){
+  if(bytes < 1024*1024){
+    return Math.round(bytes/1024)+" KB";
+  }
+
+  return (bytes/(1024*1024)).toFixed(1)+" MB";
+}
+
+/* Display playlist */
+async function renderRPMPlaylist(){
+  const container = document.getElementById("playlistList");
+
+  if(!container)return;
+
+  if(!rpmPlaylist.length){
+    container.innerHTML =
+      '<div class="playlist-empty">Playlist empty. Upload MP4 videos to begin.</div>';
+
+    updateRPMNext();
+
+    return;
+  }
+
+  container.innerHTML = "";
+
+  for(let i=0;i<rpmPlaylist.length;i++){
+
+    const item = rpmPlaylist[i];
+
+    const row = document.createElement("div");
+
+    row.className = "playlist-item";
+
+    if(i===rpmCurrentIndex){
+      row.classList.add("playing");
+    }
+
+    const number = document.createElement("span");
+
+    number.className = "playlist-number";
+
+    number.textContent = (i+1)+".";
+
+    const title = document.createElement("div");
+
+    title.className = "playlist-title";
+
+    title.textContent = item.name;
+
+    const size = document.createElement("small");
+
+    size.textContent = rpmFormatSize(item.size || 0);
+
+    title.appendChild(size);
+
+    const playButton = document.createElement("button");
+
+    playButton.textContent = "▶";
+
+    playButton.title = "Play this video";
+
+    playButton.onclick = ()=>playRPMVideo(i);
+
+    const upButton = document.createElement("button");
+
+    upButton.textContent = "↑";
+
+    upButton.onclick = ()=>moveRPMVideo(i,-1);
+
+    const downButton = document.createElement("button");
+
+    downButton.textContent = "↓";
+
+    downButton.onclick = ()=>moveRPMVideo(i,1);
+
+    const deleteButton = document.createElement("button");
+
+    deleteButton.textContent = "✕";
+
+    deleteButton.title = "Remove video";
+
+    deleteButton.onclick = ()=>removeRPMVideo(i);
+
+    row.append(
+      number,
+      title,
+      playButton,
+      upButton,
+      downButton,
+      deleteButton
+    );
+
+    container.appendChild(row);
+  }
+
+  updateRPMNext();
+}
+
+/* Play selected playlist item */
+async function playRPMVideo(index){
+  if(index<0 || index>=rpmPlaylist.length)return;
+
+  const item = rpmPlaylist[index];
+
+  try{
+    const stored = await getRPMVideo(item.id);
+
+    if(!stored){
+      playlistMessage("Video file missing: "+item.name);
+      return;
+    }
+
+    /* Stop any HLS stream */
+    if(hlsInstance){
+      try{hlsInstance.destroy()}catch(e){}
+      hlsInstance=null;
+    }
+
+    video.pause();
+
+    video.removeAttribute("src");
+
+    video.load();
+
+    if(rpmVideoObjectURL){
+      URL.revokeObjectURL(rpmVideoObjectURL);
+    }
+
+    rpmVideoObjectURL = URL.createObjectURL(stored.blob);
+
+    video.src = rpmVideoObjectURL;
+
+    video.muted = false;
+
+    rpmCurrentIndex = index;
+
+    rpmBroadcastActive = true;
+
+    video.loop = false;
+
+    video.onended = function(){
+      if(rpmBroadcastActive){
+        playNextRPMVideo();
+      }
+    };
+
+    video.onerror = function(){
+      playlistMessage("Playback error: "+item.name);
+    };
+
+    const channelName = document.getElementById("currentChannel");
+
+    const programName = document.getElementById("currentProgram");
+
+    if(channelName){
+      channelName.textContent="RPM TV · 24/7";
+    }
+
+    if(programName){
+      programName.textContent=item.name;
+    }
+
+    const now = document.getElementById("playlistNowPlaying");
+
+    if(now){
+      now.textContent=item.name;
+    }
+
+    playlistMessage("ON AIR · "+item.name);
+
+    renderRPMPlaylist();
+
+    await video.play();
+
+  }catch(error){
+    console.error(error);
+
+    playlistMessage(
+      "Could not play this video. Try selecting it again."
+    );
+  }
+}
+
+/* Play next video */
+function playNextRPMVideo(){
+  if(!rpmPlaylist.length)return;
+
+  let nextIndex = rpmCurrentIndex+1;
+
+  if(nextIndex>=rpmPlaylist.length){
+    nextIndex=0;
+  }
+
+  playRPMVideo(nextIndex);
+}
+
+/* Start playlist */
+function startBroadcast(){
+  if(!rpmPlaylist.length){
+    playlistMessage("Upload MP4 videos before starting broadcast.");
+    return;
+  }
+
+  rpmBroadcastActive=true;
+
+  if(rpmCurrentIndex<0){
+    playRPMVideo(0);
+  }else{
+    video.play()
+      .then(()=>playlistMessage("Broadcast resumed."))
+      .catch(()=>playRPMVideo(rpmCurrentIndex));
+  }
+}
+
+/* Pause */
+function pauseBroadcast(){
+  video.pause();
+
+  rpmBroadcastActive=false;
+
+  playlistMessage("Broadcast paused.");
+}
+
+/* Stop */
+function stopBroadcast(){
+  rpmBroadcastActive=false;
+
+  video.pause();
+
+  video.onended=null;
+
+  video.removeAttribute("src");
+
+  video.load();
+
+  if(rpmVideoObjectURL){
+    URL.revokeObjectURL(rpmVideoObjectURL);
+    rpmVideoObjectURL=null;
+  }
+
+  rpmCurrentIndex=-1;
+
+  const now = document.getElementById("playlistNowPlaying");
+
+  if(now)now.textContent="Nothing playing";
+
+  playlistMessage("Broadcast stopped.");
+
+  renderRPMPlaylist();
+}
+
+/* Move videos */
+function moveRPMVideo(index,direction){
+  const newIndex=index+direction;
+
+  if(newIndex<0 || newIndex>=rpmPlaylist.length)return;
+
+  const item=rpmPlaylist.splice(index,1)[0];
+
+  rpmPlaylist.splice(newIndex,0,item);
+
+  if(rpmCurrentIndex===index){
+    rpmCurrentIndex=newIndex;
+  }else if(rpmCurrentIndex===newIndex){
+    rpmCurrentIndex=index;
+  }
+
+  saveRPMPlaylist();
+
+  renderRPMPlaylist();
+}
+
+/* Remove video */
+async function removeRPMVideo(index){
+  const item=rpmPlaylist[index];
+
+  if(!item)return;
+
+  if(!confirm("Remove "+item.name+" from the playlist?"))return;
+
+  if(index===rpmCurrentIndex){
+    stopBroadcast();
+  }
+
+  rpmPlaylist.splice(index,1);
+
+  try{
+    await deleteRPMVideoFile(item.id);
+  }catch(e){
+    console.warn(e);
+  }
+
+  if(rpmCurrentIndex>=index){
+    rpmCurrentIndex--;
+  }
+
+  saveRPMPlaylist();
+
+  renderRPMPlaylist();
+
+  playlistMessage("Video removed.");
+}
+
+/* Shuffle playlist */
+function shufflePlaylist(){
+  if(rpmPlaylist.length<2){
+    playlistMessage("Add at least two videos to shuffle.");
+    return;
+  }
+
+  for(let i=rpmPlaylist.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+
+    [rpmPlaylist[i],rpmPlaylist[j]]=
+    [rpmPlaylist[j],rpmPlaylist[i]];
+  }
+
+  rpmCurrentIndex=-1;
+
+  saveRPMPlaylist();
+
+  renderRPMPlaylist();
+
+  playlistMessage("Playlist shuffled.");
+}
+
+/* Clear playlist */
+async function clearPlaylist(){
+  if(!rpmPlaylist.length)return;
+
+  if(!confirm("Delete all videos from this playlist?"))return;
+
+  stopBroadcast();
+
+  for(const item of rpmPlaylist){
+    try{
+      await deleteRPMVideoFile(item.id);
+    }catch(e){}
+  }
+
+  rpmPlaylist=[];
+
+  rpmCurrentIndex=-1;
+
+  saveRPMPlaylist();
+
+  renderRPMPlaylist();
+
+  playlistMessage("Playlist cleared.");
+}
+
+/* Up Next */
+function updateRPMNext(){
+  const next=document.getElementById("playlistNext");
+
+  if(!next)return;
+
+  if(!rpmPlaylist.length){
+    next.textContent="No next video";
+    return;
+  }
+
+  let index=rpmCurrentIndex+1;
+
+  if(index>=rpmPlaylist.length)index=0;
+
+  if(rpmCurrentIndex<0)index=0;
+
+  next.textContent=rpmPlaylist[index].name;
+}
+
+/* Restore playlist after refresh */
+async function initializeRPMPlaylist(){
+  try{
+    const saved=JSON.parse(
+      localStorage.getItem("rpmTVPlaylist")||"[]"
+    );
+
+    if(Array.isArray(saved)){
+      rpmPlaylist=saved;
+    }
+
+    await openRPMVideoDB();
+
+    renderRPMPlaylist();
+
+    playlistMessage(
+      rpmPlaylist.length+
+      " video(s) in playlist. Press START BROADCAST."
+    );
+
+  }catch(error){
+    console.error(error);
+
+    playlistMessage("Video storage unavailable in this browser.");
+  }
+}
+
+/* Initialize */
+initializeRPMPlaylist();
 </script>
 </body>
 </html>
