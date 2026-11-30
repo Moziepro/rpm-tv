@@ -188,67 +188,48 @@ background:#fff;box-shadow:0 0 8px #fff;
 animation:pulse 1.5s infinite
 }
 
-/* NEW TRANSPARENT RPM TV BROADCAST LOGO */
+/* TRANSPARENT RPM TV LOGO */
 .rpm-watermark{
 position:absolute;top:13px;right:15px;z-index:16;
 display:flex;align-items:center;gap:6px;
-padding:0;
-background:transparent;
-border:0;border-radius:0;
-backdrop-filter:none;
-pointer-events:none;
-opacity:.82;
-box-shadow:none;
+padding:0;background:transparent;border:0;
+backdrop-filter:none;pointer-events:none;
+opacity:.88;box-shadow:none;
 filter:drop-shadow(0 2px 5px rgba(0,0,0,.45))
 }
 .rpm-watermark-cross{
-color:#f5c451;font-size:21px;font-weight:900;
-line-height:1
+color:#f5c451;font-size:21px;font-weight:900;line-height:1
 }
-.rpm-watermark-text{
-display:flex;flex-direction:column;line-height:1
-}
+.rpm-watermark-text{display:flex;flex-direction:column;line-height:1}
 .rpm-watermark-name{
 font-size:17px;font-weight:1000;
 color:#fff;letter-spacing:1.1px;
 text-shadow:0 1px 5px rgba(0,0,0,.5)
 }
 .rpm-watermark-name span{color:#f5c451}
-.rpm-watermark-slogan{
-font-size:5.5px;color:#fff;
-letter-spacing:.65px;margin-top:4px;
-white-space:nowrap;font-weight:800;
-text-shadow:0 1px 4px rgba(0,0,0,.7)
-}
 
-/* LOWER THIRD */
+/* CLEAN TRANSPARENT PROGRAMME TITLE */
 .broadcast-lower-third{
 position:absolute;bottom:43px;left:12px;z-index:7;
-display:flex;align-items:stretch;max-width:70%;min-width:0;
-overflow:hidden;border-radius:5px;
-background:linear-gradient(110deg,rgba(5,12,26,.94),rgba(12,25,48,.78));
-border:1px solid rgba(212,175,55,.25);
-backdrop-filter:blur(10px);
-box-shadow:0 5px 22px rgba(0,0,0,.35);
+display:flex;align-items:center;max-width:70%;min-width:0;
+overflow:hidden;border-radius:0;
+background:transparent;border:0;
+backdrop-filter:none;box-shadow:none;
 pointer-events:none
 }
-.lower-third-accent{
-width:3px;flex-shrink:0;
-background:linear-gradient(to bottom,#f5d76e,#c49a25)
-}
-.lower-third-content{padding:7px 10px}
+.lower-third-accent{display:none}
+.lower-third-content{padding:4px 0}
 .lower-third-label{
-display:inline-block;color:#e7c75a;font-size:7px;
-font-weight:900;letter-spacing:1.3px;margin-bottom:2px
+display:inline-block;color:#fff;font-size:7px;
+font-weight:900;letter-spacing:1.3px;margin-bottom:2px;
+text-shadow:0 1px 4px rgba(0,0,0,.8)
 }
 .lower-third-program{
 color:#fff;font-size:11px;font-weight:850;
-line-height:1.25;overflow-wrap:anywhere
+line-height:1.25;overflow-wrap:anywhere;
+text-shadow:0 1px 5px rgba(0,0,0,.9)
 }
-.lower-third-tagline{
-color:rgba(255,255,255,.65);
-font-size:6px;letter-spacing:.5px;margin-top:2px
-}
+.lower-third-tagline{display:none}
 
 /* TICKER */
 .broadcast-ticker{
@@ -319,7 +300,7 @@ padding:15px;display:flex;align-items:center;
 justify-content:space-between;gap:12px;flex-wrap:wrap
 }
 .player-info h3{font-size:16px;font-weight:850}
-.player-info p{font-size:12px;color:var(--muted);margin-top:3px}
+.player-info p{display:none}
 .player-controls{display:flex;gap:7px;flex-wrap:wrap}
 .control{padding:9px 11px;font-size:11px}
 .control:hover,.btn:hover{filter:brightness(1.08)}
@@ -483,19 +464,15 @@ border:1px solid #f5c45122;padding:11px;border-radius:9px;line-height:1.6
 .video-wrap{width:100%;aspect-ratio:16/9;min-height:0;border-radius:12px}
 .video-wrap video{width:100%;height:100%;object-fit:contain}
 .video-badges{top:8px;left:8px}
-.rpm-watermark{
-top:8px;right:9px;gap:4px;opacity:.82
-}
+.rpm-watermark{top:8px;right:9px;gap:4px;opacity:.88}
 .rpm-watermark-cross{font-size:16px}
 .rpm-watermark-name{font-size:13px}
-.rpm-watermark-slogan{font-size:4px;letter-spacing:.3px}
 .live-label{padding:4px 7px;font-size:8px}
 .broadcast-lower-third{
 left:8px;bottom:38px;max-width:72%;min-width:0
 }
-.lower-third-content{padding:5px 7px}
+.lower-third-content{padding:3px 0}
 .lower-third-program{font-size:9px}
-.lower-third-tagline{font-size:5px;letter-spacing:.3px}
 .lower-third-label{font-size:6px;letter-spacing:.7px}
 .broadcast-ticker{height:32px}
 .ticker-brand{min-width:76px;padding:0 7px;font-size:9px}
@@ -620,16 +597,16 @@ body.light-mode .btn:hover{filter:brightness(.97)}
 <div class="rpm-watermark-cross">✝</div>
 <div class="rpm-watermark-text">
 <div class="rpm-watermark-name">RPM <span>TV</span></div>
-<div class="rpm-watermark-slogan">REACHING PEOPLE WITH THE MESSAGE OF CHRIST</div>
 </div>
 </div>
 
+<!-- TRANSPARENT PROGRAMME TITLE -->
 <div class="broadcast-lower-third" id="broadcastLowerThird">
 <div class="lower-third-accent"></div>
 <div class="lower-third-content">
 <span class="lower-third-label">NOW ON RPM TV</span>
 <div class="lower-third-program" id="lowerThirdProgram">Loading programme…</div>
-<div class="lower-third-tagline">JESUS CHRIST · FAITH · HOPE · SALVATION</div>
+<div class="lower-third-tagline"></div>
 </div>
 </div>
 
@@ -662,7 +639,7 @@ body.light-mode .btn:hover{filter:brightness(.97)}
 <div class="player-info">
 <div>
 <h3 id="currentChannel">RPM GOSPEL LIVE</h3>
-<p id="currentProgram">Reaching People with the Message of Christ</p>
+<p id="currentProgram"></p>
 </div>
 <div class="player-controls">
 <button class="control" id="playPauseBtn" onclick="togglePlay()">▶ Play</button>
@@ -839,7 +816,7 @@ body.light-mode .btn:hover{filter:brightness(.97)}
 <div class="admin-box">
 <h3>📡 Broadcast Configuration</h3>
 <div class="field"><label for="settingName">Channel name</label><input id="settingName" value="RPM GOSPEL LIVE"></div>
-<div class="field"><label for="settingProgram">Programme title</label><input id="settingProgram" value="Reaching People with the Message of Christ"></div>
+<div class="field"><label for="settingProgram">Programme title</label><input id="settingProgram" value="Gospel Broadcast"></div>
 <div class="field"><label for="settingUrl">Live stream URL (HTTPS HLS .m3u8)</label><input id="settingUrl" placeholder="https://your-authorized-stream-url/live.m3u8"></div>
 <div class="admin-actions">
 <button class="btn btn-primary" onclick="saveSettings()">SAVE SETTINGS & LOAD STREAM</button>
@@ -889,7 +866,7 @@ initializeTheme();
 const RPM_ADMIN_PASSWORD="RPM2026!"; // Demonstration only. Not secure authentication.
 
 const defaultChannels=[
- {name:"RPM GOSPEL LIVE",program:"Reaching People with the Message of Christ",url:""},
+ {name:"RPM GOSPEL LIVE",program:"Gospel Broadcast",url:""},
  {name:"RPM WORSHIP",program:"Praise and Worship",url:""},
  {name:"RPM WORD",program:"Preaching and Bible Teaching",url:""},
  {name:"RPM PRAYER",program:"Prayer and Intercession",url:""}
@@ -1097,7 +1074,7 @@ function selectChannel(index,button){
  button.classList.add("active");
 
  document.getElementById("currentChannel").textContent=channels[index].name;
- document.getElementById("currentProgram").textContent=channels[index].program;
+ document.getElementById("currentProgram").textContent="";
 
  loadStream(channels[index].url);
 }
@@ -1184,7 +1161,7 @@ function saveSettings(){
  try{localStorage.setItem("rpmTVChannels",JSON.stringify(channels))}catch(e){}
 
  document.getElementById("currentChannel").textContent=name;
- document.getElementById("currentProgram").textContent=program;
+ document.getElementById("currentProgram").textContent="";
 
  const activeButton=document.querySelectorAll(".channel")[activeChannel];
  if(activeButton){
@@ -1353,7 +1330,7 @@ function updateTickerMessage(){
 
  const ending=document.createElement("span");
  ending.className="ticker-highlight";
- ending.textContent="REACHING PEOPLE WITH THE MESSAGE OF CHRIST";
+ ending.textContent="RPM TV";
  tickerText.appendChild(ending);
  tickerDuplicate.innerHTML=tickerText.innerHTML;
 
@@ -1378,7 +1355,7 @@ document.querySelectorAll(".channel").forEach((button,index)=>{
 });
 
 document.getElementById("currentChannel").textContent=channels[0].name;
-document.getElementById("currentProgram").textContent=channels[0].program;
+document.getElementById("currentProgram").textContent="";
 
 updatePlayButton();
 updateMuteButton();
