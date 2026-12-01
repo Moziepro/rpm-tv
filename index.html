@@ -1229,6 +1229,120 @@ Loading cloud schedule…
 
 <div class="admin-box">
 
+<h3>📺 RPM TV Cloud Video Library</h3>
+
+<div class="admin-note">
+Manage your Gospel video collection. Upload MP4 videos, edit titles and descriptions, organize categories, search your library, select multiple videos, and control broadcast playback.
+</div>
+
+<div class="playlist-box">
+
+<label class="upload-label">
+📁 SELECT MP4 VIDEOS TO UPLOAD
+<input type="file" id="mp4Upload"
+accept="video/mp4,.mp4"
+multiple
+onchange="uploadMP4Videos(this.files)">
+</label>
+
+<div class="library-progress" id="uploadProgress">
+<div id="uploadProgressBar"></div>
+</div>
+
+<div class="playlist-actions">
+<button class="btn btn-primary" onclick="startBroadcast()">▶ START BROADCAST</button>
+<button class="control" onclick="pauseBroadcast()">⏸ PAUSE</button>
+<button class="control danger" onclick="stopBroadcast()">■ STOP</button>
+</div>
+
+<div class="playlist-actions">
+<button class="control" onclick="shufflePlaylist()">🔀 SHUFFLE</button>
+<button class="control" onclick="initializeRPMPlaylist()">↻ REFRESH LIBRARY</button>
+</div>
+
+<div class="playlist-status" id="playlistStatus">
+Connecting to cloud library…
+</div>
+
+<div class="playlist-status">
+<strong>NOW PLAYING:</strong>
+<span id="playlistNowPlaying">Nothing playing</span>
+</div>
+
+<div class="playlist-status">
+<strong>UP NEXT:</strong>
+<span id="playlistNext">No next video</span>
+</div>
+
+<!-- SEARCH / FILTER / SORT -->
+
+<div class="library-toolbar">
+
+<input
+type="search"
+id="librarySearch"
+placeholder="🔎 Search title or filename..."
+oninput="renderRPMPlaylist()"
+>
+
+<select id="libraryCategoryFilter" onchange="renderRPMPlaylist()">
+<option value="">All Categories</option>
+<option>Worship</option>
+<option>Preaching</option>
+<option>Bible Teaching</option>
+<option>Prayer</option>
+<option>Testimonies</option>
+<option>Gospel Music</option>
+<option>Church Services</option>
+<option>Christian Films</option>
+<option>Evangelism</option>
+<option>Other</option>
+<option>Uncategorized</option>
+</select>
+
+<select id="librarySort" onchange="renderRPMPlaylist()">
+<option value="newest">Newest Upload</option>
+<option value="oldest">Oldest Upload</option>
+<option value="title-asc">Title A–Z</option>
+<option value="title-desc">Title Z–A</option>
+<option value="playlist">Playlist Order</option>
+</select>
+
+</div>
+
+<!-- SELECTION ACTIONS -->
+
+<div class="library-selection">
+
+<strong id="librarySelectedCount">0 selected</strong>
+
+<div class="library-selection-actions">
+
+<button class="control" onclick="rpmSelectAllVideos()">☑ SELECT ALL</button>
+
+<button class="control" onclick="rpmClearVideoSelection()">CLEAR</button>
+
+<button class="btn btn-primary" onclick="rpmMoveSelectedToTop()">▶ PLAY SELECTED FIRST</button>
+
+<button class="control danger" onclick="rpmBulkDeleteSelected()">🗑 DELETE SELECTED</button>
+
+</div>
+
+</div>
+
+<div class="library-count" id="libraryCount">
+Loading video library…
+</div>
+
+<div id="playlistList">
+<div class="playlist-empty">Connecting to RPM TV cloud library…</div>
+</div>
+
+</div>
+</div>
+
+<div class="admin-box">
+
 <h3>📺 Cloud Video Library & Playlist</h3>
 
 <div class="admin-note">
@@ -2780,12 +2894,987 @@ stopBroadcast();
 playlistMessage("Deleting cloud videos…");
 
 let count=0;
+/* =========================================================
+   RPM TV CLOUD VIDEO LIBRARY — UPGRADED
+========================================================= */
+
+let rpmSelectedVideos = new Set();
+
+function rpmVideoKey(item){
+return item.key||item.object_key||"";
+}
+
+function rpmVideoTitle(item){
+return item.title||item.name||item.fileName||"Untitled video";
+}
+
+function rpmVideoCategory(item){
+return item.category||"Uncategorized";
+}
+
+function rpmVideoFilename(item){
+return item.fileName||item.filename||item.key?.split("/").pop()||"Unknown file";
+}
+
+function rpmVideoDescription(item){
+return item.description||"";
+}
+
+function rpmVideoDate(item){
+return item.uploadedAt||item.uploaded_at||"";
+}
+
+function rpmVideoMatches(item,search,category){
+
+const title=rpmVideoTitle(item).toLowerCase();
+const filename=rpmVideoFilename(item).toLowerCase();
+const description=rpmVideoDescription(item).toLowerCase();
+
+const matchSearch=!search
+||title.includes(search)
+||filename.includes(search)
+||description.includes(search);
+
+const matchCategory=!category
+||rpmVideoCategory(item)===category;
+
+return matchSearch&&matchCategory;
+}
+
+function rpmGetFilteredVideos(){
+
+const search=(document.getElementById("librarySearch")?.value||"")
+.toLowerCase().trim();
+
+const category=document.getElementById("libraryCategoryFilter")?.value||"";
+
+const sort=document.getElementById("librarySort")?.value||"newest";
+
+let list=rpmPlaylist
+.map((item,index)=>({item,index}))
+.filter(x=>rpmVideoMatches(x.item,search,category));
+
+if(sort==="newest"){
+list.sort((a,b)=>{
+return new Date(rpmVideoDate(b.item)||0)
+-new Date(rpmVideoDate(a.item)||0);
+});
+}
+
+if(sort==="oldest"){
+list.sort((a,b)=>{
+return new Date(rpmVideoDate(a.item)||0)
+-new Date(rpmVideoDate(b.item)||0);
+});
+}
+
+if(sort==="title-asc"){
+list.sort((a,b)=>
+rpmVideoTitle(a.item).localeCompare(rpmVideoTitle(b.item))
+);
+}
+
+if(sort==="title-desc"){
+list.sort((a,b)=>
+rpmVideoTitle(b.item).localeCompare(rpmVideoTitle(a.item))
+);
+}
+
+if(sort==="playlist"){
+list.sort((a,b)=>a.index-b.index);
+}
+
+return list;
+}
+
+function rpmUpdateSelectedCount(){
+
+const count=rpmSelectedVideos.size;
+
+const el=document.getElementById("librarySelectedCount");
+
+if(el){
+el.textContent=count+" selected";
+}
+
+}
+
+function rpmClearVideoSelection(){
+
+rpmSelectedVideos.clear();
+
+renderRPMPlaylist();
+
+}
+
+function rpmSelectAllVideos(){
+
+const list=rpmGetFilteredVideos();
+
+list.forEach(x=>{
+const key=rpmVideoKey(x.item);
+if(key)rpmSelectedVideos.add(key);
+});
+
+renderRPMPlaylist();
+
+}
+
+function rpmToggleVideoSelection(key,checked){
+
+if(!key)return;
+
+if(checked){
+rpmSelectedVideos.add(key);
+}else{
+rpmSelectedVideos.delete(key);
+}
+
+rpmUpdateSelectedCount();
+
+const card=document.querySelector(
+'.video-library-card[data-key="'+CSS.escape(key)+'"]'
+);
+
+if(card){
+card.classList.toggle("selected",checked);
+}
+
+}
+
+async function initializeRPMPlaylist(){
+
+if(rpmPlaylistRefreshBusy)return;
+
+rpmPlaylistRefreshBusy=true;
+
+try{
+
+playlistMessage("Connecting to cloud library…");
+
+const r=await fetch(RPM_TV_API+"/api/videos",{
+cache:"no-store"
+});
+
+if(!r.ok){
+throw Error("Cloud library unavailable · HTTP "+r.status);
+}
+
+const d=await r.json();
+
+rpmPlaylist=d.videos||d.playlist||[];
+
+rpmSelectedVideos.clear();
+
+renderRPMPlaylist();
+
+playlistMessage(
+rpmPlaylist.length+" cloud video(s) available."
+);
+
+}catch(e){
+
+console.error(e);
+
+playlistMessage("Unable to connect to cloud library.");
+
+renderRPMPlaylist();
+
+}finally{
+
+rpmPlaylistRefreshBusy=false;
+
+}
+
+}
+
+
+/* ---------------- VIDEO UPLOAD ---------------- */
+
+async function uploadMP4Videos(files){
+
+if(!files||!files.length)return;
+
+if(!RPM_TV_SESSION){
+playlistMessage("Please log in to upload.");
+return;
+}
+
+let ok=0;
+let fail=0;
+
+const total=files.length;
+
+const progress=document.getElementById("uploadProgressBar");
+
+for(let i=0;i<total;i++){
+
+const f=files[i];
+
+if(!f.name.toLowerCase().endsWith(".mp4")){
+fail++;
+continue;
+}
+
+if(f.size>90*1024*1024){
+fail++;
+playlistMessage(f.name+" exceeds the 90 MB limit.");
+continue;
+}
+
+try{
+
+playlistMessage(
+"Uploading "+(i+1)+"/"+total+" · "+f.name
+);
+
+if(progress){
+progress.style.width=Math.round((i/total)*100)+"%";
+}
+
+const fd=new FormData();
+
+fd.append("file",f);
+fd.append("title",f.name.replace(/\.mp4$/i,""));
+fd.append("category","Uncategorized");
+fd.append("description","");
+
+const r=await rpmAdminFetch("/api/upload",{
+method:"POST",
+body:fd
+});
+
+const d=await r.json();
+
+if(!r.ok||!d.success){
+throw Error(d.error||"Upload failed");
+}
+
+ok++;
+
+if(d.playlist){
+rpmPlaylist=d.playlist;
+}
+
+renderRPMPlaylist();
+
+}catch(e){
+
+console.error(e);
+
+fail++;
+
+playlistMessage("Upload failed: "+e.message);
+
+}
+
+}
+
+if(progress){
+progress.style.width="100%";
+}
+
+const inp=document.getElementById("mp4Upload");
+
+if(inp)inp.value="";
+
+await initializeRPMPlaylist();
+
+playlistMessage(
+"Upload complete · "+ok+" successful"
++(fail?" · "+fail+" failed":"")
+);
+
+setTimeout(()=>{
+if(progress)progress.style.width="0%";
+},1500);
+
+}
+
+
+/* ---------------- SAVE PLAYLIST ---------------- */
+
+async function saveRPMPlaylist(){
+
+try{
+
+const r=await rpmAdminFetch("/api/playlist",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({playlist:rpmPlaylist})
+});
+
+const d=await r.json();
+
+if(!r.ok||!d.success){
+throw Error(d.error||"Playlist save failed");
+}
+
+return true;
+
+}catch(e){
+
+playlistMessage("Playlist save failed: "+e.message);
+
+return false;
+
+}
+
+}
+
+
+/* ---------------- VIDEO LIBRARY DISPLAY ---------------- */
+
+function renderRPMPlaylist(){
+
+const c=document.getElementById("playlistList");
+
+if(!c)return;
+
+const filtered=rpmGetFilteredVideos();
+
+const count=document.getElementById("libraryCount");
+
+if(count){
+
+count.textContent=
+"Showing "+filtered.length+" of "+rpmPlaylist.length+" videos";
+
+}
+
+rpmUpdateSelectedCount();
+
+if(!rpmPlaylist.length){
+
+c.innerHTML=
+'<div class="library-empty">Your cloud library is empty. Upload MP4 videos to get started.</div>';
+
+updateRPMNext();
+
+return;
+
+}
+
+if(!filtered.length){
+
+c.innerHTML=
+'<div class="library-empty">No videos match your search or category filter.</div>';
+
+updateRPMNext();
+
+return;
+
+}
+
+c.innerHTML="";
+
+const grid=document.createElement("div");
+
+grid.className="video-library-grid";
+
+filtered.forEach(({item,index})=>{
+
+const key=rpmVideoKey(item);
+
+const selected=rpmSelectedVideos.has(key);
+
+const card=document.createElement("article");
+
+card.className="video-library-card"+(selected?" selected":"");
+
+card.dataset.key=key;
+
+const top=document.createElement("div");
+
+top.className="library-card-top";
+
+const checkbox=document.createElement("input");
+
+checkbox.type="checkbox";
+checkbox.className="library-checkbox";
+checkbox.checked=selected;
+checkbox.setAttribute("aria-label","Select "+rpmVideoTitle(item));
+
+checkbox.onchange=()=>{
+rpmToggleVideoSelection(key,checkbox.checked);
+};
+
+const title=document.createElement("div");
+
+title.className="library-card-title";
+title.textContent=rpmVideoTitle(item);
+
+top.append(checkbox,title);
+
+const category=document.createElement("span");
+
+category.className="library-category";
+category.textContent=rpmVideoCategory(item);
+
+const description=document.createElement("div");
+
+description.className="library-description";
+description.textContent=rpmVideoDescription(item)
+||"No description added.";
+
+const file=document.createElement("div");
+
+file.className="library-file-info";
+
+file.textContent=
+rpmVideoFilename(item)
++" · "+rpmFormatSize(item.size||item.file_size||0);
+
+if(rpmVideoDate(item)){
+
+const date=document.createElement("div");
+
+date.className="library-file-info";
+
+try{
+date.textContent="Uploaded · "+new Date(rpmVideoDate(item)).toLocaleDateString();
+}catch(e){}
+
+card.appendChild(date);
+
+}
+
+const actions=document.createElement("div");
+
+actions.className="library-card-actions";
+
+const play=document.createElement("button");
+
+play.className="btn btn-primary";
+play.textContent="▶ PLAY";
+play.onclick=()=>playRPMVideo(index);
+
+const edit=document.createElement("button");
+
+edit.className="control";
+edit.textContent="✏ EDIT";
+edit.onclick=()=>rpmEditVideo(index);
+
+const up=document.createElement("button");
+
+up.className="control";
+up.textContent="↑";
+up.title="Move up in playlist";
+up.onclick=()=>moveRPMVideo(index,-1);
+
+const down=document.createElement("button");
+
+down.className="control";
+down.textContent="↓";
+down.title="Move down in playlist";
+down.onclick=()=>moveRPMVideo(index,1);
+
+const del=document.createElement("button");
+
+del.className="control danger";
+del.textContent="🗑";
+del.title="Delete video";
+del.onclick=()=>removeRPMVideo(index);
+
+actions.append(play,edit,up,down,del);
+
+card.append(top,category,description,file,actions);
+
+grid.appendChild(card);
+
+});
+
+c.appendChild(grid);
+
+updateRPMNext();
+
+}
+
+
+/* ---------------- EDIT VIDEO DETAILS ---------------- */
+
+async function rpmEditVideo(i){
+
+const item=rpmPlaylist[i];
+
+if(!item)return;
+
+const key=rpmVideoKey(item);
+
+if(!key){
+alert("Video storage key is missing.");
+return;
+}
+
+const title=prompt(
+"EDIT VIDEO TITLE",
+rpmVideoTitle(item)
+);
+
+if(title===null)return;
+
+if(!title.trim()){
+alert("Video title cannot be empty.");
+return;
+}
+
+const category=prompt(
+"VIDEO CATEGORY\n\nExamples: Worship, Preaching, Bible Teaching, Prayer, Testimonies, Gospel Music, Christian Films, Church Services, Evangelism, Other",
+rpmVideoCategory(item)
+);
+
+if(category===null)return;
+
+const description=prompt(
+"VIDEO DESCRIPTION",
+rpmVideoDescription(item)
+);
+
+if(description===null)return;
+
+playlistMessage("Saving video details…");
+
+try{
+
+const r=await rpmAdminFetch("/api/edit",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({
+key,
+title:title.trim(),
+category:category.trim()||"Uncategorized",
+description:description.trim()
+})
+});
+
+const d=await r.json();
+
+if(!r.ok||!d.success){
+throw Error(d.error||"Edit failed");
+}
+
+rpmPlaylist=d.playlist||rpmPlaylist;
+
+renderRPMPlaylist();
+
+playlistMessage("Video details saved permanently.");
+
+}catch(e){
+
+playlistMessage("Edit failed: "+e.message);
+
+}
+
+}
+
+
+/* ---------------- VIDEO URL ---------------- */
+
+function rpmGetVideoURL(item){
+
+if(item.url){
+
+if(item.url.startsWith("http")){
+return item.url;
+}
+
+return RPM_TV_API+item.url;
+
+}
+
+if(item.key){
+return RPM_TV_API+"/media/"+item.key;
+}
+
+if(item.object_key){
+return RPM_TV_API+"/media/"+item.object_key;
+}
+
+return"";
+
+}
+
+
+/* ---------------- PLAY VIDEO ---------------- */
+
+async function playRPMVideo(i){
+
+if(i<0||i>=rpmPlaylist.length)return;
+
+const item=rpmPlaylist[i];
+
+const url=rpmGetVideoURL(item);
+
+if(!url){
+playlistMessage("Video URL unavailable.");
+return;
+}
+
+try{
+
+if(hlsInstance){
+hlsInstance.destroy();
+hlsInstance=null;
+}
+
+video.pause();
+video.removeAttribute("src");
+video.load();
+
+video.onended=null;
+video.onerror=null;
+video.loop=false;
+
+video.src=url;
+
+video.muted=false;
+
+rpmCurrentIndex=i;
+rpmBroadcastActive=true;
+
+video.onended=()=>{
+if(rpmBroadcastActive){
+playNextRPMVideo();
+}
+};
+
+video.onerror=()=>{
+playlistMessage(
+"Playback error: "+rpmVideoTitle(item)
+);
+};
+
+document.getElementById("currentChannel").textContent=
+"RPM TV · CLOUD PLAYLIST";
+
+document.getElementById("playlistNowPlaying").textContent=
+rpmVideoTitle(item);
+
+playlistMessage("NOW PLAYING · "+rpmVideoTitle(item));
+
+setMessage("Now playing from RPM TV cloud playlist.");
+
+renderRPMPlaylist();
+
+await video.play();
+
+}catch(e){
+
+console.error(e);
+
+playlistMessage("Playback failed. Press Play on the video player.");
+
+}
+
+}
+
+
+/* ---------------- NEXT VIDEO ---------------- */
+
+function playNextRPMVideo(){
+
+if(!rpmPlaylist.length)return;
+
+playRPMVideo((rpmCurrentIndex+1)%rpmPlaylist.length);
+
+}
+
+
+/* ---------------- BROADCAST CONTROL ---------------- */
+
+function startBroadcast(){
+
+if(!rpmPlaylist.length){
+playlistMessage("Upload MP4 videos before starting.");
+return;
+}
+
+rpmBroadcastActive=true;
+
+if(rpmCurrentIndex<0){
+
+playRPMVideo(0);
+
+}else{
+
+video.play()
+.then(()=>{
+playlistMessage("Broadcast resumed.");
+})
+.catch(()=>{
+playRPMVideo(rpmCurrentIndex);
+});
+
+}
+
+}
+
+function pauseBroadcast(){
+
+video.pause();
+
+rpmBroadcastActive=false;
+
+playlistMessage("Broadcast paused.");
+
+}
+
+function stopBroadcast(){
+
+rpmBroadcastActive=false;
+
+video.pause();
+
+video.onended=null;
+
+video.removeAttribute("src");
+video.load();
+
+rpmCurrentIndex=-1;
+
+const n=document.getElementById("playlistNowPlaying");
+
+if(n)n.textContent="Nothing playing";
+
+playlistMessage("Broadcast stopped.");
+
+renderRPMPlaylist();
+
+}
+
+
+/* ---------------- PLAYLIST ORDER ---------------- */
+
+async function moveRPMVideo(i,d){
+
+const j=i+d;
+
+if(j<0||j>=rpmPlaylist.length)return;
+
+const item=rpmPlaylist.splice(i,1)[0];
+
+rpmPlaylist.splice(j,0,item);
+
+if(rpmCurrentIndex===i){
+rpmCurrentIndex=j;
+}else if(rpmCurrentIndex===j){
+rpmCurrentIndex=i;
+}
+
+renderRPMPlaylist();
+
+if(await saveRPMPlaylist()){
+playlistMessage("Playlist order saved to cloud.");
+}
+
+}
+
+
+/* ---------------- SINGLE DELETE ---------------- */
+
+async function removeRPMVideo(i){
+
+const item=rpmPlaylist[i];
+
+if(!item)return;
+
+const name=rpmVideoTitle(item);
+
+if(!confirm("PERMANENTLY DELETE:\n\n"+name+"\n\nThis deletes the video from cloud storage.")){
+return;
+}
+
+try{
+
+const key=rpmVideoKey(item);
+
+if(!key){
+throw Error("Storage key missing");
+}
+
+const r=await rpmAdminFetch("/api/delete",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({key})
+});
+
+const d=await r.json();
+
+if(!r.ok||!d.success){
+throw Error(d.error||"Delete failed");
+}
+
+if(i===rpmCurrentIndex){
+stopBroadcast();
+}
+
+rpmPlaylist=d.playlist||rpmPlaylist.filter(v=>rpmVideoKey(v)!==key);
+
+rpmSelectedVideos.delete(key);
+
+rpmCurrentIndex=-1;
+
+renderRPMPlaylist();
+
+playlistMessage("Video permanently deleted.");
+
+}catch(e){
+
+playlistMessage("Delete failed: "+e.message);
+
+}
+
+}
+
+
+/* ---------------- BULK DELETE ---------------- */
+
+async function rpmBulkDeleteSelected(){
+
+const keys=[...rpmSelectedVideos];
+
+if(!keys.length){
+alert("Select videos to delete first.");
+return;
+}
+
+if(!confirm(
+"PERMANENTLY DELETE "+keys.length+" SELECTED VIDEO(S)?\n\nThis removes the files from Cloudflare storage. This cannot be undone."
+)){
+return;
+}
+
+playlistMessage("Deleting selected videos…");
+
+try{
+
+const r=await rpmAdminFetch("/api/delete-bulk",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({keys})
+});
+
+const d=await r.json();
+
+if(!r.ok||!d.success){
+throw Error(d.error||"Bulk delete failed");
+}
+
+if(keys.includes(rpmVideoKey(rpmPlaylist[rpmCurrentIndex]||{}))){
+stopBroadcast();
+}
+
+rpmPlaylist=d.playlist||rpmPlaylist.filter(
+item=>!keys.includes(rpmVideoKey(item))
+);
+
+rpmSelectedVideos.clear();
+
+rpmCurrentIndex=-1;
+
+renderRPMPlaylist();
+
+playlistMessage(
+d.deleted+" video(s) permanently deleted."
+);
+
+}catch(e){
+
+playlistMessage("Bulk delete failed: "+e.message);
+
+}
+
+}
+
+
+/* ---------------- SELECTED VIDEOS FIRST ---------------- */
+
+async function rpmMoveSelectedToTop(){
+
+const keys=[...rpmSelectedVideos];
+
+if(!keys.length){
+alert("Select videos first.");
+return;
+}
+
+const selected=rpmPlaylist.filter(
+item=>keys.includes(rpmVideoKey(item))
+);
+
+const remaining=rpmPlaylist.filter(
+item=>!keys.includes(rpmVideoKey(item))
+);
+
+rpmPlaylist=[...selected,...remaining];
+
+rpmCurrentIndex=-1;
+
+renderRPMPlaylist();
+
+if(await saveRPMPlaylist()){
+
+playlistMessage(
+selected.length+" selected video(s) moved to the beginning of the playlist."
+);
+
+}
+
+}
+
+
+/* ---------------- SHUFFLE ---------------- */
+
+async function shufflePlaylist(){
+
+if(rpmPlaylist.length<2){
+playlistMessage("Need at least two videos to shuffle.");
+return;
+}
+
+for(let i=rpmPlaylist.length-1;i>0;i--){
+
+const j=Math.floor(Math.random()*(i+1));
+
+[rpmPlaylist[i],rpmPlaylist[j]]=
+[rpmPlaylist[j],rpmPlaylist[i]];
+
+}
+
+rpmCurrentIndex=-1;
+
+renderRPMPlaylist();
+
+if(await saveRPMPlaylist()){
+playlistMessage("Playlist shuffled and saved.");
+}
+
+}
+
+
+/* ---------------- CLEAR LIBRARY ---------------- */
+
+async function clearPlaylist(){
+
+if(!rpmPlaylist.length)return;
+
+if(!confirm(
+"PERMANENTLY DELETE ALL CLOUD VIDEOS?\n\nThis will delete every video file stored in RPM TV cloud storage."
+)){
+return;
+}
+
+stopBroadcast();
+
+playlistMessage("Deleting cloud videos…");
+
+let count=0;
 
 for(const item of [...rpmPlaylist]){
 
 try{
 
-const key=item.key||item.object_key;
+const key=rpmVideoKey(item);
 
 if(!key)continue;
 
@@ -2807,11 +3896,16 @@ console.warn(e);
 
 }
 
+rpmSelectedVideos.clear();
+
 await initializeRPMPlaylist();
 
 playlistMessage(count+" cloud video(s) deleted.");
 
 }
+
+
+/* ---------------- NEXT VIDEO DISPLAY ---------------- */
 
 function updateRPMNext(){
 
@@ -2830,18 +3924,9 @@ let i=rpmCurrentIndex<0
 
 const x=rpmPlaylist[i];
 
-el.textContent=x.title
-||x.name
-||x.fileName
-||"Untitled video";
+el.textContent=rpmVideoTitle(x);
 
-}
-
-
-/* =========================================================
-   INITIALIZATION
-========================================================= */
-
+   }
 document.getElementById("year").textContent=new Date().getFullYear();
 
 try{
