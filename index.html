@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <meta name="theme-color" content="#080d19">
-<meta name="description" content="RPM TV Gospel Television - Worship, preaching, prayer, Bible teaching and testimonies.">
+<meta name="description" content="RPM TV - Reaching People with the Message of Christ. Worship, preaching, prayer, Bible teaching and testimonies.">
 <title>RPM TV | Gospel Television</title>
 
 <style>
@@ -63,30 +63,20 @@ input,select,textarea{font:inherit}
 .video-wrap{position:relative;background:#000;aspect-ratio:16/9;overflow:hidden}
 video{width:100%;height:100%;display:block;background:#000;object-fit:contain}
 
-/* PLAYER LOGO */
+/* RPMTV LOGO - ONLY RPMTV */
 .rpm-player-logo{
-position:absolute;top:18px;right:20px;z-index:5;
-display:flex;align-items:center;gap:8px;
-padding:7px 11px;border-radius:10px;
-background:rgba(4,10,20,.28);
-border:1px solid rgba(255,255,255,.12);
-backdrop-filter:blur(5px);
+position:absolute;top:18px;right:20px;z-index:8;
+color:white;font-size:clamp(20px,3vw,32px);
+font-weight:1000;letter-spacing:-1.5px;
+text-shadow:0 2px 12px #000,0 0 20px #0008;
+background:transparent;border:0;padding:0;
 pointer-events:none
 }
-.rpm-logo-mark{
-font-size:25px;line-height:1;font-weight:1000;letter-spacing:-2px;
-color:white;text-shadow:0 2px 12px #000
-}
-.rpm-logo-mark span{color:#168cff}
-.rpm-logo-divider{width:2px;height:27px;background:var(--gold);opacity:.9}
-.rpm-logo-text{display:flex;flex-direction:column;line-height:1.1}
-.rpm-logo-text strong{font-size:9px;letter-spacing:1.5px;color:#fff;font-weight:900}
-.rpm-logo-text small{font-size:7px;letter-spacing:1px;color:#f5c451;margin-top:4px}
+.rpm-player-logo span{color:var(--blue)}
 
-/* LIVE BADGES */
+/* LIVE BADGE */
 .video-badges{position:absolute;top:15px;left:15px;display:flex;gap:7px;pointer-events:none;z-index:5}
 .live-label{background:#d92d35;border-radius:6px;padding:5px 9px;font-size:10px;font-weight:900;letter-spacing:1px}
-.quality-label{background:#0009;border:1px solid #ffffff22;border-radius:6px;padding:5px 8px;font-size:10px;font-weight:800}
 
 /* AUTO LOWER THIRD */
 .rpm-lower-third{
@@ -110,7 +100,7 @@ overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
 text-shadow:0 2px 5px #000
 }
 
-/* SCROLLING TICKER */
+/* DAILY BIBLE VERSE TICKER */
 .rpm-ticker{
 position:absolute;left:0;right:0;bottom:0;height:35px;
 z-index:7;display:flex;align-items:center;
@@ -127,10 +117,9 @@ white-space:nowrap;z-index:2
 .rpm-ticker-track{flex:1;overflow:hidden;white-space:nowrap}
 .rpm-ticker-text{
 display:inline-block;padding-left:100%;
-animation:rpmTickerScroll 28s linear infinite;
+animation:rpmTickerScroll 32s linear infinite;
 font-size:11px;font-weight:700;color:#fff
 }
-.rpm-ticker:hover .rpm-ticker-text{animation-play-state:paused}
 @keyframes rpmTickerScroll{
 0%{transform:translateX(0)}
 100%{transform:translateX(-100%)}
@@ -273,11 +262,7 @@ font-size:11px;font-weight:700;color:#fff
 .library-selection-actions button{flex:1}
 .obs-grid,.station-info-admin{grid-template-columns:1fr}
 .analytics-grid{grid-template-columns:repeat(2,1fr)}
-.rpm-player-logo{top:9px;right:9px;padding:5px 7px;gap:5px}
-.rpm-logo-mark{font-size:19px}
-.rpm-logo-divider{height:20px}
-.rpm-logo-text strong{font-size:7px}
-.rpm-logo-text small{font-size:6px}
+.rpm-player-logo{top:9px;right:9px;font-size:20px;letter-spacing:-1px}
 .video-badges{top:9px;left:9px}
 .rpm-lower-third{left:9px;bottom:39px;max-width:80%;padding:7px 10px;gap:7px}
 .rpm-lower-label{font-size:7px;letter-spacing:1px}
@@ -343,33 +328,25 @@ font-size:11px;font-weight:700;color:#fff
 
 <video id="videoPlayer" controls playsinline muted></video>
 
-<!-- TRANSPARENT RPM TV PLAYER LOGO -->
-<div class="rpm-player-logo">
-<div class="rpm-logo-mark">RPM<span>TV</span></div>
-<div class="rpm-logo-divider"></div>
-<div class="rpm-logo-text">
-<strong>GOSPEL TELEVISION</strong>
-<small>REACHING PEOPLE WITH CHRIST</small>
-</div>
-</div>
+<!-- RPMTV LOGO ONLY -->
+<div class="rpm-player-logo">RPM<span>TV</span></div>
 
-<!-- LIVE BADGES -->
+<!-- LIVE BADGE -->
 <div class="video-badges">
 <span class="live-label">LIVE</span>
-<span class="quality-label">GOSPEL TV</span>
 </div>
 
 <!-- AUTO LOWER THIRD -->
 <div class="rpm-lower-third" id="rpmLowerThird">
 <span class="rpm-lower-label">NOW SHOWING</span>
-<span class="rpm-lower-title" id="rpmLowerTitle">RPM TV Gospel Television</span>
+<span class="rpm-lower-title" id="rpmLowerTitle">RPMTV</span>
 </div>
 
-<!-- SCROLLING TICKER -->
+<!-- AUTOMATIC DAILY BIBLE VERSE TICKER -->
 <div class="rpm-ticker" id="rpmTicker">
-<div class="rpm-ticker-label">RPM TV</div>
+<div class="rpm-ticker-label">DAILY BIBLE VERSE</div>
 <div class="rpm-ticker-track">
-<div class="rpm-ticker-text" id="rpmTickerText">Welcome to RPM TV — Reaching People with the Message of Christ. Worship, the Word, Prayer, Faith and Hope.</div>
+<div class="rpm-ticker-text" id="rpmTickerText">Loading today's Bible verse...</div>
 </div>
 </div>
 
@@ -377,7 +354,7 @@ font-size:11px;font-weight:700;color:#fff
 
 <div class="player-info">
 <div>
-<h3 id="currentChannel">RPM GOSPEL LIVE</h3>
+<h3 id="currentChannel">RPMTV LIVE</h3>
 <p id="currentProgram">Reaching People with the Message of Christ</p>
 </div>
 <div class="player-controls">
@@ -473,24 +450,15 @@ font-size:11px;font-weight:700;color:#fff
 <!-- BROADCAST SETTINGS -->
 <div class="admin-box">
 <h3>📡 Broadcast Configuration</h3>
-<div class="field"><label>Channel name</label><input id="settingName" value="RPM GOSPEL LIVE"></div>
+<div class="field"><label>Channel name</label><input id="settingName" value="RPMTV LIVE"></div>
 <div class="field"><label>Programme title</label><input id="settingProgram" value="Reaching People with the Message of Christ"></div>
 <div class="field"><label>Live stream URL (HTTPS HLS .m3u8)</label><input id="settingUrl" placeholder="https://your-authorized-stream-url/live.m3u8"></div>
 
-<!-- TICKER EDITOR -->
-<div class="field">
-<label>📢 Player Scrolling Ticker Announcement</label>
-<textarea id="settingTicker" placeholder="Enter the scrolling announcement viewers will see..."></textarea>
-</div>
-
 <div class="admin-actions">
 <button class="btn btn-primary" onclick="saveSettings()">SAVE SETTINGS & LOAD STREAM</button>
-<button class="control" onclick="rpmSaveTicker()">SAVE TICKER</button>
-<button class="control" onclick="rpmResetTicker()">RESET TICKER</button>
 <button class="control" onclick="testStream()">TEST STREAM</button>
 <button class="control danger" onclick="stopStream()">STOP PLAYER</button>
 </div>
-<div class="schedule-admin-status" id="tickerAdminStatus"></div>
 </div>
 
 <!-- OBS INTEGRATION -->
@@ -649,8 +617,9 @@ font-size:11px;font-weight:700;color:#fff
 </div>
 
 </div>
-   </div>
-   <script>
+</div>
+
+<script>
 "use strict";
 
 /* CONFIG */
@@ -659,7 +628,7 @@ const RPM_TIMEZONE="Africa/Kampala";
 let RPM_TV_SESSION=sessionStorage.getItem("rpm_tv_session")||"";
 
 const defaultChannels=[
-{name:"RPM GOSPEL LIVE",program:"Reaching People with the Message of Christ",url:""},
+{name:"RPMTV LIVE",program:"Reaching People with the Message of Christ",url:""},
 {name:"RPM WORSHIP",program:"Praise and Worship",url:""},
 {name:"RPM WORD",program:"Preaching and Bible Teaching",url:""},
 {name:"RPM PRAYER",program:"Prayer and Intercession",url:""}
@@ -678,8 +647,6 @@ const defaultSchedule=[
 {start:"20:00",end:"22:00",title:"Evening Word"},
 {start:"22:00",end:"24:00",title:"Night Worship & Prayer"}
 ];
-
-const RPM_DEFAULT_TICKER="Welcome to RPM TV — Reaching People with the Message of Christ. Worship, the Word, Prayer, Faith and Hope. Stay blessed and continue growing in Christ.";
 
 let channels=defaultChannels.map(x=>({...x}));
 let activeChannel=0,hlsInstance=null;
@@ -710,46 +677,51 @@ function rpmVideoFilename(i){return i.fileName||i.filename||i.key?.split("/").po
 function rpmVideoDescription(i){return i.description||""}
 function rpmVideoDate(i){return i.uploadedAt||i.uploaded_at||i.created_at||""}
 
-/* PLAYER GRAPHICS */
+/* DAILY BIBLE VERSES */
+const rpmDailyVerses=[
+{text:"The Lord is my shepherd; I shall not want.",ref:"Psalm 23:1"},
+{text:"I can do all things through Christ which strengtheneth me.",ref:"Philippians 4:13"},
+{text:"Trust in the LORD with all thine heart; and lean not unto thine own understanding.",ref:"Proverbs 3:5"},
+{text:"Be strong and of a good courage; be not afraid.",ref:"Joshua 1:9"},
+{text:"The LORD is my light and my salvation; whom shall I fear?",ref:"Psalm 27:1"},
+{text:"For God so loved the world, that he gave his only begotten Son.",ref:"John 3:16"},
+{text:"Cast thy burden upon the LORD, and he shall sustain thee.",ref:"Psalm 55:22"},
+{text:"The joy of the LORD is your strength.",ref:"Nehemiah 8:10"},
+{text:"Pray without ceasing.",ref:"1 Thessalonians 5:17"},
+{text:"Fear thou not; for I am with thee.",ref:"Isaiah 41:10"},
+{text:"The LORD is good, a strong hold in the day of trouble.",ref:"Nahum 1:7"},
+{text:"Seek ye first the kingdom of God, and his righteousness.",ref:"Matthew 6:33"},
+{text:"With God all things are possible.",ref:"Matthew 19:26"},
+{text:"Let not your heart be troubled: ye believe in God, believe also in me.",ref:"John 14:1"},
+{text:"Give thanks unto the LORD; for he is good.",ref:"Psalm 107:1"},
+{text:"The LORD shall fight for you, and ye shall hold your peace.",ref:"Exodus 14:14"},
+{text:"The Lord bless thee, and keep thee.",ref:"Numbers 6:24"},
+{text:"Thy word is a lamp unto my feet, and a light unto my path.",ref:"Psalm 119:105"},
+{text:"Come unto me, all ye that labour and are heavy laden.",ref:"Matthew 11:28"},
+{text:"Be still, and know that I am God.",ref:"Psalm 46:10"},
+{text:"The LORD is nigh unto them that are of a broken heart.",ref:"Psalm 34:18"},
+{text:"Rejoice in the Lord alway: and again I say, Rejoice.",ref:"Philippians 4:4"},
+{text:"If God be for us, who can be against us?",ref:"Romans 8:31"},
+{text:"Let everything that hath breath praise the LORD.",ref:"Psalm 150:6"},
+{text:"His mercy endureth for ever.",ref:"Psalm 136:1"},
+{text:"I will never leave thee, nor forsake thee.",ref:"Hebrews 13:5"},
+{text:"The LORD is my strength and my shield.",ref:"Psalm 28:7"},
+{text:"Commit thy way unto the LORD; trust also in him.",ref:"Psalm 37:5"},
+{text:"Blessed are the pure in heart: for they shall see God.",ref:"Matthew 5:8"},
+{text:"And we know that all things work together for good.",ref:"Romans 8:28"},
+{text:"The name of the LORD is a strong tower.",ref:"Proverbs 18:10"}
+];
 
-/* Ticker */
-function rpmLoadTicker(){
-let ticker=RPM_DEFAULT_TICKER;
-try{
-const saved=localStorage.getItem("rpmTVTicker");
-if(saved!==null)ticker=saved;
-}catch(e){}
-rpmSetTicker(ticker);
-const input=document.getElementById("settingTicker");
-if(input)input.value=ticker;
-}
+function rpmLoadDailyVerse(){
+const el=document.getElementById("rpmTickerText");
+if(!el)return;
 
-function rpmSetTicker(text){
-const e=document.getElementById("rpmTickerText");
-if(e)e.textContent=text||RPM_DEFAULT_TICKER;
-}
+const now=new Date();
+const start=new Date(now.getFullYear(),0,0);
+const day=Math.floor((now-start)/86400000);
+const verse=rpmDailyVerses[(day-1)%rpmDailyVerses.length];
 
-function rpmSaveTicker(){
-const input=document.getElementById("settingTicker");
-const text=input?input.value.trim():"";
-if(!text){alert("Please enter ticker announcement text.");return}
-try{
-localStorage.setItem("rpmTVTicker",text);
-rpmSetTicker(text);
-const status=document.getElementById("tickerAdminStatus");
-if(status)status.textContent="Ticker announcement saved on this device.";
-alert("Ticker announcement saved.");
-}catch(e){
-alert("Unable to save ticker text on this device.");
-}
-}
-
-function rpmResetTicker(){
-if(!confirm("Reset the ticker announcement to the default RPM TV message?"))return;
-try{localStorage.removeItem("rpmTVTicker")}catch(e){}
-rpmLoadTicker();
-const status=document.getElementById("tickerAdminStatus");
-if(status)status.textContent="Default ticker restored.";
+el.textContent=verse.text+" — "+verse.ref;
 }
 
 /* Automatically determine the lower-third programme */
@@ -757,13 +729,11 @@ function rpmSyncPlayerGraphics(){
 const lower=document.getElementById("rpmLowerTitle");
 if(!lower)return;
 
-let title="RPM TV Gospel Television";
+let title="RPMTV";
 
-/* Current video takes priority */
 if(rpmCurrentIndex>=0&&rpmPlaylist[rpmCurrentIndex]){
 title=rpmVideoTitle(rpmPlaylist[rpmCurrentIndex]);
 }else{
-/* Otherwise show the current scheduled programme */
 const current=rpmGetCurrentScheduleEntry();
 if(current)title=current.title;
 else title=channels[0]?.program||"Reaching People with the Message of Christ";
@@ -865,7 +835,6 @@ grid.appendChild(card);
 const meta=document.getElementById("scheduleMeta");
 if(meta)meta.textContent=current?"Now: "+current.title+(next?" · Next: "+next.title:"")+" · East Africa Time (UTC+3)":"Schedule shown in Uganda time (EAT)";
 
-/* Update lower-third automatically when schedule changes */
 rpmSyncPlayerGraphics();
 }
 
@@ -1033,7 +1002,6 @@ document.getElementById("adminOverlay").setAttribute("aria-hidden","false");
 document.getElementById("settingName").value=channels[0].name;
 document.getElementById("settingProgram").value=channels[0].program;
 document.getElementById("settingUrl").value=channels[0].url;
-rpmLoadTicker();
 loadStationInfoIntoForm();
 loadOBSLocalInfo();
 refreshAnalytics();
@@ -1091,7 +1059,7 @@ rpmSyncPlayerGraphics();
 
 /* BACKUP */
 function backupSettings(){
-const blob=new Blob([JSON.stringify({station:"RPM TV",channels,schedule:rpmSchedule,stationInfo:getStationInfo(),obsInfo:getOBSInfo(),ticker:localStorage.getItem("rpmTVTicker")||RPM_DEFAULT_TICKER,exported:new Date().toISOString()},null,2)],{type:"application/json"});
+const blob=new Blob([JSON.stringify({station:"RPM TV",channels,schedule:rpmSchedule,stationInfo:getStationInfo(),obsInfo:getOBSInfo(),dailyBibleVerses:rpmDailyVerses,exported:new Date().toISOString()},null,2)],{type:"application/json"});
 const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="rpm-tv-settings-backup.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
 }
 
@@ -1274,7 +1242,7 @@ rpmCurrentIndex=i;
 rpmBroadcastActive=true;
 video.onended=()=>{if(rpmBroadcastActive)playNextRPMVideo()};
 video.onerror=()=>playlistMessage("Playback error: "+rpmVideoTitle(item));
-document.getElementById("currentChannel").textContent="RPM TV · CLOUD PLAYLIST";
+document.getElementById("currentChannel").textContent="RPMTV · CLOUD PLAYLIST";
 document.getElementById("playlistNowPlaying").textContent=rpmVideoTitle(item);
 playlistMessage("NOW PLAYING · "+rpmVideoTitle(item));
 setMessage("Now playing from RPM TV cloud playlist.");
@@ -1592,8 +1560,9 @@ analyticsTryCloud();
 
 loadStationInfoIntoForm();
 loadOBSLocalInfo();
-rpmLoadTicker();
-rpmSyncPlayerGraphics();
+
+/* LOAD TODAY'S BIBLE VERSE */
+rpmLoadDailyVerse();
 
 /* Refresh schedule and lower-third */
 setInterval(rpmUpdateScheduleDisplay,60000);
