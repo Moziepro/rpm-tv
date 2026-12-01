@@ -56,29 +56,93 @@ input,select,textarea{font:inherit}
 .section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:17px}
 .section-head h2{font-size:22px;font-weight:900}
 .section-head p{font-size:12px;color:var(--muted);margin-top:4px}
-.player-grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:17px}
-.player-card,.channel-panel,.category,.program,.about-card,.info-card{background:var(--panel);border:1px solid var(--border);border-radius:17px;overflow:hidden}
-.video-wrap{position:relative;background:#000;aspect-ratio:16/9}
-video{width:100%;height:100%;display:block;background:#000}
-.video-badges{position:absolute;top:13px;left:13px;display:flex;gap:7px;pointer-events:none}
+
+/* FULL-WIDTH PLAYER */
+.player-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:17px}
+.player-card,.category,.program,.about-card,.info-card{background:var(--panel);border:1px solid var(--border);border-radius:17px;overflow:hidden}
+.video-wrap{position:relative;background:#000;aspect-ratio:16/9;overflow:hidden}
+video{width:100%;height:100%;display:block;background:#000;object-fit:contain}
+
+/* PLAYER LOGO */
+.rpm-player-logo{
+position:absolute;top:18px;right:20px;z-index:5;
+display:flex;align-items:center;gap:8px;
+padding:7px 11px;border-radius:10px;
+background:rgba(4,10,20,.28);
+border:1px solid rgba(255,255,255,.12);
+backdrop-filter:blur(5px);
+pointer-events:none
+}
+.rpm-logo-mark{
+font-size:25px;line-height:1;font-weight:1000;letter-spacing:-2px;
+color:white;text-shadow:0 2px 12px #000
+}
+.rpm-logo-mark span{color:#168cff}
+.rpm-logo-divider{width:2px;height:27px;background:var(--gold);opacity:.9}
+.rpm-logo-text{display:flex;flex-direction:column;line-height:1.1}
+.rpm-logo-text strong{font-size:9px;letter-spacing:1.5px;color:#fff;font-weight:900}
+.rpm-logo-text small{font-size:7px;letter-spacing:1px;color:#f5c451;margin-top:4px}
+
+/* LIVE BADGES */
+.video-badges{position:absolute;top:15px;left:15px;display:flex;gap:7px;pointer-events:none;z-index:5}
 .live-label{background:#d92d35;border-radius:6px;padding:5px 9px;font-size:10px;font-weight:900;letter-spacing:1px}
 .quality-label{background:#0009;border:1px solid #ffffff22;border-radius:6px;padding:5px 8px;font-size:10px;font-weight:800}
+
+/* AUTO LOWER THIRD */
+.rpm-lower-third{
+position:absolute;left:18px;bottom:47px;z-index:6;
+display:flex;align-items:center;gap:11px;
+max-width:75%;padding:10px 15px;
+background:linear-gradient(90deg,rgba(5,12,25,.94),rgba(12,31,55,.84),rgba(12,31,55,.2));
+border-left:3px solid var(--gold);
+border-radius:0 9px 9px 0;
+pointer-events:none;
+box-shadow:0 4px 20px #0005;
+transition:opacity .3s
+}
+.rpm-lower-label{
+font-size:8px;letter-spacing:1.5px;color:var(--gold);
+font-weight:900;white-space:nowrap
+}
+.rpm-lower-title{
+font-size:clamp(12px,2vw,17px);font-weight:900;color:white;
+overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+text-shadow:0 2px 5px #000
+}
+
+/* SCROLLING TICKER */
+.rpm-ticker{
+position:absolute;left:0;right:0;bottom:0;height:35px;
+z-index:7;display:flex;align-items:center;
+overflow:hidden;background:rgba(4,9,18,.92);
+border-top:1px solid rgba(245,196,81,.45);
+pointer-events:none
+}
+.rpm-ticker-label{
+height:100%;display:flex;align-items:center;
+padding:0 13px;background:linear-gradient(135deg,#168cff,#0754ba);
+font-size:10px;font-weight:1000;letter-spacing:1px;
+white-space:nowrap;z-index:2
+}
+.rpm-ticker-track{flex:1;overflow:hidden;white-space:nowrap}
+.rpm-ticker-text{
+display:inline-block;padding-left:100%;
+animation:rpmTickerScroll 28s linear infinite;
+font-size:11px;font-weight:700;color:#fff
+}
+.rpm-ticker:hover .rpm-ticker-text{animation-play-state:paused}
+@keyframes rpmTickerScroll{
+0%{transform:translateX(0)}
+100%{transform:translateX(-100%)}
+}
+
 .player-info{padding:15px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .player-info h3{font-size:16px;font-weight:850}
 .player-info p{font-size:12px;color:var(--muted);margin-top:3px}
 .player-controls{display:flex;gap:7px;flex-wrap:wrap}
 .control{padding:9px 11px;font-size:11px}
 .stream-message{padding:11px 15px;background:#0b1423;border-top:1px solid var(--border);font-size:12px;color:var(--gold)}
-.channel-panel{padding:16px}
-.channel-panel h3{font-size:16px;margin-bottom:12px}
-.channel-list{display:grid;gap:9px}
-.channel{display:flex;align-items:center;gap:10px;padding:11px;background:#0b1423;border:1px solid var(--border);border-radius:12px;width:100%;text-align:left;color:white;cursor:not-allowed;opacity:.55}
-.channel-icon{width:39px;height:39px;border-radius:10px;display:grid;place-items:center;background:#15365d;font-size:17px}
-.channel-text{min-width:0;flex:1}
-.channel-text strong{display:block;font-size:12px}
-.channel-text small{display:block;color:var(--muted);font-size:10px;margin-top:2px}
-.channel-status{width:7px;height:7px;border-radius:50%;background:#64748b}
-.channel-lock{font-size:10px;color:var(--gold)}
+
 .categories{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
 .category{padding:18px;background:linear-gradient(145deg,#14243a,#0c1525);transition:.2s}
 .category:hover{transform:translateY(-3px);border-color:#168cff66}
@@ -119,6 +183,7 @@ video{width:100%;height:100%;display:block;background:#000}
 .field{text-align:left;margin:12px 0}
 .field label{display:block;color:var(--muted);font-size:11px;margin-bottom:6px}
 .field input,.field textarea,.field select{width:100%;padding:12px;border:1px solid var(--border);border-radius:9px;background:#080d19;color:white}
+.field textarea{min-height:90px;resize:vertical}
 .field input:focus,.field textarea:focus,.field select:focus{outline:1px solid var(--blue);border-color:var(--blue)}
 .field select option{background:#101a2b}
 .login-submit{width:100%;margin-top:8px}
@@ -189,6 +254,7 @@ video{width:100%;height:100%;display:block;background:#000}
 .copy-row button{white-space:nowrap}
 .station-info-admin{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .station-public-status{display:inline-flex;padding:7px 12px;border-radius:30px;background:#183525;color:#6ce6a4;font-size:11px;font-weight:800}
+
 @media(max-width:850px){
 .hero-grid{grid-template-columns:1fr}.hero-art{min-height:215px}
 .player-grid{grid-template-columns:1fr}.categories{grid-template-columns:repeat(2,1fr)}
@@ -207,6 +273,18 @@ video{width:100%;height:100%;display:block;background:#000}
 .library-selection-actions button{flex:1}
 .obs-grid,.station-info-admin{grid-template-columns:1fr}
 .analytics-grid{grid-template-columns:repeat(2,1fr)}
+.rpm-player-logo{top:9px;right:9px;padding:5px 7px;gap:5px}
+.rpm-logo-mark{font-size:19px}
+.rpm-logo-divider{height:20px}
+.rpm-logo-text strong{font-size:7px}
+.rpm-logo-text small{font-size:6px}
+.video-badges{top:9px;left:9px}
+.rpm-lower-third{left:9px;bottom:39px;max-width:80%;padding:7px 10px;gap:7px}
+.rpm-lower-label{font-size:7px;letter-spacing:1px}
+.rpm-lower-title{font-size:12px}
+.rpm-ticker{height:29px}
+.rpm-ticker-label{font-size:8px;padding:0 9px}
+.rpm-ticker-text{font-size:10px}
 }
 </style>
 </head>
@@ -217,7 +295,7 @@ video{width:100%;height:100%;display:block;background:#000}
 <div class="container nav">
 <a href="#" class="logo"><span class="logo-icon">✝</span> RPM <span class="logo-tv">TV</span></a>
 <nav class="navlinks" aria-label="Main navigation">
-<a href="#">Home</a><a href="#live">Live Gospel</a><a href="#channels">Channels</a><a href="#programs">Programmes</a><a href="#about">About</a>
+<a href="#">Home</a><a href="#live">Live Gospel</a><a href="#programs">Programmes</a><a href="#about">About</a>
 </nav>
 <div class="nav-actions">
 <a href="#live" class="pill"><span class="live-dot"></span> WATCH LIVE</a>
@@ -262,29 +340,52 @@ video{width:100%;height:100%;display:block;background:#000}
 <div class="player-grid">
 <div class="player-card">
 <div class="video-wrap" id="videoContainer">
+
 <video id="videoPlayer" controls playsinline muted></video>
-<div class="video-badges"><span class="live-label">LIVE</span><span class="quality-label">GOSPEL TV</span></div>
+
+<!-- TRANSPARENT RPM TV PLAYER LOGO -->
+<div class="rpm-player-logo">
+<div class="rpm-logo-mark">RPM<span>TV</span></div>
+<div class="rpm-logo-divider"></div>
+<div class="rpm-logo-text">
+<strong>GOSPEL TELEVISION</strong>
+<small>REACHING PEOPLE WITH CHRIST</small>
 </div>
+</div>
+
+<!-- LIVE BADGES -->
+<div class="video-badges">
+<span class="live-label">LIVE</span>
+<span class="quality-label">GOSPEL TV</span>
+</div>
+
+<!-- AUTO LOWER THIRD -->
+<div class="rpm-lower-third" id="rpmLowerThird">
+<span class="rpm-lower-label">NOW SHOWING</span>
+<span class="rpm-lower-title" id="rpmLowerTitle">RPM TV Gospel Television</span>
+</div>
+
+<!-- SCROLLING TICKER -->
+<div class="rpm-ticker" id="rpmTicker">
+<div class="rpm-ticker-label">RPM TV</div>
+<div class="rpm-ticker-track">
+<div class="rpm-ticker-text" id="rpmTickerText">Welcome to RPM TV — Reaching People with the Message of Christ. Worship, the Word, Prayer, Faith and Hope.</div>
+</div>
+</div>
+
+</div>
+
 <div class="player-info">
-<div><h3 id="currentChannel">RPM GOSPEL LIVE</h3><p id="currentProgram">Reaching People with the Message of Christ</p></div>
+<div>
+<h3 id="currentChannel">RPM GOSPEL LIVE</h3>
+<p id="currentProgram">Reaching People with the Message of Christ</p>
+</div>
 <div class="player-controls">
 <button class="control" id="muteButton" onclick="toggleMute()">🔊 Sound On</button>
 <button class="control" onclick="goFullscreen()">⛶ Fullscreen</button>
 </div>
 </div>
 <div class="stream-message" id="streamMessage">Welcome to RPM TV. Configure an authorized live stream or start the cloud playlist from Admin.</div>
-</div>
-
-<aside class="channel-panel" id="channels">
-<h3>Gospel Channels</h3>
-<p style="font-size:11px;color:var(--muted);margin-bottom:12px">Channel selection is currently disabled. RPM TV is broadcasting through the main player.</p>
-<div class="channel-list">
-<button class="channel" type="button" disabled aria-disabled="true"><span class="channel-icon">✝</span><span class="channel-text"><strong>RPM Gospel Live</strong><small>Gospel Broadcasting</small></span><span class="channel-lock">LOCKED</span></button>
-<button class="channel" type="button" disabled aria-disabled="true"><span class="channel-icon">🎵</span><span class="channel-text"><strong>RPM Worship</strong><small>Praise & Worship</small></span><span class="channel-lock">LOCKED</span></button>
-<button class="channel" type="button" disabled aria-disabled="true"><span class="channel-icon">📖</span><span class="channel-text"><strong>RPM Word</strong><small>Preaching & Bible Teaching</small></span><span class="channel-lock">LOCKED</span></button>
-<button class="channel" type="button" disabled aria-disabled="true"><span class="channel-icon">🙏</span><span class="channel-text"><strong>RPM Prayer</strong><small>Prayer & Intercession</small></span><span class="channel-lock">LOCKED</span></button>
-</div>
-</aside>
 </div>
 </div>
 </section>
@@ -375,11 +476,21 @@ video{width:100%;height:100%;display:block;background:#000}
 <div class="field"><label>Channel name</label><input id="settingName" value="RPM GOSPEL LIVE"></div>
 <div class="field"><label>Programme title</label><input id="settingProgram" value="Reaching People with the Message of Christ"></div>
 <div class="field"><label>Live stream URL (HTTPS HLS .m3u8)</label><input id="settingUrl" placeholder="https://your-authorized-stream-url/live.m3u8"></div>
+
+<!-- TICKER EDITOR -->
+<div class="field">
+<label>📢 Player Scrolling Ticker Announcement</label>
+<textarea id="settingTicker" placeholder="Enter the scrolling announcement viewers will see..."></textarea>
+</div>
+
 <div class="admin-actions">
 <button class="btn btn-primary" onclick="saveSettings()">SAVE SETTINGS & LOAD STREAM</button>
+<button class="control" onclick="rpmSaveTicker()">SAVE TICKER</button>
+<button class="control" onclick="rpmResetTicker()">RESET TICKER</button>
 <button class="control" onclick="testStream()">TEST STREAM</button>
 <button class="control danger" onclick="stopStream()">STOP PLAYER</button>
 </div>
+<div class="schedule-admin-status" id="tickerAdminStatus"></div>
 </div>
 
 <!-- OBS INTEGRATION -->
@@ -538,9 +649,8 @@ video{width:100%;height:100%;display:block;background:#000}
 </div>
 
 </div>
-</div>
-
-<script>
+   </div>
+   <script>
 "use strict";
 
 /* CONFIG */
@@ -568,6 +678,8 @@ const defaultSchedule=[
 {start:"20:00",end:"22:00",title:"Evening Word"},
 {start:"22:00",end:"24:00",title:"Night Worship & Prayer"}
 ];
+
+const RPM_DEFAULT_TICKER="Welcome to RPM TV — Reaching People with the Message of Christ. Worship, the Word, Prayer, Faith and Hope. Stay blessed and continue growing in Christ.";
 
 let channels=defaultChannels.map(x=>({...x}));
 let activeChannel=0,hlsInstance=null;
@@ -598,11 +710,78 @@ function rpmVideoFilename(i){return i.fileName||i.filename||i.key?.split("/").po
 function rpmVideoDescription(i){return i.description||""}
 function rpmVideoDate(i){return i.uploadedAt||i.uploaded_at||i.created_at||""}
 
+/* PLAYER GRAPHICS */
+
+/* Ticker */
+function rpmLoadTicker(){
+let ticker=RPM_DEFAULT_TICKER;
+try{
+const saved=localStorage.getItem("rpmTVTicker");
+if(saved!==null)ticker=saved;
+}catch(e){}
+rpmSetTicker(ticker);
+const input=document.getElementById("settingTicker");
+if(input)input.value=ticker;
+}
+
+function rpmSetTicker(text){
+const e=document.getElementById("rpmTickerText");
+if(e)e.textContent=text||RPM_DEFAULT_TICKER;
+}
+
+function rpmSaveTicker(){
+const input=document.getElementById("settingTicker");
+const text=input?input.value.trim():"";
+if(!text){alert("Please enter ticker announcement text.");return}
+try{
+localStorage.setItem("rpmTVTicker",text);
+rpmSetTicker(text);
+const status=document.getElementById("tickerAdminStatus");
+if(status)status.textContent="Ticker announcement saved on this device.";
+alert("Ticker announcement saved.");
+}catch(e){
+alert("Unable to save ticker text on this device.");
+}
+}
+
+function rpmResetTicker(){
+if(!confirm("Reset the ticker announcement to the default RPM TV message?"))return;
+try{localStorage.removeItem("rpmTVTicker")}catch(e){}
+rpmLoadTicker();
+const status=document.getElementById("tickerAdminStatus");
+if(status)status.textContent="Default ticker restored.";
+}
+
+/* Automatically determine the lower-third programme */
+function rpmSyncPlayerGraphics(){
+const lower=document.getElementById("rpmLowerTitle");
+if(!lower)return;
+
+let title="RPM TV Gospel Television";
+
+/* Current video takes priority */
+if(rpmCurrentIndex>=0&&rpmPlaylist[rpmCurrentIndex]){
+title=rpmVideoTitle(rpmPlaylist[rpmCurrentIndex]);
+}else{
+/* Otherwise show the current scheduled programme */
+const current=rpmGetCurrentScheduleEntry();
+if(current)title=current.title;
+else title=channels[0]?.program||"Reaching People with the Message of Christ";
+}
+
+lower.textContent=title;
+}
+
+function rpmUpdateLowerThird(title){
+const lower=document.getElementById("rpmLowerTitle");
+if(lower&&title)lower.textContent=title;
+}
+
 /* PLAYER */
 function loadStream(url){
 if(hlsInstance){try{hlsInstance.destroy()}catch(e){}hlsInstance=null}
 video.pause();video.removeAttribute("src");video.load();
-if(!url){setMessage("RPM TV is ready. Configure an authorized live stream in Admin or start the cloud playlist.");return}
+if(!url){setMessage("RPM TV is ready. Configure an authorized live stream in Admin or start the cloud playlist.");rpmSyncPlayerGraphics();return}
 setMessage("Connecting to live broadcast…");
 if(video.canPlayType("application/vnd.apple.mpegurl")){video.src=url;video.play().catch(()=>setMessage("Stream loaded. Tap Play to start viewing."));return}
 if(window.Hls&&Hls.isSupported()){attachHls(url);return}
@@ -618,7 +797,7 @@ hlsInstance.on(Hls.Events.ERROR,(e,d)=>{if(d.fatal)setMessage("Stream error. Ver
 }
 
 /* CHANNEL SWITCHING DISABLED */
-function selectChannel(){setMessage("Channel switching is disabled. RPM TV is using the main broadcast player.");return false}
+function selectChannel(){setMessage("RPM TV is using the main broadcast player.");return false}
 
 function toggleMute(){
 video.muted=!video.muted;
@@ -638,7 +817,11 @@ setMessage("Fullscreen is not supported in this browser.")
 }
 
 /* SCHEDULE */
-function rpmGetCurrentScheduleEntry(){const n=rpmGetKampalaTime();return rpmSchedule.find(e=>rpmTimeToMinutes(e.start)<=n&&n<rpmTimeToMinutes(e.end))||null}
+function rpmGetCurrentScheduleEntry(){
+const n=rpmGetKampalaTime();
+return rpmSchedule.find(e=>rpmTimeToMinutes(e.start)<=n&&n<rpmTimeToMinutes(e.end))||null
+}
+
 function rpmGetCurrentAndNext(){
 const n=rpmGetKampalaTime(),s=rpmSortSchedule(rpmSchedule),c=rpmGetCurrentScheduleEntry();
 let next=null;
@@ -646,125 +829,235 @@ if(c)next=s.find(e=>rpmTimeToMinutes(e.start)>=rpmTimeToMinutes(c.end))||null;
 else next=s.find(e=>rpmTimeToMinutes(e.start)>n)||s[0]||null;
 return{current:c,next}
 }
+
 function rpmUpdateScheduleDisplay(){
-const clock=document.getElementById("scheduleClock");if(clock)clock.textContent="Uganda time · "+rpmGetTimeString();
+const clock=document.getElementById("scheduleClock");
+if(clock)clock.textContent="Uganda time · "+rpmGetTimeString();
+
 const{current,next}=rpmGetCurrentAndNext();
-const cp=document.getElementById("currentProgram");if(cp)cp.textContent=current?"NOW: "+current.title+" · Uganda time":"No programme scheduled at this time";
-const grid=document.getElementById("programGrid");if(!grid)return;
-grid.innerHTML="";const now=rpmGetKampalaTime();
+const cp=document.getElementById("currentProgram");
+if(cp)cp.textContent=current?"NOW: "+current.title+" · Uganda time":"No programme scheduled at this time";
+
+const grid=document.getElementById("programGrid");
+if(!grid)return;
+grid.innerHTML="";
+const now=rpmGetKampalaTime();
+
 rpmSortSchedule(rpmSchedule).forEach(e=>{
 const st=rpmTimeToMinutes(e.start),en=rpmTimeToMinutes(e.end);
 const ic=st<=now&&now<en,inn=!ic&&next&&e.start===next.start&&e.title===next.title;
-const card=document.createElement("article");card.className="program"+(ic?" current":"")+(inn?" next":"");
-if(ic||inn){const badge=document.createElement("span");badge.className="program-badge"+(inn?" next-badge":"");badge.textContent=ic?"NOW PLAYING":"UP NEXT";card.appendChild(badge)}
+const card=document.createElement("article");
+card.className="program"+(ic?" current":"")+(inn?" next":"");
+
+if(ic||inn){
+const badge=document.createElement("span");
+badge.className="program-badge"+(inn?" next-badge":"");
+badge.textContent=ic?"NOW PLAYING":"UP NEXT";
+card.appendChild(badge);
+}
 const time=document.createElement("div");time.className="program-time";time.textContent=e.start+" – "+e.end;
 const title=document.createElement("h3");title.textContent=e.title;
 const desc=document.createElement("p");desc.textContent=ic?"Currently scheduled on RPM TV.":inn?"Coming up next on RPM TV.":"Daily Gospel programming.";
-card.append(time,title,desc);grid.appendChild(card);
+card.append(time,title,desc);
+grid.appendChild(card);
 });
-const meta=document.getElementById("scheduleMeta");if(meta)meta.textContent=current?"Now: "+current.title+(next?" · Next: "+next.title:"")+" · East Africa Time (UTC+3)":"Schedule shown in Uganda time (EAT).";
+
+const meta=document.getElementById("scheduleMeta");
+if(meta)meta.textContent=current?"Now: "+current.title+(next?" · Next: "+next.title:"")+" · East Africa Time (UTC+3)":"Schedule shown in Uganda time (EAT)";
+
+/* Update lower-third automatically when schedule changes */
+rpmSyncPlayerGraphics();
 }
+
 async function loadCloudSchedule(){
-if(rpmScheduleRefreshBusy)return false;rpmScheduleRefreshBusy=true;
+if(rpmScheduleRefreshBusy)return false;
+rpmScheduleRefreshBusy=true;
 try{
-const r=await fetch(RPM_TV_API+"/api/schedule",{cache:"no-store"});if(!r.ok)throw Error("Schedule endpoint "+r.status);
-const d=await r.json();if(!d.success||!Array.isArray(d.schedule))throw Error("Schedule data invalid");
-rpmSchedule=d.schedule.map(s=>({...s}));rpmRenderScheduleAdmin();rpmUpdateScheduleDisplay();
-scheduleAdminMessage("Cloud schedule loaded · "+rpmSchedule.length+" programme(s).");return true;
-}catch(e){console.error(e);rpmRenderScheduleAdmin();rpmUpdateScheduleDisplay();scheduleAdminMessage("Could not load cloud schedule. Showing current local schedule.");return false}
-finally{rpmScheduleRefreshBusy=false}
+const r=await fetch(RPM_TV_API+"/api/schedule",{cache:"no-store"});
+if(!r.ok)throw Error("Schedule endpoint "+r.status);
+const d=await r.json();
+if(!d.success||!Array.isArray(d.schedule))throw Error("Schedule data invalid");
+rpmSchedule=d.schedule.map(s=>({...s}));
+rpmRenderScheduleAdmin();
+rpmUpdateScheduleDisplay();
+scheduleAdminMessage("Cloud schedule loaded · "+rpmSchedule.length+" programme(s).");
+return true;
+}catch(e){
+console.error(e);
+rpmRenderScheduleAdmin();
+rpmUpdateScheduleDisplay();
+scheduleAdminMessage("Could not load cloud schedule. Showing current local schedule.");
+return false;
+}finally{rpmScheduleRefreshBusy=false}
 }
+
 function rpmRenderScheduleAdmin(){
-const c=document.getElementById("scheduleAdminList");if(!c)return;c.innerHTML="";
+const c=document.getElementById("scheduleAdminList");
+if(!c)return;
+c.innerHTML="";
 if(!rpmSchedule.length){c.innerHTML='<div class="playlist-empty">No programmes in schedule.</div>';return}
 rpmSortSchedule(rpmSchedule).forEach(e=>{
-const i=rpmSchedule.indexOf(e),row=document.createElement("div");row.className="schedule-admin-item";
+const i=rpmSchedule.indexOf(e),row=document.createElement("div");
+row.className="schedule-admin-item";
 const info=document.createElement("div");info.className="schedule-admin-info";
 const title=document.createElement("strong");title.textContent=e.title;
-const time=document.createElement("small");time.textContent=e.start+" – "+e.end+" EAT";info.append(title,time);
+const time=document.createElement("small");time.textContent=e.start+" – "+e.end+" EAT";
+info.append(title,time);
 const edit=document.createElement("button");edit.textContent="EDIT";edit.onclick=()=>editScheduleEntry(i);
 const del=document.createElement("button");del.textContent="DELETE";del.className="danger";del.onclick=()=>deleteScheduleEntry(i);
 row.append(info,edit,del);c.appendChild(row);
 });
 }
+
 function validateScheduleEntry(start,end,title){
 if(!rpmValidTime(start))return"Start time must be HH:MM (00:00–23:59).";
 if(!rpmValidTime(end,true))return"End time must be HH:MM, or 24:00.";
 if(rpmTimeToMinutes(start)>=rpmTimeToMinutes(end))return"End time must be later than start time. Overnight entries should be split at midnight.";
-if(!title)return"Enter a programme name.";return"";
+if(!title)return"Enter a programme name.";
+return"";
 }
+
 function addScheduleEntry(){
 const start=document.getElementById("scheduleStart").value.trim(),end=document.getElementById("scheduleEnd").value.trim(),title=document.getElementById("scheduleTitle").value.trim();
-const err=validateScheduleEntry(start,end,title);if(err){scheduleAdminMessage(err);return}
+const err=validateScheduleEntry(start,end,title);
+if(err){scheduleAdminMessage(err);return}
 const candidate={start,end,title},editIndex=rpmScheduleEditing,others=rpmSchedule.filter((_,i)=>i!==editIndex);
 const a=rpmTimeToMinutes(start),b=rpmTimeToMinutes(end);
 if(others.some(e=>a<rpmTimeToMinutes(e.end)&&b>rpmTimeToMinutes(e.start))){scheduleAdminMessage("This time overlaps another scheduled programme.");return}
-if(rpmScheduleEditing>=0){rpmSchedule[rpmScheduleEditing]=candidate;rpmScheduleEditing=-1;document.getElementById("scheduleAddButton").textContent="＋ ADD PROGRAMME";document.getElementById("scheduleCancelButton").style.display="none";scheduleAdminMessage("Programme updated. Save schedule to cloud to apply.")}
-else{rpmSchedule.push(candidate);scheduleAdminMessage("Programme added. Save schedule to cloud to apply.")}
-document.getElementById("scheduleTitle").value="";rpmRenderScheduleAdmin();rpmUpdateScheduleDisplay();
+if(rpmScheduleEditing>=0){
+rpmSchedule[rpmScheduleEditing]=candidate;
+rpmScheduleEditing=-1;
+document.getElementById("scheduleAddButton").textContent="＋ ADD PROGRAMME";
+document.getElementById("scheduleCancelButton").style.display="none";
+scheduleAdminMessage("Programme updated. Save schedule to cloud to apply.");
+}else{
+rpmSchedule.push(candidate);
+scheduleAdminMessage("Programme added. Save schedule to cloud to apply.");
 }
+document.getElementById("scheduleTitle").value="";
+rpmRenderScheduleAdmin();
+rpmUpdateScheduleDisplay();
+}
+
 function editScheduleEntry(i){
 const e=rpmSchedule[i];if(!e)return;
-rpmScheduleEditing=i;document.getElementById("scheduleStart").value=e.start;document.getElementById("scheduleEnd").value=e.end;document.getElementById("scheduleTitle").value=e.title;
-document.getElementById("scheduleAddButton").textContent="SAVE PROGRAMME EDIT";document.getElementById("scheduleCancelButton").style.display="inline-flex";document.getElementById("scheduleTitle").focus();scheduleAdminMessage("Editing: "+e.title);
+rpmScheduleEditing=i;
+document.getElementById("scheduleStart").value=e.start;
+document.getElementById("scheduleEnd").value=e.end;
+document.getElementById("scheduleTitle").value=e.title;
+document.getElementById("scheduleAddButton").textContent="SAVE PROGRAMME EDIT";
+document.getElementById("scheduleCancelButton").style.display="inline-flex";
+document.getElementById("scheduleTitle").focus();
+scheduleAdminMessage("Editing: "+e.title);
 }
+
 function cancelScheduleEdit(){
-rpmScheduleEditing=-1;document.getElementById("scheduleStart").value="08:00";document.getElementById("scheduleEnd").value="10:00";document.getElementById("scheduleTitle").value="";
-document.getElementById("scheduleAddButton").textContent="＋ ADD PROGRAMME";document.getElementById("scheduleCancelButton").style.display="none";scheduleAdminMessage("Edit cancelled.");
+rpmScheduleEditing=-1;
+document.getElementById("scheduleStart").value="08:00";
+document.getElementById("scheduleEnd").value="10:00";
+document.getElementById("scheduleTitle").value="";
+document.getElementById("scheduleAddButton").textContent="＋ ADD PROGRAMME";
+document.getElementById("scheduleCancelButton").style.display="none";
+scheduleAdminMessage("Edit cancelled.");
 }
+
 function deleteScheduleEntry(i){
 if(!confirm("Delete this programme from the schedule?"))return;
-rpmSchedule.splice(i,1);if(rpmScheduleEditing===i)cancelScheduleEdit();else if(rpmScheduleEditing>i)rpmScheduleEditing--;
-rpmRenderScheduleAdmin();rpmUpdateScheduleDisplay();scheduleAdminMessage("Programme removed. Save to cloud to apply.");
+rpmSchedule.splice(i,1);
+if(rpmScheduleEditing===i)cancelScheduleEdit();
+else if(rpmScheduleEditing>i)rpmScheduleEditing--;
+rpmRenderScheduleAdmin();
+rpmUpdateScheduleDisplay();
+scheduleAdminMessage("Programme removed. Save to cloud to apply.");
 }
+
 function resetDefaultSchedule(){
 if(!confirm("Restore default RPM TV schedule? Save to cloud to apply."))return;
-rpmSchedule=defaultSchedule.map(s=>({...s}));cancelScheduleEdit();rpmRenderScheduleAdmin();rpmUpdateScheduleDisplay();scheduleAdminMessage("Default schedule restored. Tap SAVE SCHEDULE TO CLOUD.");
+rpmSchedule=defaultSchedule.map(s=>({...s}));
+cancelScheduleEdit();
+rpmRenderScheduleAdmin();
+rpmUpdateScheduleDisplay();
+scheduleAdminMessage("Default schedule restored. Tap SAVE SCHEDULE TO CLOUD.");
 }
+
 async function saveCloudSchedule(){
 if(!RPM_TV_SESSION){scheduleAdminMessage("Log in to Admin before saving.");return}
 if(!rpmSchedule.length){scheduleAdminMessage("Add at least one programme first.");return}
 const sorted=rpmSortSchedule(rpmSchedule);
 for(const e of sorted){const er=validateScheduleEntry(e.start,e.end,e.title);if(er){scheduleAdminMessage(er);return}}
-for(let i=1;i<sorted.length;i++){if(rpmTimeToMinutes(sorted[i].start)<rpmTimeToMinutes(sorted[i-1].end)){scheduleAdminMessage("Schedule contains overlapping programmes.");return}}
+for(let i=1;i<sorted.length;i++){
+if(rpmTimeToMinutes(sorted[i].start)<rpmTimeToMinutes(sorted[i-1].end)){scheduleAdminMessage("Schedule contains overlapping programmes.");return}
+}
 scheduleAdminMessage("Saving schedule to cloud…");
 try{
 const r=await rpmAdminFetch("/api/schedule",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({schedule:sorted})});
-const d=await r.json();if(!r.ok||!d.success)throw Error(d.error||"Schedule save failed");
-rpmSchedule=d.schedule;rpmRenderScheduleAdmin();rpmUpdateScheduleDisplay();scheduleAdminMessage("Schedule saved to cloud · "+rpmSchedule.length+" programme(s).");
+const d=await r.json();
+if(!r.ok||!d.success)throw Error(d.error||"Schedule save failed");
+rpmSchedule=d.schedule;
+rpmRenderScheduleAdmin();
+rpmUpdateScheduleDisplay();
+scheduleAdminMessage("Schedule saved to cloud · "+rpmSchedule.length+" programme(s).");
 }catch(e){scheduleAdminMessage("Save failed: "+e.message)}
 }
 
 /* ADMIN AUTH */
 function openAdmin(){
-document.getElementById("loginOverlay").classList.add("open");document.getElementById("loginOverlay").setAttribute("aria-hidden","false");
-document.getElementById("adminPassword").value="";document.getElementById("loginError").textContent="";
+document.getElementById("loginOverlay").classList.add("open");
+document.getElementById("loginOverlay").setAttribute("aria-hidden","false");
+document.getElementById("adminPassword").value="";
+document.getElementById("loginError").textContent="";
 setTimeout(()=>document.getElementById("adminPassword").focus(),80);
 }
-function closeAdmin(){document.querySelectorAll(".overlay").forEach(o=>{o.classList.remove("open");o.setAttribute("aria-hidden","true")})}
+function closeAdmin(){
+document.querySelectorAll(".overlay").forEach(o=>{
+o.classList.remove("open");o.setAttribute("aria-hidden","true")
+});
+}
+
 async function loginAdmin(){
-const pw=document.getElementById("adminPassword").value,box=document.getElementById("loginError");box.textContent="";
+const pw=document.getElementById("adminPassword").value,box=document.getElementById("loginError");
+box.textContent="";
 if(!pw){box.textContent="Enter your administrator password.";return}
 box.textContent="Connecting securely…";
 try{
 const r=await fetch(RPM_TV_API+"/api/auth",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({password:pw})});
-const d=await r.json();if(!r.ok||!d.token){box.textContent=d.error||"Login failed.";return}
-RPM_TV_SESSION=d.token;sessionStorage.setItem("rpm_tv_session",RPM_TV_SESSION);
-document.getElementById("adminPassword").value="";document.getElementById("loginOverlay").classList.remove("open");
+const d=await r.json();
+if(!r.ok||!d.token){box.textContent=d.error||"Login failed.";return}
+RPM_TV_SESSION=d.token;
+sessionStorage.setItem("rpm_tv_session",RPM_TV_SESSION);
+document.getElementById("adminPassword").value="";
+document.getElementById("loginOverlay").classList.remove("open");
 document.getElementById("loginOverlay").setAttribute("aria-hidden","true");
-document.getElementById("adminOverlay").classList.add("open");document.getElementById("adminOverlay").setAttribute("aria-hidden","false");
-document.getElementById("settingName").value=channels[0].name;document.getElementById("settingProgram").value=channels[0].program;document.getElementById("settingUrl").value=channels[0].url;
-loadStationInfoIntoForm();loadOBSLocalInfo();refreshAnalytics();
+document.getElementById("adminOverlay").classList.add("open");
+document.getElementById("adminOverlay").setAttribute("aria-hidden","false");
+document.getElementById("settingName").value=channels[0].name;
+document.getElementById("settingProgram").value=channels[0].program;
+document.getElementById("settingUrl").value=channels[0].url;
+rpmLoadTicker();
+loadStationInfoIntoForm();
+loadOBSLocalInfo();
+refreshAnalytics();
 await Promise.all([initializeRPMPlaylist(),loadCloudSchedule()]);
 alert("Welcome to RPM TV Control Room!");
 }catch(e){console.error(e);box.textContent="Connection error. Check internet and try again."}
 }
-function logoutAdmin(){RPM_TV_SESSION="";sessionStorage.removeItem("rpm_tv_session");closeAdmin();playlistMessage("Logged out.")}
+
+function logoutAdmin(){
+RPM_TV_SESSION="";
+sessionStorage.removeItem("rpm_tv_session");
+closeAdmin();
+playlistMessage("Logged out.");
+}
+
 async function rpmAdminFetch(endpoint,options={}){
 if(!RPM_TV_SESSION)throw Error("Please log in to Admin.");
 const headers={...(options.headers||{}),Authorization:"Bearer "+RPM_TV_SESSION};
 const r=await fetch(RPM_TV_API+endpoint,{...options,headers});
-if(r.status===401){RPM_TV_SESSION="";sessionStorage.removeItem("rpm_tv_session");throw Error("Session expired. Please log in again.")}
+if(r.status===401){
+RPM_TV_SESSION="";
+sessionStorage.removeItem("rpm_tv_session");
+throw Error("Session expired. Please log in again.");
+}
 return r;
 }
 
@@ -773,50 +1066,94 @@ function saveSettings(){
 const name=document.getElementById("settingName").value.trim(),program=document.getElementById("settingProgram").value.trim(),url=document.getElementById("settingUrl").value.trim();
 if(!name||!program){alert("Enter channel name and programme title.");return}
 if(url&&!url.startsWith("https://")){alert("Use an HTTPS stream URL.");return}
-channels[0]={name,program,url};try{localStorage.setItem("rpmTVChannels",JSON.stringify(channels))}catch(e){}
-document.getElementById("currentChannel").textContent=name;document.querySelector(".channel-text strong").textContent=name;document.querySelector(".channel-text small").textContent=program;
-loadStream(url);alert("Settings saved on this device.");
+channels[0]={name,program,url};
+try{localStorage.setItem("rpmTVChannels",JSON.stringify(channels))}catch(e){}
+document.getElementById("currentChannel").textContent=name;
+document.getElementById("currentProgram").textContent=program;
+loadStream(url);
+rpmSyncPlayerGraphics();
+alert("Settings saved on this device.");
 }
-function testStream(){const u=document.getElementById("settingUrl").value.trim();if(!u){alert("Enter stream URL first.");return}if(!u.startsWith("https://")){alert("Use an HTTPS URL.");return}loadStream(u)}
-function stopStream(){rpmBroadcastActive=false;video.pause();video.removeAttribute("src");video.load();if(hlsInstance){hlsInstance.destroy();hlsInstance=null}setMessage("Playback stopped by administrator.")}
+function testStream(){
+const u=document.getElementById("settingUrl").value.trim();
+if(!u){alert("Enter stream URL first.");return}
+if(!u.startsWith("https://")){alert("Use an HTTPS URL.");return}
+loadStream(u)
+}
+function stopStream(){
+rpmBroadcastActive=false;
+video.pause();video.removeAttribute("src");video.load();
+if(hlsInstance){hlsInstance.destroy();hlsInstance=null}
+setMessage("Playback stopped by administrator.");
+rpmCurrentIndex=-1;
+rpmSyncPlayerGraphics();
+}
 
 /* BACKUP */
 function backupSettings(){
-const blob=new Blob([JSON.stringify({station:"RPM TV",channels,schedule:rpmSchedule,stationInfo:getStationInfo(),obsInfo:getOBSInfo(),exported:new Date().toISOString()},null,2)],{type:"application/json"});
+const blob=new Blob([JSON.stringify({station:"RPM TV",channels,schedule:rpmSchedule,stationInfo:getStationInfo(),obsInfo:getOBSInfo(),ticker:localStorage.getItem("rpmTVTicker")||RPM_DEFAULT_TICKER,exported:new Date().toISOString()},null,2)],{type:"application/json"});
 const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="rpm-tv-settings-backup.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
 }
 
 /* CLOUD LIBRARY */
 async function initializeRPMPlaylist(){
-if(rpmPlaylistRefreshBusy)return;rpmPlaylistRefreshBusy=true;
+if(rpmPlaylistRefreshBusy)return;
+rpmPlaylistRefreshBusy=true;
 try{
 playlistMessage("Connecting to cloud library…");
-const r=await fetch(RPM_TV_API+"/api/videos",{cache:"no-store"});if(!r.ok)throw Error("Cloud library unavailable · HTTP "+r.status);
-const d=await r.json();rpmPlaylist=d.videos||d.playlist||[];rpmSelectedVideos.clear();renderRPMPlaylist();playlistMessage(rpmPlaylist.length+" cloud video(s) available.");
-}catch(e){console.error(e);playlistMessage("Unable to connect to cloud library.");renderRPMPlaylist()}
-finally{rpmPlaylistRefreshBusy=false}
+const r=await fetch(RPM_TV_API+"/api/videos",{cache:"no-store"});
+if(!r.ok)throw Error("Cloud library unavailable · HTTP "+r.status);
+const d=await r.json();
+rpmPlaylist=d.videos||d.playlist||[];
+rpmSelectedVideos.clear();
+renderRPMPlaylist();
+playlistMessage(rpmPlaylist.length+" cloud video(s) available.");
+}catch(e){
+console.error(e);
+playlistMessage("Unable to connect to cloud library.");
+renderRPMPlaylist();
+}finally{rpmPlaylistRefreshBusy=false}
 }
+
 async function uploadMP4Videos(files){
-if(!files||!files.length)return;if(!RPM_TV_SESSION){playlistMessage("Please log in to upload.");return}
-let ok=0,fail=0,total=files.length;const progress=document.getElementById("uploadProgressBar");
+if(!files||!files.length)return;
+if(!RPM_TV_SESSION){playlistMessage("Please log in to upload.");return}
+let ok=0,fail=0,total=files.length;
+const progress=document.getElementById("uploadProgressBar");
 for(let i=0;i<total;i++){
-const f=files[i];if(!f.name.toLowerCase().endsWith(".mp4")){fail++;continue}
+const f=files[i];
+if(!f.name.toLowerCase().endsWith(".mp4")){fail++;continue}
 if(f.size>90*1024*1024){fail++;playlistMessage(f.name+" exceeds the 90 MB limit.");continue}
 try{
-playlistMessage("Uploading "+(i+1)+"/"+total+" · "+f.name);if(progress)progress.style.width=Math.round(i/total*100)+"%";
-const fd=new FormData();fd.append("file",f);fd.append("title",f.name.replace(/\.mp4$/i,""));fd.append("category","Uncategorized");fd.append("description","");
-const r=await rpmAdminFetch("/api/upload",{method:"POST",body:fd});const d=await r.json();if(!r.ok||!d.success)throw Error(d.error||"Upload failed");
-ok++;if(d.playlist)rpmPlaylist=d.playlist;renderRPMPlaylist();
+playlistMessage("Uploading "+(i+1)+"/"+total+" · "+f.name);
+if(progress)progress.style.width=Math.round(i/total*100)+"%";
+const fd=new FormData();
+fd.append("file",f);
+fd.append("title",f.name.replace(/\.mp4$/i,""));
+fd.append("category","Uncategorized");
+fd.append("description","");
+const r=await rpmAdminFetch("/api/upload",{method:"POST",body:fd});
+const d=await r.json();
+if(!r.ok||!d.success)throw Error(d.error||"Upload failed");
+ok++;
+if(d.playlist)rpmPlaylist=d.playlist;
+renderRPMPlaylist();
 }catch(e){console.error(e);fail++;playlistMessage("Upload failed: "+e.message)}
 }
-if(progress)progress.style.width="100%";const inp=document.getElementById("mp4Upload");if(inp)inp.value="";
-await initializeRPMPlaylist();playlistMessage("Upload complete · "+ok+" successful"+(fail?" · "+fail+" failed":""));
+if(progress)progress.style.width="100%";
+const inp=document.getElementById("mp4Upload");
+if(inp)inp.value="";
+await initializeRPMPlaylist();
+playlistMessage("Upload complete · "+ok+" successful"+(fail?" · "+fail+" failed":""));
 setTimeout(()=>{if(progress)progress.style.width="0%"},1500);
 }
+
 async function saveRPMPlaylist(){
 try{
 const r=await rpmAdminFetch("/api/playlist",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({playlist:rpmPlaylist})});
-const d=await r.json();if(!r.ok||!d.success)throw Error(d.error||"Playlist save failed");return true;
+const d=await r.json();
+if(!r.ok||!d.success)throw Error(d.error||"Playlist save failed");
+return true;
 }catch(e){playlistMessage("Playlist save failed: "+e.message);return false}
 }
 
@@ -825,6 +1162,7 @@ function rpmVideoMatches(item,search,category){
 const title=rpmVideoTitle(item).toLowerCase(),filename=rpmVideoFilename(item).toLowerCase(),description=rpmVideoDescription(item).toLowerCase();
 return(!search||title.includes(search)||filename.includes(search)||description.includes(search))&&(!category||rpmVideoCategory(item)===category);
 }
+
 function rpmGetFilteredVideos(){
 const search=(document.getElementById("librarySearch")?.value||"").toLowerCase().trim(),category=document.getElementById("libraryCategoryFilter")?.value||"",sort=document.getElementById("librarySort")?.value||"newest";
 let list=rpmPlaylist.map((item,index)=>({item,index})).filter(x=>rpmVideoMatches(x.item,search,category));
@@ -832,51 +1170,84 @@ if(sort==="newest")list.sort((a,b)=>new Date(rpmVideoDate(b.item)||0)-new Date(r
 if(sort==="oldest")list.sort((a,b)=>new Date(rpmVideoDate(a.item)||0)-new Date(rpmVideoDate(b.item)||0));
 if(sort==="title-asc")list.sort((a,b)=>rpmVideoTitle(a.item).localeCompare(rpmVideoTitle(b.item)));
 if(sort==="title-desc")list.sort((a,b)=>rpmVideoTitle(b.item).localeCompare(rpmVideoTitle(a.item)));
-if(sort==="playlist")list.sort((a,b)=>a.index-b.index);return list;
+if(sort==="playlist")list.sort((a,b)=>a.index-b.index);
+return list;
 }
-function rpmUpdateSelectedCount(){const e=document.getElementById("librarySelectedCount");if(e)e.textContent=rpmSelectedVideos.size+" selected"}
+
+function rpmUpdateSelectedCount(){
+const e=document.getElementById("librarySelectedCount");
+if(e)e.textContent=rpmSelectedVideos.size+" selected";
+}
 function rpmClearVideoSelection(){rpmSelectedVideos.clear();renderRPMPlaylist()}
 function rpmSelectAllVideos(){rpmGetFilteredVideos().forEach(x=>{const k=rpmVideoKey(x.item);if(k)rpmSelectedVideos.add(k)});renderRPMPlaylist()}
 function rpmToggleVideoSelection(key,checked){if(!key)return;if(checked)rpmSelectedVideos.add(key);else rpmSelectedVideos.delete(key);rpmUpdateSelectedCount()}
 
 /* RENDER LIBRARY */
 function renderRPMPlaylist(){
-const c=document.getElementById("playlistList");if(!c)return;const filtered=rpmGetFilteredVideos(),count=document.getElementById("libraryCount");
-if(count)count.textContent="Showing "+filtered.length+" of "+rpmPlaylist.length+" videos";rpmUpdateSelectedCount();
+const c=document.getElementById("playlistList");
+if(!c)return;
+const filtered=rpmGetFilteredVideos(),count=document.getElementById("libraryCount");
+if(count)count.textContent="Showing "+filtered.length+" of "+rpmPlaylist.length+" videos";
+rpmUpdateSelectedCount();
 if(!rpmPlaylist.length){c.innerHTML='<div class="library-empty">Your cloud library is empty. Upload MP4 videos to get started.</div>';updateRPMNext();return}
 if(!filtered.length){c.innerHTML='<div class="library-empty">No videos match your search or category filter.</div>';updateRPMNext();return}
-c.innerHTML="";const grid=document.createElement("div");grid.className="video-library-grid";
+c.innerHTML="";
+const grid=document.createElement("div");
+grid.className="video-library-grid";
+
 filtered.forEach(({item,index})=>{
 const key=rpmVideoKey(item),selected=rpmSelectedVideos.has(key),card=document.createElement("article");
-card.className="video-library-card"+(selected?" selected":"");card.dataset.key=key;
+card.className="video-library-card"+(selected?" selected":"");
+card.dataset.key=key;
 const top=document.createElement("div");top.className="library-card-top";
-const checkbox=document.createElement("input");checkbox.type="checkbox";checkbox.className="library-checkbox";checkbox.checked=selected;checkbox.setAttribute("aria-label","Select "+rpmVideoTitle(item));checkbox.onchange=()=>rpmToggleVideoSelection(key,checkbox.checked);
-const title=document.createElement("div");title.className="library-card-title";title.textContent=rpmVideoTitle(item);top.append(checkbox,title);
+const checkbox=document.createElement("input");
+checkbox.type="checkbox";checkbox.className="library-checkbox";checkbox.checked=selected;
+checkbox.setAttribute("aria-label","Select "+rpmVideoTitle(item));
+checkbox.onchange=()=>rpmToggleVideoSelection(key,checkbox.checked);
+const title=document.createElement("div");title.className="library-card-title";title.textContent=rpmVideoTitle(item);
+top.append(checkbox,title);
 const category=document.createElement("span");category.className="library-category";category.textContent=rpmVideoCategory(item);
 const description=document.createElement("div");description.className="library-description";description.textContent=rpmVideoDescription(item)||"No description added.";
 const file=document.createElement("div");file.className="library-file-info";file.textContent=rpmVideoFilename(item)+" · "+rpmFormatSize(item.size||item.file_size||0);
-if(rpmVideoDate(item)){const date=document.createElement("div");date.className="library-file-info";try{date.textContent="Uploaded · "+new Date(rpmVideoDate(item)).toLocaleDateString()}catch(e){}card.appendChild(date)}
+if(rpmVideoDate(item)){
+const date=document.createElement("div");date.className="library-file-info";
+try{date.textContent="Uploaded · "+new Date(rpmVideoDate(item)).toLocaleDateString()}catch(e){}
+card.appendChild(date)
+}
 const actions=document.createElement("div");actions.className="library-card-actions";
 const play=document.createElement("button");play.className="btn btn-primary";play.textContent="▶ PLAY";play.onclick=()=>playRPMVideo(index);
 const edit=document.createElement("button");edit.className="control";edit.textContent="✏ EDIT";edit.onclick=()=>rpmEditVideo(index);
 const up=document.createElement("button");up.className="control";up.textContent="↑";up.title="Move up";up.onclick=()=>moveRPMVideo(index,-1);
 const down=document.createElement("button");down.className="control";down.textContent="↓";down.title="Move down";down.onclick=()=>moveRPMVideo(index,1);
 const del=document.createElement("button");del.className="control danger";del.textContent="🗑";del.title="Delete video";del.onclick=()=>removeRPMVideo(index);
-actions.append(play,edit,up,down,del);card.append(top,category,description,file,actions);grid.appendChild(card);
+actions.append(play,edit,up,down,del);
+card.append(top,category,description,file,actions);
+grid.appendChild(card);
 });
-c.appendChild(grid);updateRPMNext();
+c.appendChild(grid);
+updateRPMNext();
 }
 
 /* EDIT VIDEO */
 async function rpmEditVideo(i){
-const item=rpmPlaylist[i];if(!item)return;const key=rpmVideoKey(item);if(!key){alert("Video storage key is missing.");return}
-const title=prompt("EDIT VIDEO TITLE",rpmVideoTitle(item));if(title===null)return;if(!title.trim()){alert("Video title cannot be empty.");return}
-const category=prompt("VIDEO CATEGORY\n\nWorship, Preaching, Bible Teaching, Prayer, Testimonies, Gospel Music, Christian Films, Church Services, Evangelism, Other",rpmVideoCategory(item));if(category===null)return;
-const description=prompt("VIDEO DESCRIPTION",rpmVideoDescription(item));if(description===null)return;
+const item=rpmPlaylist[i];if(!item)return;
+const key=rpmVideoKey(item);if(!key){alert("Video storage key is missing.");return}
+const title=prompt("EDIT VIDEO TITLE",rpmVideoTitle(item));
+if(title===null)return;
+if(!title.trim()){alert("Video title cannot be empty.");return}
+const category=prompt("VIDEO CATEGORY\n\nWorship, Preaching, Bible Teaching, Prayer, Testimonies, Gospel Music, Christian Films, Church Services, Evangelism, Other",rpmVideoCategory(item));
+if(category===null)return;
+const description=prompt("VIDEO DESCRIPTION",rpmVideoDescription(item));
+if(description===null)return;
 playlistMessage("Saving video details…");
 try{
 const r=await rpmAdminFetch("/api/edit",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({key,title:title.trim(),category:category.trim()||"Uncategorized",description:description.trim()})});
-const d=await r.json();if(!r.ok||!d.success)throw Error(d.error||"Edit failed");rpmPlaylist=d.playlist||rpmPlaylist;renderRPMPlaylist();playlistMessage("Video details saved.");
+const d=await r.json();
+if(!r.ok||!d.success)throw Error(d.error||"Edit failed");
+rpmPlaylist=d.playlist||rpmPlaylist;
+renderRPMPlaylist();
+playlistMessage("Video details saved.");
+if(rpmCurrentIndex===i)rpmSyncPlayerGraphics();
 }catch(e){playlistMessage("Edit failed: "+e.message)}
 }
 
@@ -887,106 +1258,181 @@ if(item.key)return RPM_TV_API+"/media/"+item.key;
 if(item.object_key)return RPM_TV_API+"/media/"+item.object_key;
 return"";
 }
+
 async function playRPMVideo(i){
-if(i<0||i>=rpmPlaylist.length)return;const item=rpmPlaylist[i],url=rpmGetVideoURL(item);if(!url){playlistMessage("Video URL unavailable.");return}
+if(i<0||i>=rpmPlaylist.length)return;
+const item=rpmPlaylist[i],url=rpmGetVideoURL(item);
+if(!url){playlistMessage("Video URL unavailable.");return}
 try{
 if(hlsInstance){hlsInstance.destroy();hlsInstance=null}
-video.pause();video.removeAttribute("src");video.load();video.onended=null;video.onerror=null;video.loop=false;video.src=url;video.muted=false;
-const mb=document.getElementById("muteButton");if(mb)mb.textContent="🔇 Mute Sound";
-rpmCurrentIndex=i;rpmBroadcastActive=true;
+video.pause();video.removeAttribute("src");video.load();
+video.onended=null;video.onerror=null;video.loop=false;
+video.src=url;video.muted=false;
+const mb=document.getElementById("muteButton");
+if(mb)mb.textContent="🔇 Mute Sound";
+rpmCurrentIndex=i;
+rpmBroadcastActive=true;
 video.onended=()=>{if(rpmBroadcastActive)playNextRPMVideo()};
 video.onerror=()=>playlistMessage("Playback error: "+rpmVideoTitle(item));
 document.getElementById("currentChannel").textContent="RPM TV · CLOUD PLAYLIST";
 document.getElementById("playlistNowPlaying").textContent=rpmVideoTitle(item);
-playlistMessage("NOW PLAYING · "+rpmVideoTitle(item));setMessage("Now playing from RPM TV cloud playlist.");
+playlistMessage("NOW PLAYING · "+rpmVideoTitle(item));
+setMessage("Now playing from RPM TV cloud playlist.");
+rpmUpdateLowerThird(rpmVideoTitle(item));
 renderRPMPlaylist();
-await video.play();analyticsVideoStarted();
+await video.play();
+analyticsVideoStarted();
 }catch(e){console.error(e);playlistMessage("Playback failed. Press Play on the video player.")}
 }
+
 function playNextRPMVideo(){if(!rpmPlaylist.length)return;playRPMVideo((rpmCurrentIndex+1)%rpmPlaylist.length)}
-function startBroadcast(){if(!rpmPlaylist.length){playlistMessage("Upload MP4 videos before starting.");return}rpmBroadcastActive=true;if(rpmCurrentIndex<0)playRPMVideo(0);else video.play().then(()=>playlistMessage("Broadcast resumed.")).catch(()=>playRPMVideo(rpmCurrentIndex))}
+function startBroadcast(){
+if(!rpmPlaylist.length){playlistMessage("Upload MP4 videos before starting.");return}
+rpmBroadcastActive=true;
+if(rpmCurrentIndex<0)playRPMVideo(0);
+else video.play().then(()=>playlistMessage("Broadcast resumed.")).catch(()=>playRPMVideo(rpmCurrentIndex))
+}
 function pauseBroadcast(){video.pause();rpmBroadcastActive=false;playlistMessage("Broadcast paused.")}
-function stopBroadcast(){rpmBroadcastActive=false;video.pause();video.onended=null;video.removeAttribute("src");video.load();rpmCurrentIndex=-1;const n=document.getElementById("playlistNowPlaying");if(n)n.textContent="Nothing playing";playlistMessage("Broadcast stopped.");renderRPMPlaylist()}
+function stopBroadcast(){
+rpmBroadcastActive=false;
+video.pause();video.onended=null;video.removeAttribute("src");video.load();
+rpmCurrentIndex=-1;
+const n=document.getElementById("playlistNowPlaying");
+if(n)n.textContent="Nothing playing";
+playlistMessage("Broadcast stopped.");
+renderRPMPlaylist();
+rpmSyncPlayerGraphics();
+}
 
 /* PLAYLIST ORDER */
 async function moveRPMVideo(i,d){
-const j=i+d;if(j<0||j>=rpmPlaylist.length)return;const item=rpmPlaylist.splice(i,1)[0];rpmPlaylist.splice(j,0,item);
-if(rpmCurrentIndex===i)rpmCurrentIndex=j;else if(rpmCurrentIndex===j)rpmCurrentIndex=i;
-renderRPMPlaylist();if(await saveRPMPlaylist())playlistMessage("Playlist order saved to cloud.");
+const j=i+d;
+if(j<0||j>=rpmPlaylist.length)return;
+const item=rpmPlaylist.splice(i,1)[0];
+rpmPlaylist.splice(j,0,item);
+if(rpmCurrentIndex===i)rpmCurrentIndex=j;
+else if(rpmCurrentIndex===j)rpmCurrentIndex=i;
+renderRPMPlaylist();
+if(await saveRPMPlaylist())playlistMessage("Playlist order saved to cloud.");
 }
 
 /* DELETE */
 async function removeRPMVideo(i){
-const item=rpmPlaylist[i];if(!item)return;const name=rpmVideoTitle(item);
+const item=rpmPlaylist[i];if(!item)return;
+const name=rpmVideoTitle(item);
 if(!confirm("PERMANENTLY DELETE:\n\n"+name+"\n\nThis deletes the video from cloud storage."))return;
 try{
 const key=rpmVideoKey(item);if(!key)throw Error("Storage key missing");
 const r=await rpmAdminFetch("/api/delete",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({key})});
-const d=await r.json();if(!r.ok||!d.success)throw Error(d.error||"Delete failed");
-if(i===rpmCurrentIndex)stopBroadcast();rpmPlaylist=d.playlist||rpmPlaylist.filter(v=>rpmVideoKey(v)!==key);
-rpmSelectedVideos.delete(key);rpmCurrentIndex=-1;renderRPMPlaylist();playlistMessage("Video permanently deleted.");
+const d=await r.json();
+if(!r.ok||!d.success)throw Error(d.error||"Delete failed");
+if(i===rpmCurrentIndex)stopBroadcast();
+rpmPlaylist=d.playlist||rpmPlaylist.filter(v=>rpmVideoKey(v)!==key);
+rpmSelectedVideos.delete(key);
+rpmCurrentIndex=-1;
+renderRPMPlaylist();
+rpmSyncPlayerGraphics();
+playlistMessage("Video permanently deleted.");
 }catch(e){playlistMessage("Delete failed: "+e.message)}
 }
+
 async function rpmBulkDeleteSelected(){
-const keys=[...rpmSelectedVideos];if(!keys.length){alert("Select videos to delete first.");return}
+const keys=[...rpmSelectedVideos];
+if(!keys.length){alert("Select videos to delete first.");return}
 if(!confirm("PERMANENTLY DELETE "+keys.length+" SELECTED VIDEO(S)?\n\nThis removes files from cloud storage. This cannot be undone."))return;
-playlistMessage("Deleting selected videos…");let deleted=0,failed=0;
+playlistMessage("Deleting selected videos…");
+let deleted=0,failed=0;
 const selectedItems=rpmPlaylist.filter(item=>keys.includes(rpmVideoKey(item)));
-for(const item of selectedItems){try{
+for(const item of selectedItems){
+try{
 const key=rpmVideoKey(item);if(!key)continue;
 const r=await rpmAdminFetch("/api/delete",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({key})});
-const d=await r.json();if(!r.ok||!d.success)throw Error(d.error||"Delete failed");deleted++;
-}catch(e){failed++;console.warn(e)}}
+const d=await r.json();
+if(!r.ok||!d.success)throw Error(d.error||"Delete failed");
+deleted++;
+}catch(e){failed++;console.warn(e)}
+}
 if(selectedItems.some(item=>rpmVideoKey(item)===rpmVideoKey(rpmPlaylist[rpmCurrentIndex]||{})))stopBroadcast();
-await initializeRPMPlaylist();playlistMessage(deleted+" deleted"+(failed?" · "+failed+" failed":"")+".");
+await initializeRPMPlaylist();
+playlistMessage(deleted+" deleted"+(failed?" · "+failed+" failed":"")+".");
 }
+
 async function rpmMoveSelectedToTop(){
-const keys=[...rpmSelectedVideos];if(!keys.length){alert("Select videos first.");return}
+const keys=[...rpmSelectedVideos];
+if(!keys.length){alert("Select videos first.");return}
 const selected=rpmPlaylist.filter(item=>keys.includes(rpmVideoKey(item))),remaining=rpmPlaylist.filter(item=>!keys.includes(rpmVideoKey(item)));
-rpmPlaylist=[...selected,...remaining];rpmCurrentIndex=-1;renderRPMPlaylist();if(await saveRPMPlaylist())playlistMessage(selected.length+" selected video(s) moved to beginning of playlist.");
+rpmPlaylist=[...selected,...remaining];
+rpmCurrentIndex=-1;
+renderRPMPlaylist();
+if(await saveRPMPlaylist())playlistMessage(selected.length+" selected video(s) moved to beginning of playlist.");
 }
+
 async function shufflePlaylist(){
 if(rpmPlaylist.length<2){playlistMessage("Need at least two videos to shuffle.");return}
-for(let i=rpmPlaylist.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[rpmPlaylist[i],rpmPlaylist[j]]=[rpmPlaylist[j],rpmPlaylist[i]]}
-rpmCurrentIndex=-1;renderRPMPlaylist();if(await saveRPMPlaylist())playlistMessage("Playlist shuffled and saved.");
+for(let i=rpmPlaylist.length-1;i>0;i--){
+const j=Math.floor(Math.random()*(i+1));
+[rpmPlaylist[i],rpmPlaylist[j]]=[rpmPlaylist[j],rpmPlaylist[i]];
 }
+rpmCurrentIndex=-1;
+renderRPMPlaylist();
+if(await saveRPMPlaylist())playlistMessage("Playlist shuffled and saved.");
+}
+
 async function clearPlaylist(){
 if(!rpmPlaylist.length)return;
 if(!confirm("PERMANENTLY DELETE ALL CLOUD VIDEOS?\n\nThis will delete every video stored in RPM TV cloud storage."))return;
-stopBroadcast();playlistMessage("Deleting cloud videos…");let count=0,failed=0;
-for(const item of [...rpmPlaylist]){try{
+stopBroadcast();
+playlistMessage("Deleting cloud videos…");
+let count=0,failed=0;
+for(const item of [...rpmPlaylist]){
+try{
 const key=rpmVideoKey(item);if(!key)continue;
 const r=await rpmAdminFetch("/api/delete",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({key})});
-const d=await r.json();if(!r.ok||!d.success)throw Error(d.error||"Delete failed");count++;
-}catch(e){failed++;console.warn(e)}}
-rpmSelectedVideos.clear();await initializeRPMPlaylist();playlistMessage(count+" cloud video(s) deleted"+(failed?" · "+failed+" failed":"")+".");
+const d=await r.json();
+if(!r.ok||!d.success)throw Error(d.error||"Delete failed");
+count++;
+}catch(e){failed++;console.warn(e)}
 }
+rpmSelectedVideos.clear();
+await initializeRPMPlaylist();
+playlistMessage(count+" cloud video(s) deleted"+(failed?" · "+failed+" failed":"")+".");
+}
+
 function updateRPMNext(){
-const el=document.getElementById("playlistNext");if(!el)return;
+const el=document.getElementById("playlistNext");
+if(!el)return;
 if(!rpmPlaylist.length){el.textContent="No next video";return}
-const i=rpmCurrentIndex<0?0:(rpmCurrentIndex+1)%rpmPlaylist.length;el.textContent=rpmVideoTitle(rpmPlaylist[i]);
+const i=rpmCurrentIndex<0?0:(rpmCurrentIndex+1)%rpmPlaylist.length;
+el.textContent=rpmVideoTitle(rpmPlaylist[i]);
 }
 
 /* OBS SETTINGS */
 function getOBSInfo(){return{server:document.getElementById("obsServer")?.value||"",playback:document.getElementById("obsPlayback")?.value||""}}
 function loadOBSLocalInfo(){
-try{const o=JSON.parse(localStorage.getItem("rpmTVOBS")||"{}");if(o.server)document.getElementById("obsServer").value=o.server;if(o.playback)document.getElementById("obsPlayback").value=o.playback}catch(e){}
+try{
+const o=JSON.parse(localStorage.getItem("rpmTVOBS")||"{}");
+if(o.server)document.getElementById("obsServer").value=o.server;
+if(o.playback)document.getElementById("obsPlayback").value=o.playback;
+}catch(e){}
 }
 function saveOBSInfo(){
-const o=getOBSInfo();localStorage.setItem("rpmTVOBS",JSON.stringify(o));
+const o=getOBSInfo();
+localStorage.setItem("rpmTVOBS",JSON.stringify(o));
 document.getElementById("obsAdminStatus").textContent="OBS server information saved on this device. Stream key is not saved.";
 alert("OBS server and playback settings saved locally. Stream key was not stored.");
 }
 function toggleObsKey(){const e=document.getElementById("obsKey");e.type=e.type==="password"?"text":"password"}
 function copyOBSSetup(){
-const s=document.getElementById("obsServer").value.trim();if(!s){alert("Enter the OBS server address first.");return}
+const s=document.getElementById("obsServer").value.trim();
+if(!s){alert("Enter the OBS server address first.");return}
 navigator.clipboard?.writeText(s).then(()=>alert("Server address copied.")).catch(()=>prompt("Copy server address:",s));
 }
 function applyOBSPlayback(){
 const u=document.getElementById("obsPlayback").value.trim();
 if(!u){alert("Enter the browser playback HLS URL.");return}
 if(!u.startsWith("https://")){alert("Playback URL must use HTTPS.");return}
-document.getElementById("settingUrl").value=u;loadStream(u);
+document.getElementById("settingUrl").value=u;
+loadStream(u);
 document.getElementById("obsAdminStatus").textContent="Playback URL loaded into player. Stream connectivity still needs testing.";
 }
 document.getElementById("obsKey").addEventListener("input",()=>{
@@ -1002,6 +1448,7 @@ type:"Online Gospel Television",
 contact:"",
 website:""
 };
+
 function getStationInfo(){
 return{
 name:document.getElementById("stationNameInput")?.value||stationDefaults.name,
@@ -1012,6 +1459,7 @@ contact:document.getElementById("stationContactInput")?.value||"",
 website:document.getElementById("stationWebsiteInput")?.value||""
 };
 }
+
 function loadStationInfoIntoForm(){
 try{
 const s=JSON.parse(localStorage.getItem("rpmTVStationInfo")||"{}");
@@ -1023,13 +1471,17 @@ document.getElementById("stationContactInput").value=s.contact||"";
 document.getElementById("stationWebsiteInput").value=s.website||"";
 }catch(e){}
 }
+
 function saveStationInfo(){
-const s=getStationInfo();localStorage.setItem("rpmTVStationInfo",JSON.stringify(s));
+const s=getStationInfo();
+localStorage.setItem("rpmTVStationInfo",JSON.stringify(s));
 alert("Station information saved on this device. Public station cards currently use the RPM TV default identity.");
 }
+
 function resetStationInfo(){
 if(!confirm("Reset station information to defaults?"))return;
-localStorage.removeItem("rpmTVStationInfo");loadStationInfoIntoForm();
+localStorage.removeItem("rpmTVStationInfo");
+loadStationInfoIntoForm();
 }
 
 /* ANALYTICS — LOCAL DEVICE ONLY + OPTIONAL API */
@@ -1039,39 +1491,71 @@ try{return JSON.parse(localStorage.getItem(RPM_ANALYTICS_KEY)||"{}")}catch(e){re
 }
 function analyticsSave(d){localStorage.setItem(RPM_ANALYTICS_KEY,JSON.stringify(d))}
 function analyticsDayKey(date=new Date()){return date.toISOString().slice(0,10)}
+
 function analyticsInit(){
 let d=analyticsGetData();
-if(!d.visits)d.visits=0;if(!d.starts)d.starts=0;if(!d.watchSeconds)d.watchSeconds=0;if(!d.days)d.days={};
-d.visits++;d.days[analyticsDayKey()]=(d.days[analyticsDayKey()]||0)+1;analyticsSave(d);
-analyticsHeartbeat= setInterval(analyticsTick,60000);
-analyticsTick();refreshAnalytics();
+if(!d.visits)d.visits=0;
+if(!d.starts)d.starts=0;
+if(!d.watchSeconds)d.watchSeconds=0;
+if(!d.days)d.days={};
+d.visits++;
+d.days[analyticsDayKey()]=(d.days[analyticsDayKey()]||0)+1;
+analyticsSave(d);
+analyticsHeartbeat=setInterval(analyticsTick,60000);
+analyticsTick();
+refreshAnalytics();
 }
+
 function analyticsTick(){
-const d=analyticsGetData();d.watchSeconds=d.watchSeconds||0;
+const d=analyticsGetData();
+d.watchSeconds=d.watchSeconds||0;
 if(!video.paused&&!video.ended)d.watchSeconds+=60;
-analyticsSave(d);refreshAnalytics();
+analyticsSave(d);
+refreshAnalytics();
 }
-function analyticsVideoStarted(){const d=analyticsGetData();d.starts=(d.starts||0)+1;analyticsSave(d);refreshAnalytics()}
+
+function analyticsVideoStarted(){
+const d=analyticsGetData();
+d.starts=(d.starts||0)+1;
+analyticsSave(d);
+refreshAnalytics();
+}
+
 function refreshAnalytics(){
 const d=analyticsGetData();
 const visits=document.getElementById("analyticsVisits"),starts=document.getElementById("analyticsStarts"),watch=document.getElementById("analyticsWatch"),active=document.getElementById("analyticsActive");
-if(visits)visits.textContent=d.visits||0;if(starts)starts.textContent=d.starts||0;
+if(visits)visits.textContent=d.visits||0;
+if(starts)starts.textContent=d.starts||0;
 if(watch)watch.textContent=Math.floor((d.watchSeconds||0)/60)+" min";
 if(active)active.textContent=(!video.paused&&!video.ended)?"1":"0";
 renderAnalyticsChart(d);
 }
+
 function renderAnalyticsChart(d){
-const c=document.getElementById("analyticsChart");if(!c)return;c.innerHTML="";
+const c=document.getElementById("analyticsChart");
+if(!c)return;
+c.innerHTML="";
 for(let i=6;i>=0;i--){
-const dt=new Date();dt.setDate(dt.getDate()-i);const key=analyticsDayKey(dt),val=(d.days||{})[key]||0;
-const bar=document.createElement("div");bar.className="bar";bar.style.height=Math.max(4,Math.min(100,val*10))+"%";
-const label=document.createElement("span");label.textContent=dt.toLocaleDateString("en",{weekday:"short"});bar.appendChild(label);bar.title=key+": "+val+" visits";c.appendChild(bar);
+const dt=new Date();dt.setDate(dt.getDate()-i);
+const key=analyticsDayKey(dt),val=(d.days||{})[key]||0;
+const bar=document.createElement("div");
+bar.className="bar";
+bar.style.height=Math.max(4,Math.min(100,val*10))+"%";
+const label=document.createElement("span");
+label.textContent=dt.toLocaleDateString("en",{weekday:"short"});
+bar.appendChild(label);
+bar.title=key+": "+val+" visits";
+c.appendChild(bar);
 }
 }
+
 function resetLocalAnalytics(){
 if(!confirm("Reset the local analytics on this device?"))return;
-localStorage.removeItem(RPM_ANALYTICS_KEY);refreshAnalytics();alert("Local analytics reset.");
+localStorage.removeItem(RPM_ANALYTICS_KEY);
+refreshAnalytics();
+alert("Local analytics reset.");
 }
+
 async function analyticsTryCloud(){
 const status=document.getElementById("analyticsStatus");
 try{
@@ -1080,7 +1564,6 @@ if(!r.ok)throw Error("Analytics endpoint not available");
 const d=await r.json();
 if(d.success&&d.analytics){
 status.textContent="Cloud analytics connected.";
-// Cloud metrics may be presented once your Worker returns a supported analytics object.
 }
 }catch(e){
 status.textContent="Local device statistics only. Cloud analytics API is not yet installed in the Worker.";
@@ -1089,19 +1572,36 @@ status.textContent="Local device statistics only. Cloud analytics API is not yet
 
 /* INITIALIZATION */
 document.getElementById("year").textContent=new Date().getFullYear();
+
 try{
 const saved=JSON.parse(localStorage.getItem("rpmTVChannels")||"null");
 if(Array.isArray(saved)&&saved.length===4)channels=saved.map((x,i)=>({...defaultChannels[i],...x}));
 }catch(e){}
+
 document.getElementById("currentChannel").textContent=channels[0].name;
-document.querySelector(".channel-text strong").textContent=channels[0].name;
-document.querySelector(".channel-text small").textContent=channels[0].program;
+document.getElementById("currentProgram").textContent=channels[0].program;
+
 loadStream(channels[0].url);
-initializeRPMPlaylist();loadCloudSchedule();rpmUpdateScheduleDisplay();
-analyticsInit();analyticsTryCloud();
-loadStationInfoIntoForm();loadOBSLocalInfo();
+
+initializeRPMPlaylist();
+loadCloudSchedule();
+rpmUpdateScheduleDisplay();
+
+analyticsInit();
+analyticsTryCloud();
+
+loadStationInfoIntoForm();
+loadOBSLocalInfo();
+rpmLoadTicker();
+rpmSyncPlayerGraphics();
+
+/* Refresh schedule and lower-third */
 setInterval(rpmUpdateScheduleDisplay,60000);
 setInterval(()=>loadCloudSchedule(),300000);
+
+/* Keep player lower-third current */
+setInterval(rpmSyncPlayerGraphics,15000);
 </script>
+
 </body>
    </html>
